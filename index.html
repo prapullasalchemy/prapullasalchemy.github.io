@@ -262,23 +262,16 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
   <div class="wrap">
     <div>
       <div class="me"><img src="img/prapulla.jpg" alt="Prapulla Basavanna" width="800" height="800"><div><h2>Meet your teacher</h2><p class="who-n">Prapulla Basavanna</p><p class="who-t">IB Diploma Programme Coordinator · IB Chemistry educator · M.Sc. Chemistry</p></div></div>
-      <p class="lead">I have taught chemistry in international schools since 2017, in India, Japan and Russia, and since October 2026 I have been the IB Diploma Programme Coordinator at OWIS Whitefield, Bengaluru. Most of that time I've taught IB Diploma Chemistry, along with IGCSE, MYP and A Level. I've also coordinated the Extended Essay and supervised more than 50 Chemistry IAs and EEs. Outside school, I've taught over 100 students one to one, online, across ten countries. Prapulla's Alchemy is where I share what I've learned, free, with every student who needs it.</p>
+      <p class="lead">I have taught chemistry in international schools since 2017, in India, Japan and Russia, and I now work as an IB Diploma Programme Coordinator. Most of that time I've taught IB Diploma Chemistry, along with IGCSE, MYP and A Level. I've also coordinated the Extended Essay and supervised more than 50 Chemistry IAs and EEs. Outside school, I've taught over 100 students one to one, online, across ten countries. Prapulla's Alchemy is where I share what I've learned, free, with every student who needs it.</p>
       <div class="big">
         <div><b>2017</b>teaching IB Chemistry since</div>
         <div><b>50+</b>IAs and EEs supervised, with zero moderation changes</div>
-        <div><b>100%</b>results in DP and IGCSE Chemistry at GIIS Tokyo</div>
+        <div><b>100%</b>pass results in IB Diploma and IGCSE Chemistry classes</div>
         <div><b>100+</b>one-to-one online students</div>
       </div>
-      <h3>Where I've taught</h3>
-      <ol class="tl">
-        <li><b>2017 to 2020</b>The Indian Public School, Coimbatore, India: IB Diploma Chemistry</li>
-        <li><b>2020 to 2025</b>Global Indian International School, Tokyo, Japan: IB Diploma and IGCSE Chemistry, Extended Essay Coordinator</li>
-        <li><b>2025</b>Brookes Moscow, Russia: IB Diploma, MYP and A Level Chemistry</li>
-        <li><b>October 2026 to now</b>OWIS Whitefield, Bengaluru, India: IB Diploma Programme Coordinator, leading the school's journey to IB Diploma authorisation</li>
-      </ol>
       <h3>Curricula taught</h3>
       <div class="chips c" id="curr"></div>
-      <h3>Online students from</h3>
+      <h3>Students from</h3>
       <div class="chips" id="ctry"></div>
     </div>
     <div>
@@ -288,15 +281,14 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
         <div class="row"><a class="btn gold js-contact" href="#teacher">Enquire about classes</a><a class="btn ghost" href="https://www.linkedin.com/in/prapulla-basavanna" target="_blank" rel="noopener">LinkedIn</a></div>
         <p class="note" style="color:#e3eefa;margin-bottom:0">Or email <b>prapullasalchemy@gmail.com</b></p>
       </div>
-      <h3 style="margin-top:28px">Training and recognition</h3>
+      <h3 style="margin-top:28px">Experience and training</h3>
       <ul class="cred">
-        <li>IB Diploma Chemistry workshops at Category 1, 2 (2025 syllabus) and 3 (internal assessment)</li>
-        <li>IB Extended Essay workshops: Role of the Supervisor, and Coordinator</li>
-        <li>Cambridge IGCSE Chemistry introductory workshop</li>
-        <li>Led professional development workshops for teachers, 2020 to 2024</li>
-        <li>Innovator Award (2023), Extra Mile Awards (2021, 2024) and Long Service Award (2025), GIIS Tokyo</li>
+        <li>Trained through official IB Diploma Chemistry and Extended Essay workshops, and Cambridge IGCSE Chemistry training</li>
+        <li>Experienced in IA and Extended Essay supervision and in IB school authorisation and evaluation</li>
+        <li>Leads professional development workshops for teachers</li>
+        <li>School awards for innovation and long service</li>
       </ul>
-      <figure class="tokyo"><img src="img/prapulla-tokyo.jpg" alt="Prapulla under cherry blossoms in Japan" loading="lazy" width="1000" height="750"><figcaption>Five years teaching in Tokyo, Japan</figcaption></figure>
+      <figure class="tokyo"><img src="img/prapulla-tokyo.jpg" alt="Prapulla under cherry blossoms in Japan" loading="lazy" width="1000" height="750"><figcaption>Five years of teaching in Tokyo, Japan</figcaption></figure>
     </div>
   </div>
 </section>
@@ -402,7 +394,7 @@ document.getElementById('crit').innerHTML = crit.map(c=>`<article class="q"><hea
 
 const chips=(id,arr)=>document.getElementById(id).innerHTML=arr.map(x=>`<span>${x}</span>`).join('');
 chips('curr',["IB Diploma","IB MYP","IGCSE","AP","A and AS Level","Sixth Form","Year 13","VCE","CBSE 11 and 12","British curriculum"]);
-chips('ctry',["United Kingdom","France","Singapore","United Arab Emirates","Saudi Arabia","Australia","Japan","Indonesia","Canada","India"]);
+chips('ctry',["India","Japan","Russia","United Kingdom","France","Singapore","United Arab Emirates","Saudi Arabia","Australia","Japan","Indonesia","Canada"]);
 
 const link = (sel, url, note) => {
   document.querySelectorAll(sel).forEach(a => {
