@@ -285,7 +285,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
         <h3>Online one-to-one classes</h3>
         <p>Personal chemistry lessons for IB Diploma, MYP, IGCSE, AP, A Level and more, planned around your syllabus, your exam dates and the topics you find hardest. IA and Extended Essay guidance is available too.</p>
         <div class="row"><a class="btn gold js-contact" href="#teacher">Enquire about classes</a><a class="btn ghost" href="https://www.linkedin.com/in/prapulla-basavanna" target="_blank" rel="noopener">LinkedIn</a></div>
-        <p class="note js-contact-note" style="color:#e3eefa;margin-bottom:0"><span class="todo" style="color:#14243a">Contact link to be added</span></p>
+        <p class="note" style="color:#e3eefa;margin-bottom:0">Or email <b>prapullasalchemy@gmail.com</b></p>
       </div>
       <h3 style="margin-top:28px">Training and recognition</h3>
       <ul class="cred">
@@ -342,7 +342,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
 const LINKS = {
   orientationVideo: "https://youtu.be/rgAEuVvff9Y",
   channel: "https://www.youtube.com/@prapullasalchemy",
-  contact: ""
+  contact: "mailto:prapullasalchemy@gmail.com?subject=One-to-one%20chemistry%20classes"
 };
 
 const courses = {
@@ -405,7 +405,7 @@ chips('ctry',["United Kingdom","France","Singapore","United Arab Emirates","Saud
 
 const link = (sel, url, note) => {
   document.querySelectorAll(sel).forEach(a => {
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    if (url) { a.href = url; if (!url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; } }
     else if (a.classList.contains('btn')) a.setAttribute('aria-disabled','true');
   });
   if (url) document.querySelectorAll(note).forEach(n => n.remove());
