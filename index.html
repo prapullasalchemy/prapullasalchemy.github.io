@@ -7,6 +7,14 @@
 <meta name="claude:search" content="A website for Prapulla's Alchemy, a free chemistry resource hub for international curricula: IB MYP Years 4 and 5, IB Diploma, IGCSE and AP Chemistry. Course tabs show topics as periodic-table tiles with assessment breakdowns, plus sample practice questions, a teacher profile and online one-to-one classes. Blue and gold design with hexagon patterns and lab photos.">
 <meta name="description" content="Free chemistry resources for MYP, IB Diploma, IGCSE and AP: slides, worksheets, exam-style practice and video lessons from an international chemistry teacher.">
 <link rel="icon" href="img/logo.png">
+<link rel="canonical" href="https://prapullasalchemy.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prapulla's Alchemy">
+<meta property="og:title" content="Prapulla's Alchemy: chemistry for international students">
+<meta property="og:description" content="Free slides, worksheets, exam-style practice and video lessons for MYP, IB Diploma, IGCSE and AP Chemistry.">
+<meta property="og:image" content="https://prapullasalchemy.github.io/img/og.jpg">
+<meta property="og:url" content="https://prapullasalchemy.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
@@ -46,7 +54,7 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
 nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
 nav a:hover{background:var(--alt)}
-@media(max-width:860px){nav{display:none}}
+@media(max-width:860px){header .wrap{flex-wrap:wrap;gap:4px 20px;padding-bottom:4px}nav{margin-left:0;width:100%;order:3}nav a{padding:10px 10px;font-size:14.5px}}
 
 /* hero */
 .hero{position:relative;color:#fff;background:#2F74B5 url(img/hero.jpg) center right/cover;min-height:min(78vh,680px);display:flex;align-items:center}
@@ -189,6 +197,15 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
 .practice .big div{background:var(--card);border:1px solid var(--line)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
 @media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.ptabs button{font:inherit;font-weight:700;font-size:15.5px;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--blue);background:var(--card);color:var(--ink);cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--blue);color:#fff}
+.ptabs button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.opts{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px}.opts li{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:15.5px}
+.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.faq h3{margin:0 0 4px}.faq details{margin-top:6px}.faq details p{margin:4px 0 8px}
 .cred{padding-left:20px;color:var(--muted);font-size:15.5px}.cred li{margin-bottom:6px}
 </style>
 </head>
@@ -198,7 +215,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><span><b>Prapulla's Alchemy</b><small>International chemistry, explained</small></span></a>
     <nav aria-label="Main">
-      <a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#start">Videos</a><a href="#teacher">Your teacher</a><a href="#about">About</a>
+      <a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#start">Videos</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -220,7 +237,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
     <p class="lead">Each course follows its own syllabus, with slides, worksheets, practice questions and videos for every topic. MYP is live first; the others follow through 2027.</p>
     <div class="tabs" role="tablist" aria-label="Courses" id="tabs"></div>
     <div id="panel" role="tabpanel"></div>
-    <div class="weekly"><div><b>New slides every Wednesday.</b> MYP Year 4 Unit 1 opens on Wednesday 23 December.</div><a class="btn gold" href="#about">Get notified on YouTube</a></div>
+    <div class="weekly"><div><b>New slides every Wednesday.</b> MYP Year 4 Unit 1 opens on Wednesday 23 December.</div><a class="btn gold" href="https://www.youtube.com/@prapullasalchemy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe for new lessons</a></div>
   </div>
 </section>
 
@@ -235,9 +252,10 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
 <section class="band practice" id="practice">
   <div class="wrap">
     <h2>Practise the way you're assessed</h2>
-    <p class="lead">Practice is grouped the way each course is marked: by criterion for MYP, and by paper for IB Diploma, IGCSE and AP. Here is a sample from each MYP criterion, each marked out of 8.</p>
+    <p class="lead">Practice is grouped the way each course is marked: by criterion for MYP, and by paper for IB Diploma, IGCSE and AP. Pick your course and try a sample. Have a go first, then open the model answer.</p>
+    <div class="ptabs" role="tablist" aria-label="Practice by course" id="ptabs"></div>
     <div class="crit" id="crit"></div>
-    <div class="scale" aria-label="Each criterion is marked from 0 to 8"><span>Each MYP criterion is marked</span><i style="--k:0">0</i><i style="--k:1">1</i><i style="--k:2">2</i><i style="--k:3">3</i><i style="--k:4">4</i><i style="--k:5">5</i><i style="--k:6">6</i><i style="--k:7">7</i><i style="--k:8">8</i></div>
+    <div class="scale" id="scale" aria-label="Each criterion is marked from 0 to 8"><span>Each MYP criterion is marked</span><i style="--k:0">0</i><i style="--k:1">1</i><i style="--k:2">2</i><i style="--k:3">3</i><i style="--k:4">4</i><i style="--k:5">5</i><i style="--k:6">6</i><i style="--k:7">7</i><i style="--k:8">8</i></div>
   </div>
 </section>
 
@@ -284,6 +302,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
         <li>Trained through official IB Diploma Chemistry and Extended Essay workshops, and Cambridge IGCSE Chemistry training</li>
         <li>Experienced in IA and Extended Essay supervision and in IB school authorisation and evaluation</li>
         <li>Leads professional development workshops for teachers</li>
+        <li>Child safeguarding trained for international schools (2025)</li>
         <li>School awards for innovation and long service</li>
       </ul>
       <h3 style="margin-top:24px">Curricula taught</h3>
@@ -294,14 +313,10 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
   </div>
 </section>
 
-<section class="band" id="who">
+<section class="band practice" id="faq">
   <div class="wrap">
-    <h2>Made for the whole team</h2>
-    <div class="aud" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-      <div><h3>Students</h3><p>Watch the lesson, pause for the questions, then check yourself with the worksheet and exam-style practice. Revise any topic before your exams.</p></div>
-      <div><h3>Parents</h3><p>Understand what your child is learning, how their course is assessed and how grades are worked out, in plain language.</p></div>
-      <div><h3>Teachers</h3><p>Use the slides in class, set the worksheets as homework and adapt the practice questions to your own scheme of work.</p></div>
-    </div>
+    <h2>Questions from students, parents and teachers</h2>
+    <div class="faq" id="faqs"></div>
   </div>
 </section>
 
@@ -321,7 +336,8 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
 
 <footer class="band">
   <div class="wrap">
-    <div class="top"><a class="brand" href="#top"><img src="img/logo.png" alt="" width="40" height="40"><b>Prapulla's Alchemy</b></a><a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#teacher">Your teacher</a><a href="#about">About</a></div>
+    <div class="top"><a class="brand" href="#top"><img src="img/logo.png" alt="" width="40" height="40"><b>Prapulla's Alchemy</b></a><a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a><a href="#about">About</a></div>
+    <div class="top"><a href="https://www.youtube.com/@prapullasalchemy" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/prapulla-basavanna" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:prapullasalchemy@gmail.com">prapullasalchemy@gmail.com</a></div>
     <div class="disc">
       <p>Prapulla's Alchemy is an independent resource. It is not endorsed by, affiliated with or sponsored by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</p>
       <p>"International Baccalaureate", "IB", "MYP" and "Diploma Programme" are trademarks of the International Baccalaureate Organization. "Cambridge IGCSE" is a trademark of Cambridge University Press &amp; Assessment. AP and Advanced Placement are registered trademarks of the College Board, which was not involved in the production of, and does not endorse, this website. These names are used only to describe the courses the resources support. Unit plans are suggestions, not exam board requirements.</p>
@@ -391,11 +407,53 @@ const crit = [
   {l:"D",t:"Reflecting on the impacts of science",q:`<p class="ask">About a quarter of the carbon dioxide released by burning fossil fuels dissolves in the oceans, making them more acidic. Discuss one environmental and one economic impact of ocean acidification.</p>`,
    a:`<ul><li><b>Environmental:</b> lower pH makes it harder for corals, shellfish and plankton to build calcium carbonate shells, which harms whole food chains.</li><li><b>Economic:</b> fishing, shellfish farming and reef tourism lose income, hitting coastal communities hardest.</li></ul><p>Strong answers also weigh up solutions, such as cutting emissions, and use scientific terms correctly.</p>`}
 ];
-document.getElementById('crit').innerHTML = crit.map(c=>`<article class="q"><header><span class="hexl">${c.l}</span><div><small>MYP criterion ${c.l}</small><h3>${c.t}</h3></div></header>${c.q}<details><summary>Show a model answer</summary>${c.a}</details></article>`).join('');
+crit.forEach(c=>c.k=`MYP criterion ${c.l}`);
+const practice = {
+  myp:{tab:"MYP",items:crit,scale:true},
+  dp:{tab:"IB Diploma",items:[
+    {l:"1A",k:"Paper 1A style: multiple choice",t:"Structure 1: atomic structure",q:`<p class="ask">How many neutrons are in one ion of <sup>56</sup>Fe<sup>3+</sup>?</p><ol class="opts" type="A"><li>A. 23</li><li>B. 26</li><li>C. 30</li><li>D. 56</li></ol>`,
+     a:`<p><b>C.</b> Iron has atomic number 26, so neutrons = 56 − 26 = 30. Losing three electrons to form Fe<sup>3+</sup> changes the number of electrons, not neutrons. A is the number of electrons, a common trap.</p>`},
+    {l:"2",k:"Paper 2 style: calculation",t:"Reactivity 2: how much?",q:`<p class="ask">5.00 g of calcium carbonate is heated until it fully decomposes: CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g). Calculate the mass of carbon dioxide produced.</p>`,
+     a:`<ul><li>M(CaCO<sub>3</sub>) = 100.09 g mol<sup>−1</sup>, so n = 5.00 ÷ 100.09 = 0.0500 mol</li><li>The ratio is 1 : 1, so n(CO<sub>2</sub>) = 0.0500 mol</li><li>m(CO<sub>2</sub>) = 0.0500 × 44.01 = <b>2.20 g</b> (3 significant figures)</li></ul>`}]},
+  igcse:{tab:"IGCSE",items:[
+    {l:"4",k:"Paper 4 style: theory",t:"Atoms, elements and compounds",q:`<p class="ask">Graphite and diamond are both made only of carbon atoms. Explain why graphite conducts electricity but diamond does not.</p>`,
+     a:`<ul><li>In graphite, each carbon atom forms covalent bonds to <b>three</b> other atoms, leaving one outer electron per atom <b>delocalised</b>.</li><li>These delocalised electrons can move through the layers and carry charge.</li><li>In diamond, each carbon atom uses all <b>four</b> outer electrons in covalent bonds, so there are no free electrons.</li></ul>`},
+    {l:"6",k:"Paper 6 style: alternative to practical",t:"Experimental techniques",q:`<p class="ask">A student wants pure, dry crystals of copper(II) sulfate from a solution. Describe how to do this.</p>`,
+     a:`<ul><li>Heat the solution to evaporate some of the water until it reaches the crystallisation point (crystals form on a cold glass rod).</li><li>Leave it to cool so crystals form.</li><li>Filter to collect the crystals, then wash with a little cold distilled water.</li><li>Dry them between filter papers or in a warm oven.</li></ul>`}]},
+  ap:{tab:"AP",items:[
+    {l:"FR",k:"Free-response style",t:"Unit 8: acids and bases",q:`<p class="ask">A 0.100 M solution of a weak acid HA has a pH of 3.00. Calculate K<sub>a</sub> for HA.</p>`,
+     a:`<ul><li>[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3.00</sup> = 1.0 × 10<sup>−3</sup> M = [A<sup>−</sup>]</li><li>[HA] at equilibrium = 0.100 − 0.0010 = 0.099 M</li><li>K<sub>a</sub> = (1.0 × 10<sup>−3</sup>)<sup>2</sup> ÷ 0.099 = <b>1.0 × 10<sup>−5</sup></b></li></ul><p>Show the expression for K<sub>a</sub> and substitute values: both earn points.</p>`},
+    {l:"MC",k:"Multiple-choice style",t:"Unit 5: kinetics",q:`<p class="ask">Doubling the concentration of reactant X doubles the initial rate. Doubling the concentration of Y has no effect. What is the rate law?</p><ol class="opts"><li>A. rate = k[X][Y]</li><li>B. rate = k[X]</li><li>C. rate = k[X]<sup>2</sup></li><li>D. rate = k[Y]</li></ol>`,
+     a:`<p><b>B.</b> Rate is first order in X (doubling X doubles the rate) and zero order in Y (no effect), so Y does not appear in the rate law.</p>`}]}
+};
+const porder=["myp","dp","igcse","ap"], ptabs=document.getElementById('ptabs');
+ptabs.innerHTML=porder.map(k=>`<button role="tab" data-k="${k}">${practice[k].tab}</button>`).join('');
+const prender=k=>{const P=practice[k];document.getElementById('crit').innerHTML=P.items.map(c=>`<article class="q"><header><span class="hexl">${c.l}</span><div><small>${c.k}</small><h3>${c.t}</h3></div></header>${c.q}<details><summary>Show a model answer</summary>${c.a}</details></article>`).join('');document.getElementById('scale').style.display=P.scale?'':'none';ptabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));};
+ptabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)prender(b.dataset.k);});
+prender('myp');
+
+const faqs=[
+  ["Students",[
+    ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
+    ["What's available right now?","The MYP orientation video and slides. New MYP slides arrive every Wednesday from 23 December, and IB Diploma and IGCSE topics follow in 2027."],
+    ["My school teaches the topics in a different order. Can I still use this?","Yes. Every topic stands on its own, so jump to the one your class is on."],
+    ["How should I use a lesson?","Watch the video and pause at each question to try it yourself. Then do the worksheet and finish with the practice questions."]]],
+  ["Parents",[
+    ["Is this run by the IB, Cambridge or the College Board?","No. Prapulla's Alchemy is independent. The resources follow the published syllabuses, but no exam board endorses them."],
+    ["How do one-to-one classes work?","Lessons are live and online, planned around your child's syllabus, exam dates and weaker topics. Send an enquiry and you'll get a reply with available times and fees."],
+    ["How can I follow my child's progress?","Each course tab shows how the course is assessed, so you can understand grades and reports. In one-to-one classes, progress is shared with parents."],
+    ["Is my child's information safe?","Enquiries are only used to reply to you. Student names and photos are never shared publicly."]]],
+  ["Teachers",[
+    ["Can I use these resources in my classes?","Yes. Use them freely with your own students, in class or as homework. Please don't sell them or upload them elsewhere as your own; share a link to this site instead."],
+    ["Can I edit the slides?","Yes. Decks are PowerPoint files, so you can adapt them to your scheme of work."],
+    ["Do the resources match the current syllabuses?","IB Diploma topics follow the current Structure and Reactivity guide, IGCSE follows Cambridge 0620, and AP follows the nine-unit course framework. MYP units are a suggested route, since every MYP school plans its own."],
+    ["Can we work together?","For workshops, collaboration or feedback, email prapullasalchemy@gmail.com."]]]
+];
+document.getElementById('faqs').innerHTML=faqs.map(([g,qs])=>`<div><h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`).join('');
 
 const chips=(id,arr)=>document.getElementById(id).innerHTML=arr.map(x=>`<span>${x}</span>`).join('');
 chips('curr',["IB Diploma","IB MYP","IGCSE","AP","A and AS Level","Sixth Form","Year 13","VCE","CBSE 11 and 12","British curriculum"]);
-chips('ctry',["India","Japan","Russia","United Kingdom","France","Singapore","United Arab Emirates","Saudi Arabia","Australia","Japan","Indonesia","Canada"]);
+chips('ctry',["India","Japan","Russia","United Kingdom","France","Singapore","United Arab Emirates","Saudi Arabia","Australia","Indonesia","Canada"]);
 
 const link = (sel, url, note) => {
   document.querySelectorAll(sel).forEach(a => {
