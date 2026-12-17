@@ -390,6 +390,10 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
 @media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
 .faq>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
 .faq h3{margin:0 0 4px}.faq details{margin-top:6px}.faq details p{margin:4px 0 8px}
+.pl{text-decoration:none;min-height:230px}
+.pl:hover{transform:translateY(-2px)}.pl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pl .go{margin-top:auto;padding-top:12px;font-weight:800;font-size:14.5px;color:var(--c)}
+@media(prefers-reduced-motion:no-preference){.pl{transition:transform .15s}}
 .cred{padding-left:20px;color:var(--muted);font-size:15.5px}.cred li{margin-bottom:6px}
 </style>
 </head>
@@ -399,7 +403,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><span><b>Prapulla's Alchemy</b><small>International chemistry, explained</small></span></a>
     <nav aria-label="Main">
-      <a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#start">Videos</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
+      <a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#videos">Videos</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -459,6 +463,15 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
       <div class="row"><a class="btn blue js-video" href="#start">Watch on YouTube</a><a class="btn ghost" href="downloads/MYP_Orientation_Prapullas_Alchemy.pptx" download>Download the slides</a></div>
       <p class="note js-video-note"><span class="todo">YouTube link to be added</span></p>
     </div>
+  </div>
+</section>
+
+<section class="band units" id="videos">
+  <div class="wrap">
+    <h2>Video series</h2>
+    <p class="lead">Short, clear chemistry videos on YouTube, grouped into series. Subscribe to get each new video as it comes out.</p>
+    <div class="tiles" id="plist"></div>
+    <div class="row" style="margin-top:26px"><a class="btn gold" href="https://www.youtube.com/@prapullasalchemy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><a class="btn ghost" href="https://www.youtube.com/@prapullasalchemy/playlists" target="_blank" rel="noopener">All playlists</a></div>
   </div>
 </section>
 
@@ -616,6 +629,13 @@ const prender=k=>{const P=practice[k];document.getElementById('crit').innerHTML=
 ptabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)prender(b.dataset.k);});
 prender('myp');
 
+const playlists=[
+  {s:"Dp",c:"#2F74B5",t:"IB Diploma Chemistry",d:"Topic-by-topic lessons for IB Diploma Chemistry, SL and HL.",u:"https://www.youtube.com/playlist?list=PLc94W6PrAiLw"},
+  {s:"My",c:"#2a9d8f",t:"MYP Explained",d:"How MYP Years 4 and 5 work: criteria, grades, eAssessment and chemistry.",u:"https://youtu.be/rgAEuVvff9Y"},
+  {s:"Nb",c:"#e76f51",t:"Nobel Prize in Chemistry",d:"The stories and science behind Nobel Prize-winning chemistry, explained simply.",u:"https://www.youtube.com/playlist?list=PLSOSx1xGyNww"},
+  {s:"Lf",c:"#8e5bb5",t:"Lifestyle chemistry",d:"The chemistry hidden in daily life: food, home, health and more.",u:"https://www.youtube.com/playlist?list=PLetLTh8tP6rE"}
+];
+document.getElementById('plist').innerHTML=playlists.map((p,i)=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}" target="_blank" rel="noopener"><span class="n">Series ${i+1}</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Watch on YouTube</span></a>`).join('');
 const faqs=[
   ["Students",[
     ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
