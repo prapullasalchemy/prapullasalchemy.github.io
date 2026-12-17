@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides | Prapulla's Alchemy</title>
+<meta name="description" content="View Prapulla's Alchemy chemistry lesson slides online, alongside the video lesson on YouTube.">
+<meta name="robots" content="index, follow, noimageindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2F74B5;--deep:#1d4f80;--gold:#F2B544;--night:#10233a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--night);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:#fff;color:#14243a;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px}
+.brand b{font:700 18px/1 'Libre Baskerville',Georgia,serif}
+header .back{margin-left:auto;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:8px}
+header .back:hover{background:#eef4fa}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:6px 0 4px;font-weight:800}
+.sub{color:#c5d3e3;margin:0 0 18px}
+.badge{display:inline-block;background:var(--gold);color:#14243a;font-weight:800;font-size:13px;padding:5px 14px;border-radius:99px}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#0b1a2c;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;position:relative}
+.slide img{width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.shield{position:absolute;inset:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14243a}
+.btn[aria-disabled=true]{opacity:.6;cursor:default}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.count{font-weight:800;min-width:76px;text-align:center}
+.grow{flex:1}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:6px}
+.thumbs button{flex:none;width:120px;aspect-ratio:16/9;padding:0;border:3px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:#0b1a2c}
+.thumbs button[aria-current=true]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.extras{margin-top:26px;display:grid;gap:14px}
+.extras h2{font-size:20px;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:14px;color:#c5d3e3}
+.soon{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:24px;background:var(--blue) url(img/hex.png) right top/70% no-repeat;border-radius:12px}
+.soon h2{font-size:clamp(24px,3vw,36px);margin:10px 0 6px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.list a{display:block;background:#fff;color:#14243a;border-radius:10px;overflow:hidden;text-decoration:none}
+.list a div{padding:12px 14px}.list b{display:block}.list small{color:#4a5b70}
+.list .lock{aspect-ratio:16/9;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}
+footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><b>Prapulla's Alchemy</b></a>
+  <a class="back" href="./#courses">Back to the website</a>
+</header>
+<main id="main"><p>Loading slides…</p></main>
+<footer>Slides are for viewing on this website only. Please don't copy, download or re-upload them; share a link to this page instead. Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
+<script>
+{
+// Each deck: slides live in decks/<id>/01.webp, 02.webp ...
+// To release a deck: copy its images into decks/<id>/, set live:true and add the video link.
+const DECKS = {
+  "orientation": {title:"MYP Orientation: curriculum, eAssessment and chemistry", course:"MYP Years 4 & 5", n:30, live:true,
+    video:"https://youtu.be/rgAEuVvff9Y", links:[]},
+  "y4u1-p1": {title:"Unit 1, Part 1: Atomic structure", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:27, live:false,
+    opens:"Wednesday 23 December", video:"",
+    links:[["Gold foil experiment simulation","sims/rutherford.html"],["Build an atom simulation","sims/build-an-atom.html"]]}
+};
+const main = document.getElementById('main');
+const pad = i => String(i).padStart(2,'0');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const list = () => {
+  document.title = "Slides | Prapulla's Alchemy";
+  main.innerHTML = `<span class="badge">VIEW-ONLY SLIDES</span><h1>Lesson slides</h1><p class="sub">Each deck goes with a video lesson on YouTube. New slides arrive on Wednesdays.</p><div class="list">${Object.entries(DECKS).map(([id,d]) => `<a href="#${id}">${d.live ? `<img src="decks/${id}/01.webp" alt="" loading="lazy" draggable="false" style="width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none">` : `<span class="lock">Opens ${esc(d.opens)}</span>`}<div><small>${esc(d.course)}</small><b>${esc(d.title)}</b></div></a>`).join('')}</div>`;
+};
+
+const show = id => {
+  const d = DECKS[id];
+  document.title = `${d.title} | Prapulla's Alchemy`;
+  const head = `<span class="badge">${esc(d.course)}</span><h1>${esc(d.title)}</h1>`;
+  const watch = d.video ? `<a class="btn gold" href="${esc(d.video)}" target="_blank" rel="noopener">Watch the lesson</a>` : `<span class="btn gold" aria-disabled="true">Video coming soon</span>`;
+  const extras = d.links.length ? `<div class="extras"><h2>Try it yourself</h2><div class="links">${d.links.map(([t,u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>` : '';
+  if (!d.live) {
+    main.innerHTML = `${head}<p class="sub">Released together with the video lesson.</p><div class="soon"><div><span class="badge">COMING SOON</span><h2>Opens ${esc(d.opens)}</h2><p>Subscribe on YouTube to be told when the lesson goes live.</p><a class="btn gold" href="https://www.youtube.com/@prapullasalchemy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>${extras}`;
+    return;
+  }
+  const nums = Array.from({length:d.n}, (_,i) => i+1);
+  main.innerHTML = `${head}<p class="sub">Use the arrows, swipe, or your keyboard's left and right keys. Pause and try each question before you move on.</p>
+  <div class="stage"><div class="track" id="track" tabindex="0" aria-label="Slides">${nums.map(i => `<div class="slide"><img src="decks/${id}/${pad(i)}.webp" alt="Slide ${i} of ${d.n}" ${i>2?'loading="lazy"':''} draggable="false"><span class="shield"></span></div>`).join('')}</div></div>
+  <div class="bar"><button class="btn" id="prev" aria-label="Previous slide">‹</button><span class="count" id="count">1 / ${d.n}</span><button class="btn" id="next" aria-label="Next slide">›</button><button class="btn" id="fs">Full screen</button><span class="grow"></span>${watch}</div>
+  <div class="thumbs" id="thumbs">${nums.map(i => `<button data-i="${i-1}" aria-label="Go to slide ${i}"><img src="decks/${id}/${pad(i)}.webp" alt="" loading="lazy" draggable="false"></button>`).join('')}</div>${extras}`;
+  const track = document.getElementById('track'), count = document.getElementById('count'), thumbs = document.getElementById('thumbs');
+  let cur = 0;
+  const go = i => { cur = Math.max(0, Math.min(d.n-1, i)); track.scrollTo({left: cur*track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); mark(); };
+  const mark = () => { count.textContent = `${cur+1} / ${d.n}`; thumbs.querySelectorAll('button').forEach((b,j) => { b.setAttribute('aria-current', j===cur); if (j===cur) b.scrollIntoView({block:'nearest', inline:'nearest'}); }); };
+  track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) { cur = i; mark(); } }, {passive:true});
+  document.getElementById('prev').onclick = () => go(cur-1);
+  document.getElementById('next').onclick = () => go(cur+1);
+  thumbs.onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+  document.getElementById('fs').onclick = () => { const s = document.querySelector('.stage'); (s.requestFullscreen ? s.requestFullscreen() : Promise.reject()).catch(() => {}); };
+  window.onkeydown = e => { if (e.key === 'ArrowRight') go(cur+1); if (e.key === 'ArrowLeft') go(cur-1); };
+  window.onresize = () => track.scrollTo({left: cur*track.clientWidth});
+  mark();
+};
+
+const route = () => { const id = location.hash.slice(1); if (DECKS[id]) show(id); else list(); window.scrollTo(0,0); };
+document.addEventListener('contextmenu', e => { if (e.target.closest('.stage, .thumbs, .list')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
