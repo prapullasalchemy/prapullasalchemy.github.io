@@ -1,0 +1,26 @@
+/* Prapulla's Alchemy simulations: shared style */
+:root{--blue:#2F74B5;--deep:#1D4F8A;--navy:#0F1F2F;--gold:#F2B544;--light:#DCEBF7;--ink:#1B2B3A;--green:#2FA36B;--red:#D9534F;--purple:#7A5C99;--teal:#2E9AA6;--orange:#E07A3F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--blue);color:#fff;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid #8DB8E3}
+header img{width:46px;height:46px;border-radius:50%;background:#fff}
+header h1{margin:0;font-size:26px;flex:1}
+header .badge{background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:6px 14px;font-size:13px;letter-spacing:1px;white-space:nowrap}
+main{flex:1;display:grid;gap:18px;padding:18px 22px}
+.card{background:#fff;color:var(--ink);border-radius:14px;padding:16px;box-shadow:0 2px 6px rgba(11,37,69,.25)}
+.card h2{margin:0 0 8px;color:var(--deep);font-size:20px}
+.dark{background:var(--deep);color:#fff;border:1.5px solid var(--gold)}
+.dark h2{color:var(--gold)}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:8px 16px;cursor:pointer;background:var(--light);color:var(--deep)}
+button:hover{filter:brightness(.95)}
+button.gold{background:var(--gold);color:var(--navy)}
+button.blue{background:var(--blue);color:#fff}
+button.on{background:var(--deep);color:#fff;outline:2px solid var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:#5a6b7d;font-size:14px}
+canvas{display:block;width:100%;height:auto;border-radius:12px}
+footer{background:#fff;color:var(--deep);font-size:11px;padding:6px 22px;display:flex;justify-content:space-between;gap:20px}
+footer b{white-space:nowrap}
+.task{border-left:0;background:var(--light);border-radius:10px;padding:8px 12px;margin:6px 0;color:var(--ink)}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}

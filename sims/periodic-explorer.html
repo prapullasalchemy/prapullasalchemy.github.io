@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic Table Explorer | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+#pt{display:grid;grid-template-columns:repeat(18,1fr);grid-template-rows:repeat(7,1fr) 10px repeat(2,1fr);gap:3px}
+.el{aspect-ratio:1/1.05;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px solid transparent;font-weight:700;line-height:1;user-select:none;transition:transform .1s,opacity .2s}
+.el small{font-size:9px;font-weight:400;align-self:flex-start;margin-left:4px}
+.el span{font-size:clamp(10px,1.25vw,18px)}
+.el:hover{transform:scale(1.12);z-index:2;border-color:var(--navy)}
+.el.sel{border-color:var(--navy);outline:3px solid var(--gold);z-index:3}
+.el.dim{opacity:.22}
+.ph{display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--ink)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+#info h2{font-size:28px;margin:0}
+#info .z{font-size:15px;color:#5a6b7d}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:16px;margin-top:8px}
+.facts b{color:var(--deep)}
+#quiz{font-size:18px;font-weight:700;min-height:48px}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Periodic Table Explorer</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <div class="row" style="margin-bottom:10px"><b style="color:var(--deep)">Colour by:</b><span class="row" id="modes"></span></div>
+    <div id="pt"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card" id="info"></div>
+    <div class="card dark">
+      <h2>Find it! <span id="score" style="float:right;color:#fff"></span></h2>
+      <div id="quiz">Press start, then click the element that matches the clue.</div>
+      <div class="row"><button class="gold" id="qstart">Start / next clue</button><span id="qfb" style="font-weight:700"></span></div>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>Electron shells shown for Z = 1 to 36. Ar values rounded to 1 d.p. Not endorsed by the IBO or Cambridge.</span></footer>
+<script src="elements.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const STATE = { solid: ["#BFD9F0", "#1D4F8A", "Solid"], liquid: ["#2E9AA6", "#fff", "Liquid"], gas: ["#F2B544", "#0F1F2F", "Gas"], unknown: ["#C8CED6", "#1B2B3A", "Unknown"] };
+const METAL = (e) => ["nonmetal", "halogen", "noble"].includes(e.cat) ? "non" : e.cat === "metalloid" ? "mid" : "met";
+const MN = { met: ["#BFD9F0", "#1D4F8A", "Metals"], mid: ["#2E9AA6", "#fff", "Metalloids"], non: ["#2FA36B", "#fff", "Non-metals"] };
+const OUT = (e) => e.group === 1 ? 1 : e.group === 2 ? 2 : e.group >= 13 && e.group <= 17 ? e.group - 10 : e.group === 18 ? (e.z === 2 ? 2 : 8) : null;
+const OC = ["#fff", "#E07A3F", "#F4B183", "#D8E8B5", "#BFD9F0", "#9FC5E8", "#7A5C99", "#2FA36B", "#F2B544"];
+const MODES = {
+  family: { label: "Family", col: (e) => CATS[e.cat], legend: () => Object.values(CATS) },
+  state: { label: "State at 25 °C", col: (e) => STATE[e.state], legend: () => Object.values(STATE) },
+  metal: { label: "Metal or non-metal", col: (e) => MN[METAL(e)], legend: () => Object.values(MN) },
+  outer: { label: "Outer electrons", col: (e) => { const o = OUT(e); return o ? [OC[o], o >= 6 && o !== 8 ? "#fff" : "#0F1F2F"] : ["#E9EEF3", "#8A97A6"]; }, legend: () => [1, 2, 3, 4, 5, 6, 7, 8].map((o) => [OC[o], "#000", o + (o === 8 ? " (full)" : "")]) },
+};
+let mode = "family", sel = 11, quiz = null, score = [0, 0];
+Object.entries(MODES).forEach(([k, m]) => { const b = document.createElement("button"); b.textContent = m.label; b.dataset.k = k; b.onclick = () => { mode = k; paint(); }; $("modes").appendChild(b); });
+const cells = {};
+ELEMENTS.forEach((e) => {
+  const d = document.createElement("div"); d.className = "el"; d.style.gridRow = e.row; d.style.gridColumn = e.col;
+  d.innerHTML = `<small>${e.z}</small><span>${e.sym}</span>`; d.title = e.name; d.onclick = () => click(e.z); cells[e.z] = d; $("pt").appendChild(d);
+});
+[[6, "57–71"], [7, "89–103"]].forEach(([r, t]) => { const d = document.createElement("div"); d.className = "ph"; d.style.gridRow = r; d.style.gridColumn = 3; d.textContent = t; d.style.color = "#1D4F8A"; $("pt").appendChild(d); });
+function paint() {
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("on", b.dataset.k === mode));
+  ELEMENTS.forEach((e) => { const [bg, fg] = MODES[mode].col(e); const d = cells[e.z]; d.style.background = bg; d.style.color = fg; d.classList.toggle("sel", e.z === sel); });
+  $("legend").innerHTML = MODES[mode].legend().map(([bg, , l]) => `<span><i style="background:${bg};border:1px solid #9bb"></i>${l}</span>`).join("");
+}
+function info(z) {
+  const e = ELEMENTS[z - 1], sh = e.shells;
+  let svg = "";
+  if (sh) {
+    const S = 150, c = S / 2, n = sh.length; let s = `<svg viewBox="0 0 ${S} ${S}" width="150" height="150" style="float:right">`;
+    sh.forEach((k, i) => { const r = 18 + (i + 1) * (52 / n); s += `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#2F74B5" stroke-width="1.5"/>`; for (let j = 0; j < k; j++) { const a = -Math.PI / 2 + 2 * Math.PI * j / k; s += `<circle cx="${c + r * Math.cos(a)}" cy="${c + r * Math.sin(a)}" r="3.6" fill="#F2B544" stroke="#B07D12" stroke-width=".8"/>`; } });
+    s += `<circle cx="${c}" cy="${c}" r="15" fill="#1D4F8A"/><text x="${c}" y="${c + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${e.sym}</text></svg>`; svg = s;
+  }
+  const out = OUT(e);
+  $("info").innerHTML = `${svg}<div class="z">Atomic number ${e.z}</div><h2>${e.name} (${e.sym})</h2>
+  <div class="facts"><b>Ar</b><span>${e.ar}</span><b>Group</b><span>${e.group ?? (e.cat === "lanthanide" ? "Lanthanide (f-block)" : "Actinide (f-block)")}</span><b>Period</b><span>${e.period}</span>
+  <b>Family</b><span>${CATS[e.cat][2]}</span><b>State at 25 °C</b><span>${e.state}</span>
+  <b>Shells</b><span>${sh ? sh.join(", ") : "beyond MYP level"}</span><b>Outer electrons</b><span>${out ?? "varies (transition element)"}</span></div>`;
+}
+function click(z) {
+  sel = z; paint(); info(z);
+  if (quiz) {
+    const ok = quiz.test(ELEMENTS[z - 1]); score[1]++; if (ok) score[0]++;
+    $("qfb").textContent = ok ? "Correct!" : `Not quite: try ${quiz.ans}`; $("qfb").style.color = ok ? "#7CE0A8" : "#FFB3B0";
+    $("score").textContent = `${score[0]} / ${score[1]}`; if (ok) quiz = null;
+  }
+}
+function newClue() {
+  const pool = ELEMENTS.filter((e) => e.z <= 36 && e.group);
+  const e = pool[Math.floor(Math.random() * pool.length)];
+  const kinds = [
+    () => ({ q: `Period ${e.period}, Group ${e.group}`, test: (x) => x.z === e.z }),
+    () => ({ q: `Electron arrangement ${e.shells.join(", ")}`, test: (x) => x.z === e.z }),
+    () => ({ q: `Atomic number ${e.z}`, test: (x) => x.z === e.z }),
+    () => ({ q: `The halogen in period ${[2, 3, 4][Math.floor(Math.random() * 3)]}`, special: true }),
+  ];
+  let c = kinds[Math.floor(Math.random() * (e.z <= 20 ? 4 : 3))]();
+  if (c.special) { const p = +c.q.slice(-1); const h = ELEMENTS.find((x) => x.group === 17 && x.period === p); c = { q: c.q, test: (x) => x.z === h.z, ans: h.name }; }
+  else c.ans = e.name;
+  quiz = c; $("quiz").textContent = "Find: " + c.q; $("qfb").textContent = "";
+}
+$("qstart").onclick = newClue;
+paint(); info(sel);
+</script>
+</body>
+</html>
