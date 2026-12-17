@@ -403,7 +403,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><span><b>Prapulla's Alchemy</b><small>International chemistry, explained</small></span></a>
     <nav aria-label="Main">
-      <a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#videos">Videos</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
+      <a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#practice">Practice</a><a href="#videos">Videos</a><a href="#sims">Simulations</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -472,6 +472,15 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
     <p class="lead">Short, clear chemistry videos on YouTube, grouped into series. Subscribe to get each new video as it comes out.</p>
     <div class="tiles" id="plist"></div>
     <div class="row" style="margin-top:26px"><a class="btn gold" href="https://www.youtube.com/@prapullasalchemy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a><a class="btn ghost" href="https://www.youtube.com/@prapullasalchemy/playlists" target="_blank" rel="noopener">All playlists</a></div>
+  </div>
+</section>
+
+<section class="band" id="sims">
+  <div class="wrap">
+    <h2>Interactive simulations</h2>
+    <p class="lead">Try the experiments yourself, right in your browser, on a computer, tablet or phone. Each one goes with a lesson.</p>
+    <div class="tiles" id="simlist"></div>
+    <div class="row" style="margin-top:24px"><a class="btn blue" href="sims/">See all simulations</a></div>
   </div>
 </section>
 
@@ -638,6 +647,13 @@ const playlists=[
   {s:"Lf",c:"#8e5bb5",t:"Lifestyle chemistry",d:"The chemistry hidden in daily life: food, home, health and more.",u:"https://www.youtube.com/playlist?list=PLetLTh8tP6rE"}
 ];
 document.getElementById('plist').innerHTML=playlists.map((p,i)=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}" target="_blank" rel="noopener"><span class="n">Series ${i+1}</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Watch on YouTube</span></a>`).join('');
+const sims=[
+  {s:"Au",c:"#e76f51",t:"Gold foil experiment",d:"Fire alpha particles at gold foil and see why Rutherford changed the model of the atom.",u:"sims/rutherford.html"},
+  {s:"Ba",c:"#2F74B5",t:"Build an atom",d:"Add protons, neutrons and electrons, and watch the element, mass and charge change.",u:"sims/build-an-atom.html"},
+  {s:"Im",c:"#2a9d8f",t:"Isotope mixer",d:"Mix isotopes and see how relative atomic mass is worked out.",u:"sims/isotope-mixer.html"},
+  {s:"Pe",c:"#8e5bb5",t:"Periodic table explorer",d:"Explore the elements, groups, periods and trends across the periodic table.",u:"sims/periodic-explorer.html"}
+];
+document.getElementById('simlist').innerHTML=sims.map(p=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}"><span class="n">MYP Year 4 · Unit 1</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Open the simulation</span></a>`).join('');
 const faqs=[
   ["Students",[
     ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
