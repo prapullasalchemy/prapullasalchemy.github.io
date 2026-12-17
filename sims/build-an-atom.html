@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an Atom | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pc{border-radius:12px;padding:10px;text-align:center;color:#fff}
+.pc .n{font-size:34px;font-weight:700;line-height:1.1}
+.pc .lbl{font-weight:700;font-size:15px}
+.pc button{min-width:46px;font-size:20px;padding:4px 12px;margin:4px 2px}
+.p{background:var(--red)}.nn{background:#8A97A6}.e{background:var(--gold);color:var(--navy)}
+.tile{width:150px;height:160px;border:3px solid var(--blue);border-radius:6px;position:relative;margin:0 auto;background:#fff}
+.tile .a{position:absolute;left:10px;top:6px;font-size:26px;font-weight:700;color:var(--blue)}
+.tile .zz{position:absolute;left:10px;bottom:6px;font-size:26px;font-weight:700;color:var(--red)}
+.tile .s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;color:var(--deep)}
+.tile .c{position:absolute;right:8px;top:6px;font-size:24px;font-weight:700;color:var(--green)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:16px;margin-top:10px}
+.facts b{color:var(--deep)}
+#name{font-size:26px;font-weight:700;color:var(--deep);text-align:center;margin-top:8px}
+#kind{text-align:center;font-weight:700;margin-top:2px}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Build an Atom (and ions and isotopes)</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <canvas id="cv" width="900" height="560" aria-label="Atom diagram"></canvas>
+    <div class="ctrl">
+      <div class="pc p"><div class="lbl">Protons</div><div class="n" id="np">0</div><button data-k="p" data-d="-1">−</button><button data-k="p" data-d="1">+</button></div>
+      <div class="pc nn"><div class="lbl">Neutrons</div><div class="n" id="nn">0</div><button data-k="n" data-d="-1">−</button><button data-k="n" data-d="1">+</button></div>
+      <div class="pc e"><div class="lbl">Electrons</div><div class="n" id="ne">0</div><button data-k="e" data-d="-1">−</button><button data-k="e" data-d="1">+</button></div>
+    </div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <div class="tile"><span class="a" id="tA"></span><span class="s" id="tS">?</span><span class="zz" id="tZ"></span><span class="c" id="tC"></span></div>
+      <div id="name">Add a proton to start</div>
+      <div id="kind" class="muted"></div>
+      <div class="facts">
+        <div><b>Atomic number (Z):</b> <span id="fZ">0</span></div><div><b>Mass number (A):</b> <span id="fA">0</span></div>
+        <div><b>Overall charge:</b> <span id="fC">0</span></div><div><b>Electron arrangement:</b> <span id="fE">–</span></div>
+      </div>
+    </div>
+    <div class="card dark">
+      <h2>Challenges</h2>
+      <div class="row" id="chips"></div>
+      <div id="goal" style="font-size:20px;font-weight:700;margin:10px 0 6px"></div>
+      <div class="row"><button class="gold" id="check">Check my build</button><button id="reset">Reset</button><span id="fb" style="font-weight:700"></span></div>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>Shells drawn as in MYP/IGCSE diagrams (2, 8, 8, 2). Not to scale: a real nucleus is about 100,000 times smaller than the atom. Not endorsed by the IBO or Cambridge.</span></footer>
+<script src="elements.js"></script>
+<script>
+const st = { p: 0, n: 0, e: 0 };
+const MAX = { p: 20, n: 24, e: 22 };
+const CH = [
+  ["Lithium-7 atom", 3, 4, 3], ["Carbon-12 atom", 6, 6, 6], ["Carbon-14 atom", 6, 8, 6], ["Oxygen-16 atom", 8, 8, 8],
+  ["Sodium ion, Na⁺ (sodium-23)", 11, 12, 10], ["Oxide ion, O²⁻ (oxygen-16)", 8, 8, 10], ["Magnesium ion, Mg²⁺ (magnesium-24)", 12, 12, 10], ["Chloride ion, Cl⁻ (chlorine-35)", 17, 18, 18],
+];
+let goal = 0;
+const $ = (id) => document.getElementById(id);
+const sup = (c) => c === 0 ? "" : (Math.abs(c) > 1 ? Math.abs(c) : "") + (c > 0 ? "+" : "−");
+function render() {
+  $("np").textContent = st.p; $("nn").textContent = st.n; $("ne").textContent = st.e;
+  const el = st.p ? ELEMENTS[st.p - 1] : null, A = st.p + st.n, c = st.p - st.e;
+  $("tS").textContent = el ? el.sym : "?"; $("tA").textContent = st.p ? A : ""; $("tZ").textContent = st.p ? st.p : ""; $("tC").textContent = st.p ? sup(c) : "";
+  $("fZ").textContent = st.p; $("fA").textContent = A; $("fC").textContent = c === 0 ? "0 (neutral)" : (c > 0 ? "+" : "−") + Math.abs(c);
+  $("fE").textContent = st.e ? simpleShells(st.e).join(", ") : "–";
+  $("name").textContent = el ? `${el.name}-${A}` : "Add a proton to start";
+  let kind = "";
+  if (el) {
+    if (c === 0) kind = "Neutral atom: protons = electrons";
+    else if (c > 0) kind = `Positive ion: ${c} electron${c > 1 ? "s" : ""} lost`;
+    else kind = `Negative ion: ${-c} electron${c < -1 ? "s" : ""} gained`;
+    if (st.n === 0 && st.p > 1) kind += " (no neutrons: this nucleus would not hold together)";
+  } else if (st.n || st.e) kind = "No protons, so no element yet";
+  $("kind").textContent = kind;
+  draw();
+}
+function draw() {
+  const cv = $("cv"), g = cv.getContext("2d"), W = cv.width, H = cv.height, cx = W / 2, cy = H / 2;
+  g.clearRect(0, 0, W, H); g.fillStyle = "#1D4F8A"; g.fillRect(0, 0, W, H);
+  const sh = st.e ? simpleShells(st.e) : [];
+  const nuc = st.p + st.n, nr = nuc ? Math.max(22, Math.sqrt(nuc) * 11) : 22;
+  const nShells = Math.max(sh.length, 4);
+  for (let i = 0; i < nShells; i++) {
+    const r = nr + 38 + i * ((Math.min(H / 2 - 20, 260) - nr - 38) / 3);
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.strokeStyle = i < sh.length ? "#ffffff" : "rgba(255,255,255,.18)"; g.lineWidth = 2; g.stroke();
+    const cnt = sh[i] || 0;
+    for (let j = 0; j < cnt; j++) {
+      const a = -Math.PI / 2 + (2 * Math.PI * j) / cnt + (cnt > 2 ? Math.PI / 8 : 0);
+      g.beginPath(); g.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 9, 0, Math.PI * 2); g.fillStyle = "#F2B544"; g.fill();
+      g.fillStyle = "#0F1F2F"; g.font = "bold 13px Calibri, Carlito, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("−", cx + r * Math.cos(a), cy + r * Math.sin(a));
+    }
+  }
+  // nucleus: sunflower packing of protons and neutrons
+  const parts = []; for (let i = 0; i < nuc; i++) parts.push(i % 2 === 0 ? (Math.floor(i / 2) < st.p ? "p" : "n") : (Math.floor(i / 2) < st.n ? "n" : "p"));
+  let pc = parts.filter((x) => x === "p").length; // rebalance to exact counts
+  for (let i = parts.length - 1; i >= 0 && pc !== st.p; i--) { if (pc > st.p && parts[i] === "p") { parts[i] = "n"; pc--; } else if (pc < st.p && parts[i] === "n") { parts[i] = "p"; pc++; } }
+  const rr = 11;
+  parts.forEach((t, i) => {
+    const r = Math.sqrt(i + 0.5) * rr * 0.95, a = i * 2.39996;
+    const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fillStyle = t === "p" ? "#D9534F" : "#8A97A6"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1.2; g.stroke();
+    g.fillStyle = "#fff"; g.font = "bold 12px Calibri, Carlito, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t === "p" ? "+" : "", x, y);
+  });
+  if (!nuc) { g.fillStyle = "rgba(255,255,255,.7)"; g.font = "20px Calibri, Carlito, Arial"; g.textAlign = "center"; g.fillText("Use the + buttons to add particles", cx, cy); }
+}
+document.querySelectorAll(".pc button").forEach((b) => b.onclick = () => { const k = b.dataset.k; st[k] = Math.max(0, Math.min(MAX[k], st[k] + +b.dataset.d)); $("fb").textContent = ""; render(); });
+function setGoal(i) { goal = i; document.querySelectorAll("#chips button").forEach((b, j) => b.classList.toggle("on", j === i)); $("goal").textContent = "Build: " + CH[i][0]; $("fb").textContent = ""; }
+CH.forEach((c, i) => { const b = document.createElement("button"); b.textContent = i + 1; b.title = c[0]; b.onclick = () => setGoal(i); $("chips").appendChild(b); });
+$("check").onclick = () => {
+  const [, p, n, e] = CH[goal]; const f = $("fb");
+  if (st.p === p && st.n === n && st.e === e) { f.className = "ok"; f.style.color = "#7CE0A8"; f.textContent = "Correct! Well built."; }
+  else { f.className = "bad"; f.style.color = "#FFB3B0"; f.textContent = st.p !== p ? "Check the protons: they decide the element." : st.n !== n ? "Check the neutrons: A − Z." : "Check the electrons: think about the charge."; }
+};
+$("reset").onclick = () => { st.p = st.n = st.e = 0; $("fb").textContent = ""; render(); };
+setGoal(0); render();
+</script>
+</body>
+</html>

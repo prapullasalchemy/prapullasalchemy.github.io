@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isotope Mixer | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:10px auto 0;max-width:440px}
+#grid div{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:background .25s}
+.i1{background:var(--blue);color:#fff}.i2{background:var(--gold);color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.big{font-size:44px;font-weight:700;color:var(--gold);text-align:center}
+.work{font-size:19px;line-height:1.6;color:var(--ink)}
+.line{position:relative;height:70px;margin:16px 10px 4px}
+.line .bar{position:absolute;top:30px;left:0;right:0;height:6px;background:var(--light);border-radius:3px}
+.line .tick{position:absolute;top:8px;transform:translateX(-50%);font-weight:700;color:var(--deep);text-align:center;font-size:14px}
+.line .mark{position:absolute;top:22px;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--deep);transform:translateX(-50%);transition:left .25s}
+.line .ml{position:absolute;top:48px;transform:translateX(-50%);font-weight:700;color:var(--deep);white-space:nowrap;transition:left .25s}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Isotope Mixer: Relative Atomic Mass</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <div class="row"><b style="color:var(--deep)">Element:</b><span id="els" class="row"></span></div>
+    <h2 style="margin-top:14px">A sample of 100 atoms</h2>
+    <div class="row" style="justify-content:space-between"><span id="l1" style="font-weight:700;color:var(--blue)"></span><span id="l2" style="font-weight:700;color:#B07D12"></span></div>
+    <input type="range" id="sl" min="0" max="100" value="75" aria-label="Percentage of the lighter isotope">
+    <div id="grid"></div>
+    <div class="row" style="margin-top:12px"><button class="gold" id="nat">Use natural abundance</button><button id="half">50 : 50</button></div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>Weighted average</h2>
+      <div class="work" id="work"></div>
+      <div class="line" id="line"></div>
+    </div>
+    <div class="card dark">
+      <h2>Your challenge</h2>
+      <div id="chal" style="font-size:17px;line-height:1.4"></div>
+      <div class="big" id="ar"></div>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>Ar = (% of isotope 1 × mass 1 + % of isotope 2 × mass 2) ÷ 100. Isotope masses rounded to mass numbers. Not endorsed by the IBO or Cambridge.</span></footer>
+<script>
+const EL = {
+  Cl: { name: "Chlorine", m: [35, 37], nat: 76, chal: "Real chlorine has Ar = 35.5. Move the slider until you get 35.5. What percentage is chlorine-35?" },
+  Cu: { name: "Copper", m: [63, 65], nat: 69, chal: "Copper has Ar = 63.6 (to 1 d.p.). Which isotope is more common, and by how much?" },
+  B: { name: "Boron", m: [10, 11], nat: 20, chal: "Boron has Ar = 10.8. Find the percentage of boron-10." },
+  Br: { name: "Bromine", m: [79, 81], nat: 51, chal: "Bromine is about 51% bromine-79 and 49% bromine-81. Predict Ar before you move the slider. Why is it so close to 80?" },
+  Li: { name: "Lithium", m: [6, 7], nat: 8, chal: "Lithium has Ar = 6.9. Is lithium-6 or lithium-7 more common?" },
+};
+let cur = "Cl";
+const $ = (id) => document.getElementById(id);
+Object.entries(EL).forEach(([k, e]) => { const b = document.createElement("button"); b.textContent = e.name; b.dataset.k = k; b.onclick = () => pick(k); $("els").appendChild(b); });
+for (let i = 0; i < 100; i++) $("grid").appendChild(document.createElement("div"));
+function pick(k) { cur = k; document.querySelectorAll("#els button").forEach((b) => b.classList.toggle("on", b.dataset.k === k)); $("chal").textContent = EL[k].chal; $("sl").value = 50; render(); }
+function render() {
+  const e = EL[cur], p1 = +$("sl").value, p2 = 100 - p1, [m1, m2] = e.m, ar = (p1 * m1 + p2 * m2) / 100;
+  $("l1").textContent = `${e.name}-${m1}: ${p1}%`; $("l2").textContent = `${e.name}-${m2}: ${p2}%`;
+  [...$("grid").children].forEach((d, i) => { d.className = i < p1 ? "i1" : "i2"; d.textContent = i < p1 ? m1 : m2; });
+  $("work").innerHTML = `Ar = (${p1} × ${m1} + ${p2} × ${m2}) ÷ 100<br>Ar = (${p1 * m1} + ${p2 * m2}) ÷ 100<br><b style="color:var(--deep);font-size:24px">Ar = ${ar.toFixed(2)}</b>`;
+  $("ar").textContent = "Ar = " + ar.toFixed(1);
+  const f = (ar - m1) / (m2 - m1) * 100;
+  $("line").innerHTML = `<div class="bar"></div><div class="tick" style="left:0%">${m1}</div><div class="tick" style="left:100%">${m2}</div><div class="mark" style="left:${f}%"></div><div class="ml" style="left:${f}%">${ar.toFixed(1)}</div>`;
+}
+$("sl").oninput = render;
+$("nat").onclick = () => { $("sl").value = EL[cur].nat; render(); };
+$("half").onclick = () => { $("sl").value = 50; render(); };
+pick("Cl");
+</script>
+</body>
+</html>

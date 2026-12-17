@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Foil Experiment | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.stat{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;margin:6px 0;font-weight:700;font-size:17px}
+.stat span:last-child{font-size:26px}
+.s1{background:#E3F4EA;color:#1E7A4F}.s2{background:#FFF1D2;color:#8A5B00}.s3{background:#FBE1E0;color:#A12C28}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Rutherford's Gold Foil Experiment (1911)</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <div class="row" style="margin-bottom:10px">
+      <b style="color:var(--deep)">Model:</b>
+      <button id="mPud" class="on">Plum pudding (prediction)</button>
+      <button id="mNuc">Nuclear model (what happened)</button>
+      <span style="flex:1"></span>
+      <button class="gold" id="fire">Fire 1</button><button class="blue" id="stream">Start beam</button><button id="clear">Clear</button>
+    </div>
+    <canvas id="cv" width="1000" height="560" aria-label="Alpha particles hitting gold atoms"></canvas>
+    <p class="muted" style="margin:8px 0 0">Zoomed in to the atoms of the foil. Nucleus size and the number of bounce-backs are exaggerated so you can see them; in the real experiment only about 1 in 8,000 alpha particles bounced back.</p>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>Alpha particles</h2>
+      <div class="stat s1"><span>Went straight through</span><span id="c1">0</span></div>
+      <div class="stat s2"><span>Deflected a little</span><span id="c2">0</span></div>
+      <div class="stat s3"><span>Bounced back</span><span id="c3">0</span></div>
+    </div>
+    <div class="card dark">
+      <h2 id="qh">Predict first</h2>
+      <div id="qt" style="font-size:16px;line-height:1.35">In the plum pudding model, positive charge is spread thinly through the whole atom. Fire the beam. Do any alpha particles bounce back?</div>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>Alpha particles are positive (2+). Like charges repel. Not endorsed by the IBO or Cambridge.</span></footer>
+<script>
+const cv = document.getElementById("cv"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+let mode = "pud", parts = [], streaming = false, cnt = [0, 0, 0];
+const ATOMS = []; const R = 52;
+for (let c = 0; c < 4; c++) for (let r = -1; r < 7; r++) ATOMS.push({ x: 560 + c * 92, y: r * 92 + (c % 2 ? 46 : 0) + 50 });
+const TEXT = {
+  pud: ["Predict first", "In the plum pudding model, positive charge is spread thinly through the whole atom. Fire the beam. Do any alpha particles bounce back?"],
+  nuc: ["What Rutherford saw", "Most alpha particles pass straight through: the atom is mostly empty space. A few are deflected, and a very few bounce back: they hit a tiny, dense, positive nucleus. \"It was as if you fired a shell at tissue paper and it came back.\""],
+};
+function setMode(m) { mode = m; parts = []; cnt = [0, 0, 0]; upd(); document.getElementById("mPud").classList.toggle("on", m === "pud"); document.getElementById("mNuc").classList.toggle("on", m === "nuc"); document.getElementById("qh").textContent = TEXT[m][0]; document.getElementById("qt").textContent = TEXT[m][1]; }
+function fire() { parts.push({ x: 40, y: 40 + Math.random() * (H - 80), vx: 5, vy: 0, trail: [], done: false }); }
+function upd() { ["c1", "c2", "c3"].forEach((id, i) => document.getElementById(id).textContent = cnt[i]); }
+function step() {
+  for (const p of parts) {
+    if (p.done) continue;
+    for (let k = 0; k < 2; k++) {
+      if (mode === "nuc") {
+        for (const a of ATOMS) {
+          const dx = p.x - a.x, dy = p.y - a.y, d2 = dx * dx + dy * dy;
+          if (d2 < 144) { const d = Math.sqrt(d2) + 0.5, f = 80 / (d2 + 4) * Math.pow(1 - Math.sqrt(d2) / 12, 2); p.vx += f * dx / d; p.vy += f * dy / d; }
+        }
+        const sp = Math.hypot(p.vx, p.vy); p.vx *= 5 / sp; p.vy *= 5 / sp;
+      } else {
+        for (const a of ATOMS) { const dx = p.x - a.x, dy = p.y - a.y; if (dx * dx + dy * dy < R * R) p.vy += (dy / R) * 0.004; }
+      }
+      p.x += p.vx; p.y += p.vy;
+    }
+    p.trail.push([p.x, p.y]); if (p.trail.length > 400) p.trail.shift();
+    if (p.x > W + 10 || p.x < -10 || p.y < -10 || p.y > H + 10) {
+      p.done = true; const ang = Math.abs(Math.atan2(p.vy, p.vx)) * 180 / Math.PI;
+      cnt[ang < 8 ? 0 : ang < 90 ? 1 : 2]++; upd();
+    }
+  }
+  parts = parts.filter((p) => !p.done || p.trail.length > 0);
+  parts.forEach((p) => { if (p.done) p.trail.splice(0, 6); });
+}
+function draw() {
+  g.fillStyle = "#16365E"; g.fillRect(0, 0, W, H);
+  // source
+  g.fillStyle = "#8A97A6"; g.fillRect(0, H / 2 - 60, 26, 120); g.fillStyle = "#fff"; g.font = "bold 15px Calibri, Carlito, Arial"; g.save(); g.translate(17, H / 2); g.rotate(-Math.PI / 2); g.textAlign = "center"; g.fillText("alpha source", 0, -20); g.restore();
+  for (const a of ATOMS) {
+    if (mode === "pud") {
+      const grd = g.createRadialGradient(a.x, a.y, 4, a.x, a.y, R); grd.addColorStop(0, "rgba(242,181,68,.55)"); grd.addColorStop(1, "rgba(242,181,68,.25)");
+      g.beginPath(); g.arc(a.x, a.y, R, 0, 7); g.fillStyle = grd; g.fill();
+      for (let k = 0; k < 6; k++) { const t = k * 1.05 + a.x; g.beginPath(); g.arc(a.x + Math.cos(t) * R * 0.55, a.y + Math.sin(t) * R * 0.55, 4, 0, 7); g.fillStyle = "#F2B544"; g.fill(); }
+    } else {
+      g.beginPath(); g.arc(a.x, a.y, R, 0, 7); g.strokeStyle = "rgba(255,255,255,.18)"; g.setLineDash([4, 6]); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.arc(a.x, a.y, 5, 0, 7); g.fillStyle = "#D9534F"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 1; g.stroke();
+    }
+  }
+  g.fillStyle = "rgba(255,255,255,.85)"; g.font = "bold 16px Calibri, Carlito, Arial"; g.textAlign = "left";
+  g.fillText(mode === "pud" ? "Gold atoms: spread-out positive charge with electrons dotted in" : "Gold atoms: tiny positive nucleus, mostly empty space", 50, 24);
+  for (const p of parts) {
+    g.beginPath(); p.trail.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 2; g.stroke();
+    if (!p.done) { g.beginPath(); g.arc(p.x, p.y, 6, 0, 7); g.fillStyle = "#7CE0A8"; g.fill(); }
+  }
+}
+let tick = 0;
+function loop() { tick++; if (streaming && tick % 6 === 0) fire(); step(); draw(); requestAnimationFrame(loop); }
+document.getElementById("mPud").onclick = () => setMode("pud");
+document.getElementById("mNuc").onclick = () => setMode("nuc");
+document.getElementById("fire").onclick = fire;
+document.getElementById("stream").onclick = (e) => { streaming = !streaming; e.target.textContent = streaming ? "Stop beam" : "Start beam"; };
+document.getElementById("clear").onclick = () => setMode(mode);
+setMode("pud"); loop();
+</script>
+</body>
+</html>
