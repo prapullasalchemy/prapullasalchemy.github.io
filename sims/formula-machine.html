@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ionic Formula Machine | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.ions{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 12px}
+.ions button{padding:7px 2px;border-radius:10px;font-size:17px}
+.ions.pos button{background:#FBE3D3;color:#8a3d12}.ions.neg button{background:#D8F0E3;color:#1E7A4F}
+.ions button.on{background:var(--deep);color:#fff;outline:3px solid var(--gold)}
+.lbl{font-weight:700;color:var(--deep)}
+.machine{background:var(--deep);border-radius:12px;padding:14px 16px;color:#fff;margin-top:6px}
+.track{display:flex;gap:0;min-height:62px;align-items:stretch;margin:6px 0;flex-wrap:nowrap;overflow:hidden}
+.tile{height:58px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;border:2px solid var(--deep);border-radius:8px;animation:pop .25s}
+.tile.p{background:var(--gold);color:var(--navy)}.tile.n{background:#7FD1A7;color:#0d3d27}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.scale{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-top:4px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#formula{font-size:46px;font-weight:700;text-align:center;color:var(--gold);min-height:58px}
+#name{font-size:22px;text-align:center;font-weight:700}
+#status{font-size:17px;line-height:1.45;margin-top:6px}
+#target{font-size:26px;font-weight:700;color:var(--deep);text-align:center;margin:6px 0}
+#score{font-weight:700;color:var(--green)}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Ionic Formula Machine</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <div class="lbl">Positive ions (cations)</div><div class="ions pos" id="cats"></div>
+    <div class="lbl">Negative ions (anions)</div><div class="ions neg" id="ans"></div>
+    <div class="machine">
+      <div style="font-weight:700;color:var(--gold)">Charge balance: the two rows must be the same length</div>
+      <div class="track" id="tp"></div>
+      <div class="track" id="tn"></div>
+      <div class="scale"><span id="sp">+0</span><span id="bal">Add some ions</span><span id="sn">−0</span></div>
+    </div>
+    <div class="ctl">
+      <button class="gold" id="ap">+ add cation</button><button id="rp">− remove cation</button>
+      <button class="gold" id="an">+ add anion</button><button id="rn">− remove anion</button>
+      <button class="blue" id="auto">Balance it for me</button><button id="clr">Clear</button>
+    </div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card dark">
+      <h2>Your compound</h2>
+      <div id="formula">?</div><div id="name"></div>
+      <div id="status">Pick one cation and one anion, then add ions until the positive and negative charges are equal.</div>
+    </div>
+    <div class="card">
+      <h2>Challenge mode <span id="score"></span></h2>
+      <div class="muted">Build the compound named below, then press Check.</div>
+      <div id="target"></div>
+      <div class="row" style="justify-content:center"><button class="gold" id="chk">Check</button><button id="nxt">Next compound</button></div>
+      <div id="fb" style="text-align:center;margin-top:8px;font-size:17px"></div>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>The total positive charge must equal the total negative charge. Brackets go round polyatomic ions when there is more than one. Not endorsed by the IBO or Cambridge.</span></footer>
+<script>
+const CAT = [["Na","+",1,"sodium"],["K","+",1,"potassium"],["Ag","+",1,"silver"],["NH4","+",1,"ammonium",1],["Mg","2+",2,"magnesium"],["Ca","2+",2,"calcium"],["Cu","2+",2,"copper(II)"],["Zn","2+",2,"zinc"],["Fe","2+",2,"iron(II)"],["Fe","3+",3,"iron(III)"],["Al","3+",3,"aluminium"],["Pb","2+",2,"lead(II)"]];
+const AN = [["Cl","−",1,"chloride"],["Br","−",1,"bromide"],["I","−",1,"iodide"],["OH","−",1,"hydroxide",1],["NO3","−",1,"nitrate",1],["O","2−",2,"oxide"],["S","2−",2,"sulfide"],["SO4","2−",2,"sulfate",1],["CO3","2−",2,"carbonate",1],["N","3−",3,"nitride"],["PO4","3−",3,"phosphate",1],["F","−",1,"fluoride"]];
+const $ = (id) => document.getElementById(id);
+let ci = null, ai = null, np = 0, nn = 0, target = null, score = 0, tries = 0;
+const sub = (s) => s.replace(/(\d+)/g, "<sub>$1</sub>");
+const ion = (x) => sub(x[0]) + "<sup>" + x[1] + "</sup>";
+function mk(list, id, set) { list.forEach((x, i) => { const b = document.createElement("button"); b.innerHTML = ion(x); b.title = x[3]; b.onclick = () => { set(i); np = nn = 0; draw(); }; $(id).appendChild(b); }); }
+mk(CAT, "cats", (i) => (ci = i)); mk(AN, "ans", (i) => (ai = i));
+const part = (x, n) => n <= 1 ? sub(x[0]) : x[4] ? "(" + sub(x[0]) + ")<sub>" + n + "</sub>" : sub(x[0]) + "<sub>" + n + "</sub>";
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function draw() {
+  document.querySelectorAll("#cats button").forEach((b, i) => b.classList.toggle("on", i === ci));
+  document.querySelectorAll("#ans button").forEach((b, i) => b.classList.toggle("on", i === ai));
+  const U = 72, c = CAT[ci], a = AN[ai];
+  $("tp").innerHTML = c ? Array.from({ length: np }, () => `<div class="tile p" style="width:${c[2] * U}px">${ion(c)}</div>`).join("") : "";
+  $("tn").innerHTML = a ? Array.from({ length: nn }, () => `<div class="tile n" style="width:${a[2] * U}px">${ion(a)}</div>`).join("") : "";
+  const P = c ? np * c[2] : 0, N = a ? nn * a[2] : 0;
+  $("sp").textContent = "+" + P; $("sn").textContent = "−" + N;
+  const ok = P > 0 && P === N;
+  $("bal").innerHTML = !P && !N ? "Add some ions" : ok ? '<span style="color:#7FD1A7">✓ Balanced: overall charge 0</span>' : `Overall charge ${P - N > 0 ? "+" : "−"}${Math.abs(P - N)}`;
+  if (!c || !a) { $("formula").textContent = "?"; $("name").textContent = ""; $("status").textContent = "Pick one cation and one anion, then add ions until the positive and negative charges are equal."; return; }
+  $("name").textContent = c[3] + " " + a[3];
+  if (ok) {
+    const g = gcd(np, nn);
+    $("formula").innerHTML = part(c, np / g) + part(a, nn / g);
+    $("status").innerHTML = g > 1 ? `Balanced, but not in the simplest ratio: divide by ${g}. The formula shows the simplest whole-number ratio of ions.` : `${np} × (${c[1]}) and ${nn} × (${a[1]}) cancel out. ${c[4] || a[4] ? "Notice the brackets: they show the whole polyatomic ion is repeated." : "No brackets are needed for simple ions."}`;
+  } else {
+    $("formula").innerHTML = "?";
+    $("status").innerHTML = P > N ? "Too much positive charge: add more anions." : N > P ? "Too much negative charge: add more cations." : "Add ions to start.";
+  }
+}
+$("ap").onclick = () => { if (ci !== null && np < 6) np++; draw(); };
+$("rp").onclick = () => { if (np) np--; draw(); };
+$("an").onclick = () => { if (ai !== null && nn < 6) nn++; draw(); };
+$("rn").onclick = () => { if (nn) nn--; draw(); };
+$("clr").onclick = () => { np = nn = 0; draw(); };
+$("auto").onclick = () => { if (ci === null || ai === null) return; const p = CAT[ci][2], n = AN[ai][2], l = p * n / gcd(p, n); np = l / p; nn = l / n; draw(); };
+const TARGETS = [[0, 0], [4, 0], [10, 5], [5, 3], [3, 7], [9, 5], [6, 4], [0, 8], [10, 7], [4, 9], [1, 10], [5, 8]];
+function next() { target = TARGETS[Math.floor(Math.random() * TARGETS.length)]; $("target").textContent = CAT[target[0]][3] + " " + AN[target[1]][3]; $("fb").textContent = ""; }
+$("nxt").onclick = next;
+$("chk").onclick = () => {
+  tries++;
+  const c = CAT[target[0]], a = AN[target[1]], l = c[2] * a[2] / gcd(c[2], a[2]);
+  const right = ci === target[0] && ai === target[1] && np * c[2] === nn * a[2] && np === l / c[2];
+  if (right) { score++; $("fb").innerHTML = '<span class="ok">Correct! ' + part(c, np) + part(a, nn) + "</span>"; }
+  else if (ci !== target[0] || ai !== target[1]) $("fb").innerHTML = '<span class="bad">Check your ions: you need ' + ion(c) + " and " + ion(a) + ".</span>";
+  else $("fb").innerHTML = '<span class="bad">Right ions. Now balance the charges in the simplest ratio.</span>';
+  $("score").textContent = `${score} / ${tries}`;
+};
+next(); draw();
+const q = new URLSearchParams(location.search);
+if (q.get("c")) { ci = +q.get("c"); ai = +q.get("a"); np = +q.get("np") || 0; nn = +q.get("nn") || 0; if (q.get("t")) { target = [+q.get("t").split(",")[0], +q.get("t").split(",")[1]]; $("target").textContent = CAT[target[0]][3] + " " + AN[target[1]][3]; } draw(); }
+</script>
+</body>
+</html>

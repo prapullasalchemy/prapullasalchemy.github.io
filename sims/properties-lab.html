@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure Detective Lab | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}
+.samples button{padding:10px 0;border-radius:12px;font-size:20px}
+.samples button.solved{background:#D8F0E3;color:#1E7A4F}
+.samples button.on{background:var(--deep);color:#fff;outline:3px solid var(--gold)}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tests button{border-radius:12px;padding:10px 8px;text-align:left}
+#stage{background:var(--deep);border-radius:12px;color:#fff;padding:14px;margin-top:12px;min-height:200px;display:flex;gap:16px;align-items:center}
+#stage svg{flex:0 0 180px}
+#msg{font-size:18px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--light);padding:6px 6px;text-align:center}
+th{background:var(--gold);color:var(--navy)}
+td:first-child{font-weight:700;color:var(--deep)}
+tr.cur td{background:#FFF6DF}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cls button{border-radius:12px;padding:10px}
+#fb{margin-top:8px;font-size:17px;min-height:48px}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Structure Detective: test the mystery solids</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <h2>1. Choose a mystery sample</h2>
+    <div class="samples" id="samples"></div>
+    <h2>2. Run a test</h2>
+    <div class="tests">
+      <button id="t_mp">🌡️ Melting point</button>
+      <button id="t_cs">💡 Conducts as a solid?</button>
+      <button id="t_cl">⚡ Conducts melted or dissolved?</button>
+      <button id="t_sol">💧 Dissolves in water?</button>
+    </div>
+    <div id="stage"><svg id="pic" viewBox="0 0 180 180" width="180" height="180"></svg><div id="msg">Pick a sample, then run tests. Each result goes into the table.</div></div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card">
+      <h2>Results table</h2>
+      <table><thead><tr><th>Sample</th><th>Melting point (°C)</th><th>Conducts (solid)</th><th>Conducts (melted or dissolved)</th><th>Dissolves in water</th><th>Structure</th></tr></thead><tbody id="tb"></tbody></table>
+    </div>
+    <div class="card dark">
+      <h2>3. What is its structure?</h2>
+      <div class="cls" id="cls"></div>
+      <div id="fb">Run at least two tests before you decide.</div>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>Values are rounded textbook data. Diamond and graphite do not melt at normal pressure (they sublime above about 3600 °C). Not endorsed by the IBO or Cambridge.</span></footer>
+<script>
+const S = [
+  { id: "A", name: "sodium chloride", mp: 801, cs: 0, cl: 1, sol: 1, st: "ionic" },
+  { id: "B", name: "paraffin wax", mp: 60, cs: 0, cl: 0, sol: 0, st: "simple" },
+  { id: "C", name: "copper", mp: 1085, cs: 1, cl: 1, sol: 0, st: "metallic" },
+  { id: "D", name: "diamond", mp: 3550, cs: 0, cl: null, sol: 0, st: "giant", note: "does not melt in the lab" },
+  { id: "E", name: "sugar (sucrose)", mp: 186, cs: 0, cl: 0, sol: 1, st: "simple" },
+  { id: "F", name: "magnesium oxide", mp: 2852, cs: 0, cl: 1, sol: 0, st: "ionic" },
+  { id: "G", name: "silicon dioxide (sand)", mp: 1710, cs: 0, cl: 0, sol: 0, st: "giant" },
+  { id: "H", name: "graphite", mp: 3650, cs: 1, cl: null, sol: 0, st: "giant", note: "does not melt in the lab" },
+];
+const ST = { ionic: "Giant ionic lattice", simple: "Simple molecular", giant: "Giant covalent", metallic: "Metallic" };
+const WHY = {
+  ionic: "High melting point (strong attraction between ions everywhere in the lattice). Conducts only when melted or dissolved, because then the ions can move.",
+  simple: "Low melting point: only the weak forces between molecules have to be overcome, not the covalent bonds. No ions or free electrons, so it does not conduct.",
+  giant: "Very high melting point: millions of strong covalent bonds must break. Usually no conduction (graphite is the exception: it has delocalised electrons between its layers).",
+  metallic: "Conducts as a solid AND when melted: delocalised electrons can move. High melting point from the strong attraction between metal ions and the electron sea.",
+};
+const $ = (id) => document.getElementById(id);
+let cur = null; const R = {}, solved = {};
+S.forEach((s, i) => { R[s.id] = {}; const b = document.createElement("button"); b.textContent = "Sample " + s.id; b.onclick = () => { cur = i; draw(); show("pick"); }; $("samples").appendChild(b); });
+Object.entries(ST).forEach(([k, v]) => { const b = document.createElement("button"); b.textContent = v; b.onclick = () => guess(k); $("cls").appendChild(b); });
+const yn = (v) => v === null || v === undefined ? "" : v ? "Yes" : "No";
+function draw() {
+  document.querySelectorAll("#samples button").forEach((b, i) => { b.classList.toggle("on", i === cur); b.classList.toggle("solved", !!solved[S[i].id]); });
+  $("tb").innerHTML = S.map((s, i) => { const r = R[s.id]; return `<tr class="${i === cur ? "cur" : ""}"><td>${s.id}${solved[s.id] ? "<br><span style='font-weight:400;font-size:12px'>" + s.name + "</span>" : ""}</td><td>${r.mp ? (s.note ? "&gt;3500 (" + s.note + ")" : s.mp) : ""}</td><td>${"cs" in r ? yn(s.cs) : ""}</td><td>${"cl" in r ? (s.cl === null ? "cannot melt it" : yn(s.cl)) : ""}</td><td>${"sol" in r ? yn(s.sol) : ""}</td><td>${solved[s.id] ? "<b style='color:#1E7A4F'>" + ST[s.st] + "</b>" : ""}</td></tr>`; }).join("");
+}
+function svgBulb(on) { return `<rect x="20" y="120" width="140" height="10" rx="5" fill="#DCEBF7"/><path d="M30 125 V60 H70 M150 125 V60 H110" stroke="#fff" stroke-width="4" fill="none"/><circle cx="90" cy="55" r="${on ? 26 : 22}" fill="${on ? "#F2B544" : "#3d5f8a"}" stroke="#fff" stroke-width="3"/>${on ? '<g stroke="#F2B544" stroke-width="4"><line x1="90" y1="10" x2="90" y2="22"/><line x1="50" y1="30" x2="60" y2="38"/><line x1="130" y1="30" x2="120" y2="38"/></g>' : ""}<rect x="60" y="135" width="60" height="30" rx="6" fill="#fff"/><text x="90" y="156" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4F8A">sample</text>`; }
+function svgThermo(v) { const h = Math.min(130, 10 + Math.log10(Math.max(v, 10)) * 34); return `<rect x="75" y="15" width="30" height="140" rx="15" fill="#fff"/><circle cx="90" cy="158" r="18" fill="#D9534F"/><rect x="83" y="${150 - h}" width="14" height="${h + 6}" fill="#D9534F"/><text x="140" y="40" fill="#fff" font-size="13">hot</text><text x="135" y="150" fill="#fff" font-size="13">cool</text>`; }
+function svgBeaker(d) { return `<path d="M45 40 V150 Q45 160 55 160 H125 Q135 160 135 150 V40" stroke="#fff" stroke-width="4" fill="none"/><rect x="48" y="80" width="84" height="77" fill="#7FB8E8" opacity=".6"/>${d ? "" : '<g fill="#fff"><rect x="70" y="135" width="14" height="14"/><rect x="92" y="140" width="12" height="12"/><rect x="80" y="122" width="10" height="10"/></g>'}`; }
+function show(t) {
+  if (cur === null) { $("msg").textContent = "Pick a sample first."; return; }
+  const s = S[cur];
+  if (t === "pick") { $("pic").innerHTML = `<polygon points="90,20 155,57 155,130 90,167 25,130 25,57" fill="#F2B544" stroke="#fff" stroke-width="4"/><text x="90" y="110" text-anchor="middle" font-size="64" font-weight="700" fill="#0F1F2F">${s.id}</text>`; $("msg").innerHTML = `<b>Sample ${s.id}</b> is a white or grey solid. What can you find out about it?`; return; }
+  R[s.id][t] = 1;
+  if (t === "mp") { $("pic").innerHTML = svgThermo(s.mp); $("msg").innerHTML = s.note ? `Sample ${s.id} did not melt, even above 3500 °C. It ${s.note}.` : `Sample ${s.id} melts at <b>${s.mp} °C</b>. ${s.mp < 300 ? "That is low: it melts easily." : s.mp < 1200 ? "That is high." : "That is very high!"}`; }
+  if (t === "cs") { $("pic").innerHTML = svgBulb(s.cs); $("msg").innerHTML = s.cs ? "The bulb lights: the solid <b>conducts</b>." : "The bulb stays off: the solid <b>does not conduct</b>."; }
+  if (t === "cl") { $("pic").innerHTML = svgBulb(!!s.cl); $("msg").innerHTML = s.cl === null ? "We could not melt it, and it does not dissolve, so this test is not possible." : s.cl ? `Melted${s.sol ? " or dissolved" : ""}, it <b>conducts</b>.` : `Melted${s.sol ? " or dissolved" : ""}, it still <b>does not conduct</b>.`; }
+  if (t === "sol") { $("pic").innerHTML = svgBeaker(s.sol); $("msg").innerHTML = s.sol ? "It <b>dissolves</b> in water." : "It <b>does not dissolve</b> in water."; }
+  draw();
+}
+["mp", "cs", "cl", "sol"].forEach((t) => ($("t_" + t).onclick = () => show(t)));
+function guess(k) {
+  if (cur === null) { $("fb").textContent = "Pick a sample first."; return; }
+  const s = S[cur], n = Object.keys(R[s.id]).length;
+  if (n < 2) { $("fb").textContent = "Run at least two tests first. Scientists use evidence!"; return; }
+  if (k === s.st) { solved[s.id] = 1; $("fb").innerHTML = `<b style="color:#7FD1A7">Correct! Sample ${s.id} is ${s.name}.</b> ${WHY[k]}`; }
+  else $("fb").innerHTML = `<b style="color:#FF9A93">Not quite.</b> Look again at your evidence. ${k === "giant" || k === "ionic" ? "Check the conductivity results." : "Check the melting point."}`;
+  draw();
+  if (Object.keys(solved).length === S.length) $("fb").innerHTML += "<br><b style='color:#F2B544'>All eight solved. Brilliant detective work!</b>";
+}
+draw();
+const q = new URLSearchParams(location.search);
+if (q.get("demo")) { ["A", "B", "C"].forEach((id) => { R[id] = { mp: 1, cs: 1, cl: 1, sol: 1 }; }); solved.A = 1; solved.B = 1; cur = 2; draw(); show("cs"); $("fb").innerHTML = "Sample C conducts as a solid and when melted. Which structure fits?"; }
+</script>
+</body>
+</html>
