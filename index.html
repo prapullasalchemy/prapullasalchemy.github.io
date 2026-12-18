@@ -394,6 +394,23 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
 .pl:hover{transform:translateY(-2px)}.pl:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pl .go{margin-top:auto;padding-top:12px;font-weight:800;font-size:14.5px;color:var(--c)}
 @media(prefers-reduced-motion:no-preference){.pl{transition:transform .15s}}
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px 28px;align-items:center;margin:22px 0 4px;padding:18px;border-radius:14px;background:rgba(0,0,0,.16)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+.ithumb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.intro h3{font-size:clamp(20px,2.2vw,26px);margin:0 0 6px}.intro p{color:#e3eefa;margin:0 0 14px}
+#courses{transition:background-color .3s}
+#courses[data-course=dp]{background-color:#0E1B36}
+#courses[data-course=dp] h2,#courses[data-course=dp] .chead h3,#courses[data-course=dp] .intro h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
+#courses[data-course=dp] .tabs button[aria-selected=true],#courses[data-course=dp] .btn.gold{background:#E3C77E;border-color:#E3C77E;color:#0E1B36}
+#courses[data-course=dp] .bar i{background:#E3C77E}
+#courses[data-course=dp] .tile{background:#F4EFE4;color:#1F2733;--c:#B38A2E!important}
+#courses[data-course=dp] .tile .sym{color:#0E1B36}
+#courses[data-course=dp] .tiles.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){#courses[data-course=dp] .tiles.six{grid-template-columns:minmax(0,1fr)}}
+#courses[data-course=dp] .tile h3{font-family:'Libre Baskerville',Georgia,serif;font-size:14.5px}
+#courses[data-course=dp] .intro{background:rgba(227,199,126,.1);border:1px solid rgba(227,199,126,.35)}
+#courses[data-course=dp] .weekly b{color:#E3C77E}
+@media(prefers-reduced-motion:reduce){#courses{transition:none}}
 .cred{padding-left:20px;color:var(--muted);font-size:15.5px}.cred li{margin-bottom:6px}
 </style>
 </head>
@@ -564,11 +581,11 @@ const LINKS = {
 };
 
 const courses = {
-  myp: {tab:"MYP 4 & 5", name:"IB MYP Years 4 and 5 Sciences (Chemistry)", sub:"Eight units across two years, in our suggested order. Every MYP school plans its own topics, so match the units to your school's plan.",
+  myp: {tab:"MYP 4 & 5", intro:{deck:"orientation",title:"New to the MYP? Start here.",text:"A 17-minute guide to MYP Years 4 and 5: criteria, grades, eAssessment and chemistry.",video:"https://youtu.be/rgAEuVvff9Y"}, name:"IB MYP Years 4 and 5 Sciences (Chemistry)", sub:"Eight units across two years, in our suggested order. Every MYP school plans its own topics, so match the units to your school's plan.",
     as:{title:"Assessed on four criteria, each out of 8", rows:[["A Knowing and understanding",25],["B Inquiring and designing",25],["C Processing and evaluating",25],["D Reflecting on the impacts of science",25]], note:"The total out of 32 converts to a 1 to 7 grade."},
     groups:[["Year 4",[["Ap","Atoms and the periodic table","Atomic structure, isotopes, electron arrangement, groups and periods.","Opens Wed 23 Dec"],["Bd","Bonding and structure","Ionic, covalent and metallic bonding and properties."],["Rx","Chemical reactions","Equations, conservation of mass, types of reaction."],["Ab","Acids and bases","pH, indicators, neutralisation and salts."]]],
             ["Year 5",[["Mo","The mole","Molar mass, reacting masses, concentration, yield."],["Re","Rates and energy","Collision theory, rate factors, energy changes."],["Ox","Redox and electrochemistry","Reactivity series, cells and electrolysis."],["Or","Organic and environmental","Hydrocarbons, fuels, polymers, our planet."]]]]},
-  dp: {tab:"IB Diploma", name:"IB Diploma Chemistry, SL and HL", sub:"Organised the way the current guide is: three Structure themes and three Reactivity themes, with HL extensions marked in every topic.",
+  dp: {tab:"IB Diploma", intro:{deck:"dp-orientation",title:"New to the IB Diploma? Start here.",text:"A friendly guide to the whole Diploma for students, parents and teachers: subjects and HL/SL choices, TOK, the Extended Essay and CAS, the 45 points and how to succeed.",video:"https://youtu.be/egN7f3UMwqg"}, name:"IB Diploma Chemistry, SL and HL", sub:"Organised the way the current guide is: three Structure themes and three Reactivity themes, with HL extensions marked in every topic.",
     as:{title:"How it's assessed (SL and HL)", rows:[["Paper 1 (1A multiple choice, 1B data-based)",36],["Paper 2 (short and extended response)",44],["Internal assessment (scientific investigation)",20]], note:"Final grades run from 1 to 7."},
     six:true,
     groups:[["Structure",[["S1","Models of the particulate nature of matter","Atoms, electron configurations, the mole, ideal gases."],["S2","Models of bonding and structure","Ionic, covalent and metallic bonding, materials."],["S3","Classification of matter","The periodic table and functional groups."]]],
@@ -588,7 +605,9 @@ tabs.innerHTML=order.map(k=>`<button role="tab" id="tab-${k}" data-k="${k}">${co
 const render=k=>{
   const c=courses[k]; let n=0;
   const tiles=c.groups.map(([g,items])=>`<div class="year">${g}</div><div class="tiles${c.six?' six':''}">`+items.map(([s,t,d,st])=>{n++;return `<article class="tile${c.six?' sm':''}${st?' next':''}" style="--c:${colors[(n-1)%4]}"><span class="n">${k==='myp'?'Unit '+n:k==='dp'?'Theme':k==='ap'?'Unit '+n:'Topic '+n}</span><span class="sym">${s}</span><h3>${t}</h3>${d?`<p>${d}</p>`:''}<span class="st">${st||(k==='myp'?'Coming soon':'Planned for 2027')}</span></article>`}).join('')+`</div>`).join('');
-  panel.innerHTML=`<div class="chead"><div><h3>${c.name}</h3><p>${c.sub}</p></div><div class="bars"><b>${c.as.title}</b>${c.as.rows.map(([l,p])=>`<div><small>${l}</small><div class="bar"><i style="width:${p*0.85}%"></i><span>${p}%</span></div></div>`).join('')}<small>${c.as.note}</small></div></div>${tiles}`;
+  const I=c.intro, intro=I?`<div class="intro"><a class="ithumb" href="slides.html#${I.deck}" aria-label="View the slides"><img src="decks/${I.deck}/01.webp" alt="" loading="lazy"></a><div><h3>${I.title}</h3><p>${I.text}</p><div class="row"><a class="btn gold" href="${I.video}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn ghost" href="slides.html#${I.deck}">View the slides</a></div></div></div>`:'';
+  document.getElementById('courses').dataset.course=k;
+  panel.innerHTML=`<div class="chead"><div><h3>${c.name}</h3><p>${c.sub}</p></div><div class="bars"><b>${c.as.title}</b>${c.as.rows.map(([l,p])=>`<div><small>${l}</small><div class="bar"><i style="width:${p*0.85}%"></i><span>${p}%</span></div></div>`).join('')}<small>${c.as.note}</small></div></div>${intro}${tiles}`;
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
 };
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;render(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k);});
@@ -641,7 +660,7 @@ ptabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)prend
 prender('myp');
 
 const playlists=[
-  {s:"Dp",c:"#2F74B5",t:"IB Diploma Chemistry",d:"Topic-by-topic lessons for IB Diploma Chemistry, SL and HL.",u:"https://www.youtube.com/playlist?list=PLc94W6PrAiLw"},
+  {s:"Dp",c:"#B38A2E",t:"IB Diploma Chemistry",d:"Topic-by-topic lessons for IB Diploma Chemistry, SL and HL.",u:"https://www.youtube.com/playlist?list=PLc94W6PrAiLw"},
   {s:"My",c:"#2a9d8f",t:"MYP Explained",d:"How MYP Years 4 and 5 work: criteria, grades, eAssessment and chemistry.",u:"https://youtu.be/rgAEuVvff9Y"},
   {s:"Nb",c:"#e76f51",t:"Nobel Prize in Chemistry",d:"The stories and science behind Nobel Prize-winning chemistry, explained simply.",u:"https://www.youtube.com/playlist?list=PLSOSx1xGyNww"},
   {s:"Lf",c:"#8e5bb5",t:"Lifestyle chemistry",d:"The chemistry hidden in daily life: food, home, health and more.",u:"https://www.youtube.com/playlist?list=PLetLTh8tP6rE"}
