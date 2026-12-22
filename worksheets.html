@@ -44,11 +44,13 @@ h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:6px 0 4px;font-weight
 .group{margin:30px 0 0;font-size:22px}
 body.dp{--night:#0E1B36;--gold:#E3C77E}
 .dp h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
-.list a{display:block;background:#fff;color:#14243a;border-radius:10px;overflow:hidden;text-decoration:none}
-.list img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;pointer-events:none}
-.list a div{padding:12px 14px}.list b{display:block}.list small{color:#4a5b70}
-@media(max-width:600px){.stage.zoom .pages{width:760px}.bar{gap:6px;font-size:14px;flex-wrap:nowrap}.bar .btn{padding:0 10px;min-height:44px;white-space:nowrap}.count{white-space:nowrap}}
+.unit{margin:16px 0 6px;font-size:15px;font-weight:700;color:var(--gold)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:6px 16px;margin:0;padding:0;list-style:none}
+.list a{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 14px;background:#fff;color:#14243a;border-radius:8px;text-decoration:none}
+.list a:hover{background:#e6eff8}
+.list .no{flex:none;width:64px;font-size:13.5px;font-weight:700;color:var(--deep)}
+.list b{flex:1;line-height:1.3}.list small{flex:none;color:#4a5b70;font-size:13px}
+@media(max-width:600px){.stage.zoom .pages{width:760px}.bar{gap:6px;font-size:14px;flex-wrap:nowrap}.bar .btn{padding:0 10px;min-height:44px;white-space:nowrap}.count{white-space:nowrap}.list a{flex-wrap:wrap;gap:0 10px}.list b{flex:1 1 60%}.list small{flex:1 0 100%;padding-left:74px}}
 footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
 .printmsg{display:none}
 @media print{body{background:#fff;color:#000}header,main,footer{display:none!important}.printmsg{display:block;padding:40px;font-size:18px}}
@@ -62,20 +64,27 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
 <main id="main"><p>Loading worksheets…</p></main>
 <p class="printmsg">These worksheets are for viewing on prapullasalchemy.github.io only.</p>
 <footer>Worksheets and mark schemes are for viewing on this website only. Please don't copy, download or re-upload them; share a link to this page instead. Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
-<script src="worksheets.js"></script>
+<script src="worksheets.js?v=2"></script>
 <script>
 {
-const {SHEETS, GROUPS, COURSES} = window.PA;
+const {SHEETS, GROUPS, COURSES, UNITS} = window.PA;
 const main = document.getElementById('main');
 const pad = i => String(i).padStart(2,'0');
-const cards = (course, kind) => Object.entries(SHEETS).filter(([,d]) => d.for === course && d.kind === kind).map(([id,d]) => `<a href="#${id}"><img src="worksheets/${id}/thumb.webp" alt="" loading="lazy" draggable="false" width="480" height="300"><div><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small></div></a>`).join('');
+const name = d => d.title.replace(/^(Worksheet|Answer key|Mark ?scheme): /, '');
+const detail = d => d.info.split(' · ').filter((x,i) => d.kind === 'answers' ? !i : x.includes('marks')).join(' · ');
+const rows = sheets => `<ul class="list">${sheets.map(([id,d]) => `<li><a href="#${id}"><span class="no">${d.no}</span><b>${name(d)}</b><small>${detail(d)}</small></a></li>`).join('')}</ul>`;
+const group = (course, kind) => UNITS[course].map(([u,t]) => {
+  const sheets = Object.entries(SHEETS).filter(([,d]) => d.for === course && d.kind === kind && d.unit === u);
+  sheets.sort(([,a],[,b]) => (SHEETS[a.pair].kind === 'papers') - (SHEETS[b.pair].kind === 'papers')); // papers after worksheets in the answers group
+  return sheets.length ? `<h3 class="unit">${t}</h3>${rows(sheets)}` : '';
+}).join('');
 
 const list = course => {
   document.body.classList.toggle('dp', course === 'dp');
   document.title = "Worksheets and mark schemes | Prapulla's Alchemy";
   main.innerHTML = `<span class="badge">VIEW ONLY</span><h1>Worksheets and mark schemes</h1><p class="sub">Choose your course. Try the questions on paper first, then check your work.</p>
   <nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-  ${GROUPS.map(([k,t]) => `<h2 class="group">${t}</h2><div class="list">${cards(course,k)}</div>`).join('')}`;
+  ${GROUPS.map(([k,t]) => `<h2 class="group">${t}</h2>${group(course,k)}`).join('')}`;
 };
 
 const show = id => {
