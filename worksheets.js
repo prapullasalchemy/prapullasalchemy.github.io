@@ -1,6 +1,7 @@
 // Worksheet list, used by worksheets.html.
 // Each sheet's page images live in worksheets/<id>/01.webp, 02.webp ... (view-only; never add the PDFs here).
-// To add a sheet: copy its images in, then add an entry. "for" is the course tab ("dp" also gives the navy and gold theme). "pair" links questions and answers to each other.
+// Each sheet folder also needs thumb.webp (480x300, top of page 1) and NN-m.webp (900 px wide) for every page: run tools/make_web_images.py.
+// To add a sheet: copy its images in, run the tool, then add an entry. "for" is the course tab ("dp" also gives the navy and gold theme). "pair" links questions and answers to each other.
 window.PA = {
   COURSES: [["myp", "MYP 4 & 5"], ["dp", "IB Diploma"]],
   GROUPS: [["questions", "Worksheets and practice papers"], ["answers", "Answer keys and mark schemes"]],

@@ -9,7 +9,8 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap"></noscript>
 <style>
 :root{--blue:#2F74B5;--deep:#1d4f80;--gold:#F2B544;--night:#10233a}
 *{box-sizing:border-box;min-width:0}
@@ -67,7 +68,7 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
 const {SHEETS, GROUPS, COURSES} = window.PA;
 const main = document.getElementById('main');
 const pad = i => String(i).padStart(2,'0');
-const cards = (course, kind) => Object.entries(SHEETS).filter(([,d]) => d.for === course && d.kind === kind).map(([id,d]) => `<a href="#${id}"><img src="worksheets/${id}/01.webp" alt="" loading="lazy" draggable="false"><div><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small></div></a>`).join('');
+const cards = (course, kind) => Object.entries(SHEETS).filter(([,d]) => d.for === course && d.kind === kind).map(([id,d]) => `<a href="#${id}"><img src="worksheets/${id}/thumb.webp" alt="" loading="lazy" draggable="false" width="480" height="300"><div><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small></div></a>`).join('');
 
 const list = course => {
   document.body.classList.toggle('dp', course === 'dp');
@@ -84,12 +85,13 @@ const show = id => {
   const pair = `<a class="btn gold" href="#${d.pair}">${isAns ? 'Back to the questions' : p.button}</a>`;
   main.innerHTML = `<span class="badge">${d.course}</span><h1>${d.title}</h1><p class="sub">${isAns ? 'Try every question yourself before you read this.' : 'Write your answers on paper or in your notebook, then check them.'}</p>
   <div class="bar"><span class="count" id="count" aria-live="polite">Page 1 of ${d.n}</span><button class="btn" id="zoom" aria-pressed="false">Zoom in</button><span class="grow"></span>${pair}</div>
-  <div class="stage" id="stage" tabindex="0" aria-label="${d.title}"><div class="pages">${Array.from({length:d.n}, (_,i) => `<div class="page"><img src="worksheets/${id}/${pad(i+1)}.webp" alt="${d.title}, page ${i+1} of ${d.n}" ${i>1?'loading="lazy"':''} draggable="false"><span class="shield"></span></div>`).join('')}</div></div>
+  <div class="stage" id="stage" tabindex="0" aria-label="${d.title}"><div class="pages">${Array.from({length:d.n}, (_,i) => `<div class="page"><img src="worksheets/${id}/${pad(i+1)}-m.webp" srcset="worksheets/${id}/${pad(i+1)}-m.webp 900w, worksheets/${id}/${pad(i+1)}.webp 1405w" sizes="(max-width: 900px) 100vw, 900px" alt="${d.title}, page ${i+1} of ${d.n}" ${i>0?'loading="lazy"':'fetchpriority="high"'} decoding="async" draggable="false"><span class="shield"></span></div>`).join('')}</div></div>
   <div class="end">${pair}<a class="btn" href="#${d.for}">All worksheets</a>${(d.links||[]).map(([t,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
   const stage = document.getElementById('stage'), zoom = document.getElementById('zoom'), pages = [...stage.querySelectorAll('.page')];
   zoom.onclick = () => {
     const cur = pages[current(pages)], r = cur.getBoundingClientRect(), f = (80 - r.top) / r.height;
     const on = stage.classList.toggle('zoom');
+    stage.querySelectorAll('img').forEach(im => im.sizes = on ? '1300px' : '(max-width: 900px) 100vw, 900px');
     zoom.textContent = on ? 'Zoom out' : 'Zoom in'; zoom.setAttribute('aria-pressed', on);
     const q = cur.getBoundingClientRect(); window.scrollBy(0, q.top + f * q.height - 80);
   };
