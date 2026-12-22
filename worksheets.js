@@ -1,4 +1,4 @@
-// Worksheet list, used by index.html and worksheets.html.
+// Worksheet list, used by worksheets.html.
 // Each sheet's page images live in worksheets/<id>/01.webp, 02.webp ... (view-only; never add the PDFs here).
 // To add a sheet: copy its images in, then add an entry. "for" is the course tab ("dp" also gives the navy and gold theme). "pair" links questions and answers to each other.
 window.PA = {

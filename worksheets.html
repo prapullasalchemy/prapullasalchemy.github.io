@@ -39,8 +39,8 @@ h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:6px 0 4px;font-weight
 .page img{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 .shield{position:absolute;inset:0}
 .end{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
-.course{margin:38px 0 0;font-size:28px;padding-bottom:8px;border-bottom:3px solid var(--gold)}
-.group{margin:22px 0 0;font-size:19px}
+.courses{display:flex;flex-wrap:wrap;gap:10px}
+.group{margin:30px 0 0;font-size:22px}
 body.dp{--night:#0E1B36;--gold:#E3C77E}
 .dp h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
@@ -56,7 +56,7 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
 <body>
 <header>
   <a class="brand" href="./"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><b>Prapulla's Alchemy</b></a>
-  <a class="back" href="./#worksheets">Back to the website</a>
+  <a class="back" href="./">Back to the website</a>
 </header>
 <main id="main"><p>Loading worksheets…</p></main>
 <p class="printmsg">These worksheets are for viewing on prapullasalchemy.github.io only.</p>
@@ -69,10 +69,12 @@ const main = document.getElementById('main');
 const pad = i => String(i).padStart(2,'0');
 const cards = (course, kind) => Object.entries(SHEETS).filter(([,d]) => d.for === course && d.kind === kind).map(([id,d]) => `<a href="#${id}"><img src="worksheets/${id}/01.webp" alt="" loading="lazy" draggable="false"><div><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small></div></a>`).join('');
 
-const list = () => {
-  document.body.classList.remove('dp');
+const list = course => {
+  document.body.classList.toggle('dp', course === 'dp');
   document.title = "Worksheets and mark schemes | Prapulla's Alchemy";
-  main.innerHTML = `<span class="badge">VIEW ONLY</span><h1>Worksheets and mark schemes</h1><p class="sub">Try the questions on paper first, then check your work.</p>${COURSES.map(([c,n]) => `<h2 class="course">${n}</h2>${GROUPS.map(([k,t]) => `<h3 class="group">${t}</h3><div class="list">${cards(c,k)}</div>`).join('')}`).join('')}`;
+  main.innerHTML = `<span class="badge">VIEW ONLY</span><h1>Worksheets and mark schemes</h1><p class="sub">Choose your course. Try the questions on paper first, then check your work.</p>
+  <nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+  ${GROUPS.map(([k,t]) => `<h2 class="group">${t}</h2><div class="list">${cards(course,k)}</div>`).join('')}`;
 };
 
 const show = id => {
@@ -83,7 +85,7 @@ const show = id => {
   main.innerHTML = `<span class="badge">${d.course}</span><h1>${d.title}</h1><p class="sub">${isAns ? 'Try every question yourself before you read this.' : 'Write your answers on paper or in your notebook, then check them.'}</p>
   <div class="bar"><span class="count" id="count" aria-live="polite">Page 1 of ${d.n}</span><button class="btn" id="zoom" aria-pressed="false">Zoom in</button><span class="grow"></span>${pair}</div>
   <div class="stage" id="stage" tabindex="0" aria-label="${d.title}"><div class="pages">${Array.from({length:d.n}, (_,i) => `<div class="page"><img src="worksheets/${id}/${pad(i+1)}.webp" alt="${d.title}, page ${i+1} of ${d.n}" ${i>1?'loading="lazy"':''} draggable="false"><span class="shield"></span></div>`).join('')}</div></div>
-  <div class="end">${pair}<a class="btn" href="#all">All worksheets</a>${(d.links||[]).map(([t,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+  <div class="end">${pair}<a class="btn" href="#${d.for}">All worksheets</a>${(d.links||[]).map(([t,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
   const stage = document.getElementById('stage'), zoom = document.getElementById('zoom'), pages = [...stage.querySelectorAll('.page')];
   zoom.onclick = () => {
     const cur = pages[current(pages)], r = cur.getBoundingClientRect(), f = (80 - r.top) / r.height;
@@ -95,7 +97,7 @@ const show = id => {
 const current = pages => { let c = 0; pages.forEach((p,i) => { if (p.getBoundingClientRect().top < innerHeight / 2) c = i; }); return c; };
 addEventListener('scroll', () => { const pages = [...document.querySelectorAll('.page')], c = document.getElementById('count'); if (!c) return; const t = `Page ${current(pages)+1} of ${pages.length}`; if (c.textContent !== t) c.textContent = t; }, {passive:true});
 
-const route = () => { const id = location.hash.slice(1); if (Object.hasOwn(SHEETS, id)) show(id); else list(); window.scrollTo(0,0); };
+const route = () => { const id = location.hash.slice(1); if (Object.hasOwn(SHEETS, id)) show(id); else list(COURSES.some(([c]) => c === id) ? id : COURSES[0][0]); window.scrollTo(0,0); };
 document.addEventListener('contextmenu', e => { if (e.target.closest('.stage, .list')) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 addEventListener('hashchange', route);
