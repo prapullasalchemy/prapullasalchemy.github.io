@@ -53,6 +53,11 @@ h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:6px 0 4px;font-weight
 .list a{display:block;background:#fff;color:#14243a;border-radius:10px;overflow:hidden;text-decoration:none}
 .list a div{padding:12px 14px}.list b{display:block}.list small{color:#4a5b70}
 .list .lock{aspect-ratio:16/9;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}
+body.dp{background:#0E1B36}
+.dp .badge,.dp .btn.gold{background:#E3C77E;border-color:#E3C77E;color:#0E1B36}
+.dp h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
+.dp .thumbs button[aria-current=true]{border-color:#E3C77E}
+.dp .stage{background:#08122a}
 footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
@@ -69,6 +74,8 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
 // Each deck: slides live in decks/<id>/01.webp, 02.webp ...
 // To release a deck: copy its images into decks/<id>/, set live:true and add the video link.
 const DECKS = {
+  "dp-orientation": {title:"The IB Diploma, explained", course:"IB Diploma · DP 1 & DP 2", n:32, live:true, theme:"dp",
+    video:"https://youtu.be/egN7f3UMwqg", links:[]},
   "orientation": {title:"MYP Orientation: curriculum, eAssessment and chemistry", course:"MYP Years 4 & 5", n:30, live:true,
     video:"https://youtu.be/rgAEuVvff9Y", links:[]},
   "y4u1-p1": {title:"Unit 1, Part 1: Atomic structure", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:27, live:false,
@@ -86,12 +93,14 @@ const pad = i => String(i).padStart(2,'0');
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const list = () => {
+  document.body.classList.remove('dp');
   document.title = "Slides | Prapulla's Alchemy";
   main.innerHTML = `<span class="badge">VIEW-ONLY SLIDES</span><h1>Lesson slides</h1><p class="sub">Each deck goes with a video lesson on YouTube. New slides arrive on Wednesdays.</p><div class="list">${Object.entries(DECKS).map(([id,d]) => `<a href="#${id}">${d.live ? `<img src="decks/${id}/01.webp" alt="" loading="lazy" draggable="false" style="width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none">` : `<span class="lock">Opens ${esc(d.opens)}</span>`}<div><small>${esc(d.course)}</small><b>${esc(d.title)}</b></div></a>`).join('')}</div>`;
 };
 
 const show = id => {
   const d = DECKS[id];
+  document.body.classList.toggle('dp', d.theme === 'dp');
   document.title = `${d.title} | Prapulla's Alchemy`;
   const head = `<span class="badge">${esc(d.course)}</span><h1>${esc(d.title)}</h1>`;
   const watch = d.video ? `<a class="btn gold" href="${esc(d.video)}" target="_blank" rel="noopener">Watch the lesson</a>` : `<span class="btn gold" aria-disabled="true">Video coming soon</span>`;
