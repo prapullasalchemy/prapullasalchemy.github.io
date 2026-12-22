@@ -469,6 +469,7 @@ footer .disc{border-top:1px solid rgba(255,255,255,.18);padding-top:18px;max-wid
   <div class="wrap">
     <h2>Worksheets and mark schemes</h2>
     <p class="lead">Try the questions on paper first, then open the answers to check your work. Everything is free to view on this site.</p>
+    <div class="ptabs" role="tablist" aria-label="Worksheets by course" id="stabs"></div>
     <div class="sheets" id="sheets"></div>
   </div>
 </section>
@@ -645,8 +646,14 @@ const cards = [
 ];
 document.getElementById('cards').innerHTML = cards.map(c=>`<article class="card"><img src="img/${c.img}" alt="" loading="lazy"><div><h3>${c.t}</h3><p>${c.d}</p></div></article>`).join('');
 
-const {SHEETS, GROUPS} = window.PA, sheetsEl = document.getElementById('sheets');
-sheetsEl.innerHTML = GROUPS.map(([k,t])=>`<div><h3>${t}</h3>${Object.entries(SHEETS).filter(([,d])=>d.kind===k).map(([id,d])=>`<a class="sheet" href="worksheets.html#${id}"><img src="worksheets/${id}/01.webp" alt="" loading="lazy" draggable="false"><span><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small><span class="go">${k==='answers'?'View the answers':'View the questions'}</span></span></a>`).join('')}</div>`).join('');
+const {SHEETS, GROUPS, COURSES} = window.PA, sheetsEl = document.getElementById('sheets'), stabs = document.getElementById('stabs');
+stabs.innerHTML = COURSES.map(([k,t])=>`<button role="tab" data-k="${k}">${t}</button>`).join('');
+const srender = c => {
+  sheetsEl.innerHTML = GROUPS.map(([k,t])=>`<div><h3>${t}</h3>${Object.entries(SHEETS).filter(([,d])=>d.for===c&&d.kind===k).map(([id,d])=>`<a class="sheet" href="worksheets.html#${id}"><img src="worksheets/${id}/01.webp" alt="" loading="lazy" draggable="false"><span><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small><span class="go">${k==='answers'?'View the answers':'View the questions'}</span></span></a>`).join('')}</div>`).join('');
+  stabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===c));
+};
+stabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)srender(b.dataset.k);});
+srender('myp');
 sheetsEl.addEventListener('contextmenu',e=>e.preventDefault());
 
 const crit = [
@@ -701,7 +708,7 @@ document.getElementById('simlist').innerHTML=sims.map(p=>`<a class="tile pl" sty
 const faqs=[
   ["Students",[
     ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
-    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP worksheet and exam-style practice paper with mark schemes. New MYP slides arrive every Wednesday from 23 December, and IB Diploma and IGCSE topics follow in 2027."],
+    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. New MYP slides arrive every Wednesday from 23 December, and IB Diploma and IGCSE topics follow in 2027."],
     ["My school teaches the topics in a different order. Can I still use this?","Yes. Every topic stands on its own, so jump to the one your class is on."],
     ["How should I use a lesson?","Watch the video and pause at each question to try it yourself. Then do the worksheet and finish with the practice questions."]]],
   ["Parents",[
