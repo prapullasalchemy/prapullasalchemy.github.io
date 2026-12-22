@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worksheets and mark schemes | Prapulla's Alchemy</title>
+<meta name="description" content="View Prapulla's Alchemy chemistry worksheets, exam-style practice papers, answer keys and mark schemes online.">
+<meta name="robots" content="index, follow, noimageindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2F74B5;--deep:#1d4f80;--gold:#F2B544;--night:#10233a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--night);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:#fff;color:#14243a;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px}
+.brand b{font:700 18px/1 'Libre Baskerville',Georgia,serif}
+header .back{margin-left:auto;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:8px}
+header .back:hover{background:#eef4fa}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:6px 0 4px;font-weight:800}
+.sub{color:#c5d3e3;margin:0 0 18px}
+.badge{display:inline-block;background:var(--gold);color:#14243a;font-weight:800;font-size:13px;padding:5px 14px;border-radius:99px}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;background:var(--night)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14243a}
+.btn:focus-visible,.list a:focus-visible,.stage:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.count{font-weight:800}
+.grow{flex:1}
+.stage{overflow-x:auto;margin-top:6px}
+.pages{width:min(100%,900px);margin:0 auto;display:grid;gap:18px}
+.stage.zoom .pages{width:max(1300px,100%)}
+.page{position:relative;aspect-ratio:210/297;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35);scroll-margin-top:76px}
+.page img{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.shield{position:absolute;inset:0}
+.end{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.group{margin:30px 0 0;font-size:24px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+.list a{display:block;background:#fff;color:#14243a;border-radius:10px;overflow:hidden;text-decoration:none}
+.list img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.list a div{padding:12px 14px}.list b{display:block}.list small{color:#4a5b70}
+@media(max-width:600px){.stage.zoom .pages{width:760px}.bar{gap:6px;font-size:14px;flex-wrap:nowrap}.bar .btn{padding:0 10px;min-height:44px;white-space:nowrap}.count{white-space:nowrap}}
+footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
+.printmsg{display:none}
+@media print{body{background:#fff;color:#000}header,main,footer{display:none!important}.printmsg{display:block;padding:40px;font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><b>Prapulla's Alchemy</b></a>
+  <a class="back" href="./#worksheets">Back to the website</a>
+</header>
+<main id="main"><p>Loading worksheets…</p></main>
+<p class="printmsg">These worksheets are for viewing on prapullasalchemy.github.io only.</p>
+<footer>Worksheets and mark schemes are for viewing on this website only. Please don't copy, download or re-upload them; share a link to this page instead. Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
+<script src="worksheets.js"></script>
+<script>
+{
+const {SHEETS, GROUPS} = window.PA;
+const main = document.getElementById('main');
+const pad = i => String(i).padStart(2,'0');
+const cards = kind => Object.entries(SHEETS).filter(([,d]) => d.kind === kind).map(([id,d]) => `<a href="#${id}"><img src="worksheets/${id}/01.webp" alt="" loading="lazy" draggable="false"><div><small>${d.course}</small><b>${d.title}</b><small>${d.info}</small></div></a>`).join('');
+
+const list = () => {
+  document.title = "Worksheets and mark schemes | Prapulla's Alchemy";
+  main.innerHTML = `<span class="badge">VIEW ONLY</span><h1>Worksheets and mark schemes</h1><p class="sub">Try the questions on paper first, then check your work.</p>${GROUPS.map(([k,t]) => `<h2 class="group">${t}</h2><div class="list">${cards(k)}</div>`).join('')}`;
+};
+
+const show = id => {
+  const d = SHEETS[id], p = SHEETS[d.pair], isAns = d.kind === 'answers';
+  document.title = `${d.title} | Prapulla's Alchemy`;
+  const pair = `<a class="btn gold" href="#${d.pair}">${isAns ? 'Back to the questions' : p.button}</a>`;
+  main.innerHTML = `<span class="badge">${d.course}</span><h1>${d.title}</h1><p class="sub">${isAns ? 'Try every question yourself before you read this.' : 'Write your answers on paper or in your notebook, then check them.'}</p>
+  <div class="bar"><span class="count" id="count" aria-live="polite">Page 1 of ${d.n}</span><button class="btn" id="zoom" aria-pressed="false">Zoom in</button><span class="grow"></span>${pair}</div>
+  <div class="stage" id="stage" tabindex="0" aria-label="${d.title}"><div class="pages">${Array.from({length:d.n}, (_,i) => `<div class="page"><img src="worksheets/${id}/${pad(i+1)}.webp" alt="${d.title}, page ${i+1} of ${d.n}" ${i>1?'loading="lazy"':''} draggable="false"><span class="shield"></span></div>`).join('')}</div></div>
+  <div class="end">${pair}<a class="btn" href="#all">All worksheets</a>${(d.links||[]).map(([t,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+  const stage = document.getElementById('stage'), zoom = document.getElementById('zoom'), pages = [...stage.querySelectorAll('.page')];
+  zoom.onclick = () => {
+    const cur = pages[current(pages)], r = cur.getBoundingClientRect(), f = (80 - r.top) / r.height;
+    const on = stage.classList.toggle('zoom');
+    zoom.textContent = on ? 'Zoom out' : 'Zoom in'; zoom.setAttribute('aria-pressed', on);
+    const q = cur.getBoundingClientRect(); window.scrollBy(0, q.top + f * q.height - 80);
+  };
+};
+const current = pages => { let c = 0; pages.forEach((p,i) => { if (p.getBoundingClientRect().top < innerHeight / 2) c = i; }); return c; };
+addEventListener('scroll', () => { const pages = [...document.querySelectorAll('.page')], c = document.getElementById('count'); if (!c) return; const t = `Page ${current(pages)+1} of ${pages.length}`; if (c.textContent !== t) c.textContent = t; }, {passive:true});
+
+const route = () => { const id = location.hash.slice(1); if (Object.hasOwn(SHEETS, id)) show(id); else list(); window.scrollTo(0,0); };
+document.addEventListener('contextmenu', e => { if (e.target.closest('.stage, .list')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
