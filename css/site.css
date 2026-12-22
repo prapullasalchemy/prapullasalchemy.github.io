@@ -37,15 +37,16 @@ nav a:hover{background:var(--alt)}
 @media(max-width:860px){header .wrap{flex-wrap:wrap;gap:4px 20px;padding-bottom:4px}nav{margin-left:0;width:100%;order:3}nav a{padding:10px 10px;font-size:14.5px}}
 
 /* hero */
-.hero{position:relative;color:#fff;background:#2F74B5 url(img/hero.jpg) center right/cover;min-height:min(78vh,680px);display:flex;align-items:center}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,79,128,.92) 0%,rgba(47,116,181,.75) 45%,rgba(47,116,181,0) 75%)}
+.hero{position:relative;color:#fff;background:#2F74B5 url(../img/hero.jpg) center right/cover;min-height:min(70vh,600px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,79,128,.94) 0%,rgba(47,116,181,.82) 50%,rgba(47,116,181,.25) 85%,rgba(47,116,181,.1) 100%)}
 .hero .wrap{position:relative;width:100%}
-.hero .txt{max-width:600px}
-.hero h1{margin:18px 0 16px}
+.hero .txt{max-width:none}
+.hero h1{margin:18px 0 16px;font-size:clamp(34px,4.4vw,60px);max-width:30ch;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p{font-size:clamp(17px,1.7vw,20px);opacity:.95;max-width:52ch}
 .hero .row{margin-top:26px}
-.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:38px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 24px;margin-top:34px;padding:16px 22px;background:rgba(14,40,70,.55);border:1px solid rgba(255,255,255,.18);border-radius:12px;backdrop-filter:blur(3px)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats div{font-size:14px;opacity:.9}
 .stats b{display:block;font-size:30px;font-weight:900;color:var(--gold);opacity:1}
 @media(max-width:700px){.hero::before{background:rgba(29,79,128,.86)}}
@@ -63,7 +64,7 @@ nav a:hover{background:var(--alt)}
 .todo{background:light-dark(#fff4dc,#3a2f14);border:1px dashed var(--gold);border-radius:8px;padding:2px 8px;font-size:14px}
 
 /* units */
-.units{background:var(--blue) url(img/hex.png) right top/min(900px,90vw) no-repeat;color:#fff}
+.units{background:var(--blue) url(../img/hex.png) right top/min(900px,90vw) no-repeat;color:#fff}
 .units .lead{color:#e3eefa}
 .year{display:flex;align-items:center;gap:14px;margin:34px 0 14px;font-weight:800;font-size:18px}
 .year::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.35)}

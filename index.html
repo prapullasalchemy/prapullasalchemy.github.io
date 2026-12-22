@@ -388,14 +388,14 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap"></noscript>
 <link rel="stylesheet" href="css/site.css">
-<script>{const m={myp:"myp.html",dp:"ibdp.html",igcse:"igcse.html",ap:"ap.html",start:"myp.html#start",practice:"myp.html#practice",sims:"myp.html#sims",resources:"myp.html#resources"},h=location.hash.slice(1);if(m[h])location.replace(m[h]);}</script>
+<script>{const m={myp:"myp.html",dp:"ibdp.html",igcse:"igcse.html",ap:"ap.html",start:"myp.html#start",practice:"myp.html#practice",resources:"myp.html#resources"},h=location.hash.slice(1);if(m[h])location.replace(m[h]);}</script>
 </head>
 <body>
 <header>
   <div class="wrap">
     <a class="brand" href="./"><img src="img/logo.png" alt="Prapulla's Alchemy logo" width="46" height="46"><span><b>Prapulla's Alchemy</b><small>International chemistry, explained</small></span></a>
     <nav aria-label="Main">
-      <a href="#courses">Courses</a><a href="worksheets.html">Worksheets</a><a href="slides.html">Slides</a><a href="#videos">Videos</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
+      <a href="#courses">Courses</a><a href="worksheets.html">Worksheets</a><a href="slides.html">Slides</a><a href="#sims">Simulations</a><a href="#videos">Videos</a><a href="#teacher">Your teacher</a><a href="#faq">FAQ</a>
     </nav>
   </div>
 </header>
@@ -415,6 +415,15 @@
     <h2>Choose your course</h2>
     <p class="lead">Each course has its own page with its topics, slides, worksheets, practice questions and videos.</p>
     <div class="ccards" id="coursecards"></div>
+  </div>
+</section>
+
+<section class="band" id="sims">
+  <div class="wrap">
+    <h2>Interactive simulations</h2>
+    <p class="lead">Try the experiments yourself, right in your browser, on a computer, tablet or phone. Each one goes with a lesson.</p>
+    <div class="tiles" id="simlist"></div>
+    <div class="row" style="margin-top:24px"><a class="btn blue" href="sims/">See all simulations</a></div>
   </div>
 </section>
 

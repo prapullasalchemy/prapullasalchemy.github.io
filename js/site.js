@@ -135,10 +135,10 @@ if (K && courses[K]) {
   const P = practice[K];
   $('crit').innerHTML = P.items.map(q=>`<article class="q"><header><span class="hexl">${q.l}</span><div><small>${q.k}</small><h3>${q.t}</h3></div></header>${q.q}<details><summary>Show a model answer</summary>${q.a}</details></article>`).join('');
   if ($('scale')) $('scale').style.display = P.scale ? '' : 'none';
-  if ($('simlist')) $('simlist').innerHTML = sims.map(p=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}"><span class="n">MYP Year 4 · Unit 1</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Open the simulation</span></a>`).join('');
   document.querySelectorAll('.cnav a').forEach(a => { if (a.getAttribute('href') === PAGES[K]) a.setAttribute('aria-current','page'); });
 }
 
+if ($('simlist')) $('simlist').innerHTML = sims.map(p=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}"><span class="n">MYP Year 4 · Unit 1</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Open the simulation</span></a>`).join('');
 if ($('plist')) $('plist').innerHTML = playlists.map((p,i)=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}" target="_blank" rel="noopener"><span class="n">Series ${i+1}</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Watch on YouTube</span></a>`).join('');
 if ($('faqs')) $('faqs').innerHTML = faqs.map(([g,qs])=>`<div><h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`).join('');
 const chips = (id,arr) => { if ($(id)) $(id).innerHTML = arr.map(x=>`<span>${x}</span>`).join(''); };
