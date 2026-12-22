@@ -102,7 +102,7 @@ const ORDER = ["myp","dp","igcse","ap"];
 const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
   myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 slides and worksheets"},
-  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 worksheets"},
+  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 1.3 worksheets"},
   igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming in 2027"},
   ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming in 2027"}
 };
