@@ -64,10 +64,12 @@ const playlists=[
 ];
 
 const sims=[
-  {s:"Au",c:"#e76f51",t:"Gold foil experiment",d:"Fire alpha particles at gold foil and see why Rutherford changed the model of the atom.",u:"sims/rutherford.html"},
-  {s:"Ba",c:"#2F74B5",t:"Build an atom",d:"Add protons, neutrons and electrons, and watch the element, mass and charge change.",u:"sims/build-an-atom.html"},
-  {s:"Im",c:"#2a9d8f",t:"Isotope mixer",d:"Mix isotopes and see how relative atomic mass is worked out.",u:"sims/isotope-mixer.html"},
-  {s:"Pe",c:"#8e5bb5",t:"Periodic table explorer",d:"Explore the elements, groups, periods and trends across the periodic table.",u:"sims/periodic-explorer.html"}
+  {s:"Au",c:"#e76f51",t:"Gold foil experiment",d:"Fire alpha particles at gold foil and see why Rutherford changed the model of the atom.",u:"sims/rutherford.html",k:"myp",n:"MYP Year 4 · Unit 1"},
+  {s:"Ba",c:"#2F74B5",t:"Build an atom",d:"Add protons, neutrons and electrons, and watch the element, mass and charge change.",u:"sims/build-an-atom.html",k:"myp",n:"MYP Year 4 · Unit 1"},
+  {s:"Im",c:"#2a9d8f",t:"Isotope mixer",d:"Mix isotopes and see how relative atomic mass is worked out.",u:"sims/isotope-mixer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
+  {s:"Pe",c:"#8e5bb5",t:"Periodic table explorer",d:"Explore the elements, groups, periods and trends across the periodic table.",u:"sims/periodic-explorer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
+  {s:"Ec",c:"#B38A2E",t:"Element, compound or mixture?",d:"Classify particle diagrams as elements, compounds or mixtures, with instant feedback.",u:"sims/s1-1-element-compound-mixture.html",k:"dp",n:"IB Diploma · Structure 1.1"},
+  {s:"Hc",c:"#1E3160",t:"Heating curve explorer",d:"Heat or cool water from ice to steam and watch the particles and the temperature graph.",u:"sims/s1-1-heating-curve.html",k:"dp",n:"IB Diploma · Structure 1.1"}
 ];
 
 const faqs=[
@@ -101,14 +103,14 @@ const ORDER = ["myp","dp","igcse","ap"];
 const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
   myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 slides, worksheets for Units 1 to 3"},
-  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 2.2 worksheets"},
+  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, worksheets to Structure 2.2, Structure 1.1 simulations"},
   igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming in 2027"},
   ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming in 2027"}
 };
 // Resources for each course page: [title, text, link, button]
 const RES = {
   myp:[["Slides","Lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Every deck has a video walkthrough on YouTube.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
-  dp:[["Slides","Lesson slides, released on Fridays.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
+  dp:[["Slides","Lesson slides, released on Fridays.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1.1, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
   igcse:[["Coming in 2027","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
   ap:[["Coming in 2027","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
 };
@@ -137,7 +139,7 @@ if (K && courses[K]) {
   document.querySelectorAll('.cnav a').forEach(a => { if (a.getAttribute('href') === PAGES[K]) a.setAttribute('aria-current','page'); });
 }
 
-if ($('simlist')) $('simlist').innerHTML = sims.map(p=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}"><span class="n">MYP Year 4 · Unit 1</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Open the simulation</span></a>`).join('');
+if ($('simlist')) $('simlist').innerHTML = sims.filter(p=>!K||p.k===K).map(p=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}"><span class="n">${p.n}</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Open the simulation</span></a>`).join('');
 if ($('plist')) $('plist').innerHTML = playlists.map((p,i)=>`<a class="tile pl" style="--c:${p.c}" href="${p.u}" target="_blank" rel="noopener"><span class="n">Series ${i+1}</span><span class="sym">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p><span class="go">Watch on YouTube</span></a>`).join('');
 if ($('faqs')) $('faqs').innerHTML = faqs.map(([g,qs])=>`<div><h3>${g}</h3>${qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`).join('');
 const chips = (id,arr) => { if ($(id)) $(id).innerHTML = arr.map(x=>`<span>${x}</span>`).join(''); };

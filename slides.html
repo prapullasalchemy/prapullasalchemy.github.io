@@ -60,6 +60,9 @@ body.dp{background:#0E1B36}
 .dp h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
 .dp .thumbs button[aria-current=true]{border-color:#E3C77E}
 .dp .stage{background:#08122a}
+.dp .soon{background:#17284d;border:1px solid #B38A2E}
+.dp .soon h2{font-family:'Libre Baskerville',Georgia,serif;color:#F4EFE4}
+.dp .list .lock{background:#17284d;color:#E3C77E}
 footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
@@ -78,6 +81,9 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
 const DECKS = {
   "dp-orientation": {for:"dp", title:"The IB Diploma, explained", course:"IB Diploma · DP 1 & DP 2", n:32, live:true, theme:"dp",
     video:"https://youtu.be/egN7f3UMwqg", links:[]},
+  "dp-s1-1": {for:"dp", title:"Structure 1.1: Particles, states and temperature", course:"IB Diploma · Structure 1.1 The particulate nature of matter", n:33, live:false, theme:"dp",
+    opens:"with the video lesson", video:"",
+    links:[["Element, compound or mixture? simulation","sims/s1-1-element-compound-mixture.html"],["Heating curve explorer simulation","sims/s1-1-heating-curve.html"]]},
   "orientation": {for:"myp", title:"MYP Orientation: curriculum, eAssessment and chemistry", course:"MYP Years 4 & 5", n:30, live:true,
     video:"https://youtu.be/rgAEuVvff9Y", links:[]},
   "y4u1-p1": {for:"myp", title:"Unit 1, Part 1: Atomic structure", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:27, live:false,
