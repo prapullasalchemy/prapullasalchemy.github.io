@@ -83,7 +83,7 @@ const faqs=[
     ["Is my child's information safe?","Enquiries are only used to reply to you. Student names and photos are never shared publicly."]]],
   ["Teachers",[
     ["Can I use these resources in my classes?","Yes. You can show the slides from this website in class and share the links with your students. Please don't copy, sell or re-upload them; share a link to this site instead."],
-    ["Can I download or edit the slides and worksheets?","Slides, worksheets and mark schemes are view-only on this website, so they can't be downloaded or edited. For school or department use, email prapullasalchemy@gmail.com."],
+    ["Can I download or edit the slides?","Slides are view-only on this website, so they can't be downloaded or edited. For school or department use, email prapullasalchemy@gmail.com."],
     ["Do the resources match the current syllabuses?","IB Diploma topics follow the current Structure and Reactivity guide, IGCSE follows Cambridge 0620, and AP follows the nine-unit course framework. MYP units are a suggested route, since every MYP school plans its own."],
     ["Can we work together?","For workshops, collaboration or feedback, email prapullasalchemy@gmail.com."]]]
 ];

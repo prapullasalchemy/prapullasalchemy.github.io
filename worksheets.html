@@ -62,8 +62,8 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
   <a class="back" href="./">Back to the website</a>
 </header>
 <main id="main"><p>Loading worksheets…</p></main>
-<p class="printmsg">These worksheets are for viewing on prapullasalchemy.github.io only.</p>
-<footer>Worksheets and mark schemes are for viewing on this website only. Please don't copy, download or re-upload them; share a link to this page instead. Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
+<p class="printmsg">Find these worksheets at prapullasalchemy.github.io.</p>
+<footer>Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
 <script src="worksheets.js?v=2"></script>
 <script>
 {
@@ -82,7 +82,7 @@ const group = (course, kind) => UNITS[course].map(([u,t]) => {
 const list = course => {
   document.body.classList.toggle('dp', course === 'dp');
   document.title = "Worksheets and mark schemes | Prapulla's Alchemy";
-  main.innerHTML = `<span class="badge">VIEW ONLY</span><h1>Worksheets and mark schemes</h1><p class="sub">Choose your course. Try the questions on paper first, then check your work.</p>
+  main.innerHTML = `<h1>Worksheets and mark schemes</h1><p class="sub">Choose your course. Try the questions on paper first, then check your work.</p>
   <nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
   ${GROUPS.map(([k,t]) => `<h2 class="group">${t}</h2>${group(course,k)}`).join('')}`;
 };
