@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond Builder | Prapulla's Alchemy simulation</title>
+<link rel="stylesheet" href="sim.css">
+<style>
+main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 10px}
+.pick button{padding:8px 0;border-radius:10px;font-size:18px}
+.pick button.metal{background:#FBE3D3;color:#8a3d12}
+.pick button.non{background:#D8F0E3;color:#1E7A4F}
+.pick button.on{background:var(--deep);color:#fff;outline:3px solid var(--gold)}
+.lbl{font-weight:700;color:var(--deep);margin-top:4px}
+#type{font-size:30px;font-weight:700;color:var(--gold)}
+#formula{font-size:44px;font-weight:700;text-align:center;margin:4px 0}
+#explain{font-size:17px;line-height:1.45}
+.chal{display:flex;gap:8px;align-items:center;font-size:16px;margin:3px 0}
+.chal span.box{width:20px;height:20px;border-radius:5px;border:2px solid var(--blue);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.chal.done span.box{background:var(--green);border-color:var(--green)}
+.key{display:flex;gap:16px;font-size:14px;color:var(--ink);margin-top:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><img src="logo-sm.png" alt="Prapulla's Alchemy logo"><h1>Bond Builder: ionic, covalent and metallic</h1><span class="badge">MYP YEARS 4 &amp; 5 CHEMISTRY</span></header>
+<main>
+  <section class="card">
+    <div class="lbl">1. Pick the first element</div><div class="pick" id="pa"></div>
+    <div class="lbl">2. Pick the second element</div><div class="pick" id="pb"></div>
+    <canvas id="cv" width="900" height="430" aria-label="Bonding diagram"></canvas>
+    <div class="row" style="margin-top:10px"><button class="gold" id="play">▶ Bond them</button><button id="reset">↺ Reset</button>
+      <span class="key"><span><b style="color:#D9534F">×</b> and <b style="color:#C98A0B">●</b> show electrons from different atoms</span><span>Only outer shells are shown</span></span></div>
+  </section>
+  <section style="display:grid;gap:18px;align-content:start">
+    <div class="card dark">
+      <h2>What happens?</h2>
+      <div id="type">Pick two elements</div>
+      <div id="formula"></div>
+      <div id="explain">Metals are orange, non-metals are green. Predict the type of bond and the formula, then press <b>Bond them</b>.</div>
+    </div>
+    <div class="card">
+      <h2>Challenges</h2>
+      <div id="chals"></div>
+      <p class="muted">Tip: before you press play, write the formula you expect. Were you right?</p>
+    </div>
+  </section>
+</main>
+<footer><b>Prapulla's Alchemy simulation</b><span>Dot-and-cross diagrams show outer-shell electrons only. Simplified for MYP and IGCSE. Not endorsed by the IBO or Cambridge.</span></footer>
+<script>
+const EL = {
+  Li:{m:1,ve:1,g:1}, Na:{m:1,ve:1,g:1}, K:{m:1,ve:1,g:1}, Mg:{m:1,ve:2,g:2}, Ca:{m:1,ve:2,g:2}, Al:{m:1,ve:3,g:3}, Cu:{m:1,ve:2,g:"T"},
+  H:{m:0,ve:1,val:1}, C:{m:0,ve:4,val:4}, N:{m:0,ve:5,val:3}, O:{m:0,ve:6,val:2}, F:{m:0,ve:7,val:1}, Cl:{m:0,ve:7,val:1}, S:{m:0,ve:6,val:2},
+};
+const NAMES = {Li:"lithium",Na:"sodium",K:"potassium",Mg:"magnesium",Ca:"calcium",Al:"aluminium",Cu:"copper",H:"hydrogen",C:"carbon",N:"nitrogen",O:"oxygen",F:"fluorine",Cl:"chlorine",S:"sulfur"};
+const IDE = {H:"hydride",N:"nitride",O:"oxide",F:"fluoride",Cl:"chloride",S:"sulfide"};
+const CHALS = [["NaCl","Sodium chloride (ionic)"],["MgO","Magnesium oxide (ionic)"],["CaCl2","Calcium chloride (ionic)"],["Al2O3","Aluminium oxide (ionic)"],["H2O","Water (covalent)"],["NH3","Ammonia (covalent)"],["CO2","Carbon dioxide: double bonds"],["N2","Nitrogen: a triple bond"],["metal","Any metallic bond"]];
+const done = new Set();
+const $ = (id) => document.getElementById(id);
+const cv = $("cv"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+let A = null, B = null, model = null, t = 0, playing = false, last = 0, metalE = [];
+const RED = "#D9534F", DEEP = "#1D4F8A", GOLD = "#F2B544", BLUE = "#2F74B5";
+function mk(id) {
+  Object.keys(EL).forEach((s) => { const b = document.createElement("button"); b.textContent = s; b.className = EL[s].m ? "metal" : "non"; b.onclick = () => { if (id === "pa") A = s; else B = s; sync(); }; b.dataset.s = s; $(id).appendChild(b); });
+}
+mk("pa"); mk("pb");
+function sync() {
+  document.querySelectorAll("#pa button").forEach((b) => b.classList.toggle("on", b.dataset.s === A));
+  document.querySelectorAll("#pb button").forEach((b) => b.classList.toggle("on", b.dataset.s === B));
+  t = 0; playing = false; model = A && B ? build(A, B) : null; info(false);
+}
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function sub(f) { return f.replace(/(\d+)/g, "<sub>$1</sub>"); }
+function build(a, b) {
+  const ea = EL[a], eb = EL[b];
+  if (ea.m && eb.m) return { kind: "metallic", a, b };
+  if (ea.m !== eb.m) {
+    const M = ea.m ? a : b, X = ea.m ? b : a;
+    if (X === "H") return { kind: "none", msg: "Metals with hydrogen make metal hydrides. They are not part of MYP Year 4, so try another non-metal." };
+    if (M === "Cu") return { kind: "none", msg: "Copper is a transition metal: it can form Cu⁺ or Cu²⁺ ions. Try a Group 1, 2 or 3 metal for this simulation." };
+    const cp = EL[M].g, cn = 8 - EL[X].ve, l = cp * cn / gcd(cp, cn), nm = l / cp, nx = l / cn;
+    return { kind: "ionic", M, X, cp, cn, nm, nx, f: M + (nm > 1 ? nm : "") + X + (nx > 1 ? nx : "") };
+  }
+  // covalent
+  if (a === b) {
+    if (a === "C") return { kind: "none", msg: "Carbon atoms bond to each other in giant structures such as diamond and graphite. You'll meet them in Part 3." };
+    if (a === "S") return { kind: "none", msg: "Sulfur atoms join in rings of eight (S₈), which is beyond this simulation. Try H, N, O, F or Cl." };
+    const k = EL[a].val; return { kind: "covalent", c: a, p: a, n: 1, order: k, f: a + "2", diatomic: true };
+  }
+  let c = EL[a].val >= EL[b].val ? a : b, p = c === a ? b : a;
+  const vc = EL[c].val, vp = EL[p].val;
+  if (vc === vp && vc === 1) return { kind: "covalent", c, p, n: 1, order: 1, f: (c === "H" ? "H" + p : p === "H" ? "H" + c : c + p) };
+  if (vc % vp === 0 && (vp === 1 || (vc === 4 && vp === 2))) {
+    const n = vc / vp; let f;
+    if (p === "H" && (c === "O" || c === "S")) f = "H" + n + c; else f = c + p + (n > 1 ? n : "");
+    if (c === "H") f = "H" + p;
+    return { kind: "covalent", c, p, n, order: vp, f };
+  }
+  return { kind: "none", msg: `${NAMES[a]} and ${NAMES[b]} can make more than one compound, which is beyond MYP Year 4. Try H, C, N or O with H, F or Cl.` };
+}
+function info(after) {
+  if (!model) { $("type").textContent = "Pick two elements"; $("formula").innerHTML = ""; return; }
+  const m = model;
+  if (m.kind === "none") { $("type").textContent = "Not in this simulation"; $("formula").innerHTML = ""; $("explain").textContent = m.msg; return; }
+  if (!after) { $("type").textContent = "Predict first..."; $("formula").innerHTML = "?"; $("explain").innerHTML = m.kind === "metallic" ? "Two metals. What kind of bonding holds metal atoms together?" : "Metal + non-metal, or two non-metals? Decide the bond type and the formula, then press <b>Bond them</b>."; return; }
+  if (m.kind === "ionic") {
+    $("type").textContent = "Ionic bonding";
+    $("formula").innerHTML = sub(m.f);
+    $("explain").innerHTML = `Each ${NAMES[m.M]} atom <b>loses ${m.cp}</b> electron${m.cp > 1 ? "s" : ""} to form ${m.M}<sup>${m.cp > 1 ? m.cp : ""}+</sup>. Each ${NAMES[m.X]} atom <b>gains ${m.cn}</b> to form ${m.X}<sup>${m.cn > 1 ? m.cn : ""}−</sup> (${IDE[m.X]}). ${m.nm * m.cp} electrons move in total, so the charges cancel: <b>${NAMES[m.M]} ${IDE[m.X]}</b>. The oppositely charged ions attract: that is the ionic bond.`;
+    tick(m.f);
+  } else if (m.kind === "covalent") {
+    $("type").textContent = "Covalent bonding";
+    $("formula").innerHTML = sub(m.f);
+    const word = ["", "single", "double", "triple"][m.order], pairs = m.n * m.order;
+    $("explain").innerHTML = `Non-metal atoms <b>share</b> pairs of electrons. ${m.f === "H2" || m.p === "H" || m.c === "H" ? "Hydrogen needs 2 electrons; the others need 8." : "Each atom ends up with 8 outer electrons."} Here there ${pairs > 1 ? "are" : "is"} <b>${pairs} shared pair${pairs > 1 ? "s" : ""}</b> (${m.n > 1 ? m.n + " " : ""}${word} bond${m.n > 1 ? "s" : ""}). Count the electrons in each circle to check!`;
+    tick(m.f);
+  } else {
+    $("type").textContent = "Metallic bonding";
+    $("formula").innerHTML = m.a === m.b ? m.a : `${m.a} + ${m.b}`;
+    $("explain").innerHTML = `Metal atoms lose their outer electrons into a <b>sea of delocalised electrons</b>. The positive metal ions are held in a lattice by their attraction to these electrons. The electrons can move, so metals conduct electricity. ${m.a !== m.b ? "A mixture of metals like this is an <b>alloy</b>." : ""}`;
+    tick("metal");
+  }
+}
+function tick(f) { if (CHALS.some((c) => c[0] === f)) { done.add(f); drawChals(); } }
+function drawChals() { $("chals").innerHTML = CHALS.map(([f, d]) => `<div class="chal ${done.has(f) ? "done" : ""}"><span class="box">${done.has(f) ? "✓" : ""}</span>${f === "metal" ? "" : "<b>" + sub(f) + "</b> · "}${d}</div>`).join(""); }
+drawChals();
+$("play").onclick = () => { if (!model || model.kind === "none") return; t = 0; playing = true; };
+$("reset").onclick = () => { t = 0; playing = false; info(false); };
+
+// ---------- drawing ----------
+function cross(x, y, c = "#FF7B72", s = 7) { g.strokeStyle = c; g.lineWidth = 3.5; g.beginPath(); g.moveTo(x - s, y - s); g.lineTo(x + s, y + s); g.moveTo(x + s, y - s); g.lineTo(x - s, y + s); g.stroke(); }
+function dot(x, y, c = GOLD, r = 7) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+function atom(x, y, r, s, fill = "#fff") { g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.fillStyle = fill; g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke(); g.fillStyle = DEEP; g.font = "bold 20px Calibri, Carlito, Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s, x, y + 1); }
+// slot k of 8 on a shell: 4 cardinal positions, 2 electrons each
+function slot(x, y, r, k, rot = 0) { const base = [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2][Math.floor(k / 2)] + rot, off = (k % 2 ? 1 : -1) * 0.2; return [x + r * Math.cos(base + off), y + r * Math.sin(base + off)]; }
+const ease = (u) => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+function bg() { g.fillStyle = "#1D4F8A"; g.fillRect(0, 0, W, H);  }
+function label(txt, x, y, c = "#fff", size = 18) { g.fillStyle = c; g.font = `bold ${size}px Calibri, Carlito, Arial`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, x, y); }
+function drawIonic(m, u) {
+  const R = Math.min(62, 175 / Math.max(m.nm, m.nx)), ys = (n) => Array.from({ length: n }, (_, i) => H / 2 + (i - (n - 1) / 2) * (2 * R + 30));
+  const mx = 230, xx = 650, my = ys(m.nm), xy = ys(m.nx), ve = EL[m.M].ve, vx = EL[m.X].ve, p = ease(u * 1.3 - 0.1), done_ = u >= 0.85;
+  // electron moves: metal i electron j -> nonmetal (k) slot
+  const moves = []; let xi = 0, filled = 0;
+  for (let i = 0; i < m.nm; i++) for (let j = 0; j < ve; j++) { moves.push([i, j, xi, vx + filled]); filled++; if (filled === m.cn) { xi++; filled = 0; } }
+  my.forEach((y) => { atom(mx, y, R, m.M, "#FBE3D3"); });
+  xy.forEach((y) => { atom(xx, y, R, m.X, "#D8F0E3"); for (let k = 0; k < vx; k++) { const [a, b] = slot(xx, y, R, k); dot(a, b); } });
+  moves.forEach(([i, j, k, sl]) => { const [x0, y0] = slot(mx, my[i], R, j * 2 + (ve === 1 ? 0 : 0)), [x1, y1] = slot(xx, xy[k], R, sl); const q = ease((p - i * 0.06)); cross(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q - Math.sin(q * Math.PI) * 50); });
+  if (done_) {
+    g.globalAlpha = Math.min(1, (u - 0.85) / 0.1);
+    const br = (x, y, chg) => { g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(x - R - 10, y - R - 8); g.lineTo(x - R - 18, y - R - 8); g.lineTo(x - R - 18, y + R + 8); g.lineTo(x - R - 10, y + R + 8); g.moveTo(x + R + 10, y - R - 8); g.lineTo(x + R + 18, y - R - 8); g.lineTo(x + R + 18, y + R + 8); g.lineTo(x + R + 10, y + R + 8); g.stroke(); label(chg, x + R + 34, y - R - 2, GOLD, 26); };
+    my.forEach((y) => br(mx, y, (m.cp > 1 ? m.cp : "") + "+")); xy.forEach((y) => br(xx, y, (m.cn > 1 ? m.cn : "") + "−"));
+    label("attraction between opposite charges = ionic bond", W / 2, H - 18, "#DCEBF7", 17);
+    g.globalAlpha = 1;
+  } else label(u > 0 ? "electrons are transferred..." : "Metal atoms (left) and non-metal atoms (right)", W / 2, H - 18, "#DCEBF7", 17);
+}
+const RELS = (n) => n >= 6 ? [Math.PI / 2, 0, -Math.PI / 2] : n >= 4 ? [Math.PI / 4, -Math.PI / 4] : [0];
+function drawCov(m, u) {
+  const R = 58, p = ease(u * 1.4), cx = W / 2, cy = H / 2 - 5, d0 = 230, d1 = 1.45 * R;
+  const dirs = m.diatomic || (m.n === 1) ? [0] : m.n === 2 ? [Math.PI, 0] : m.n === 3 ? [Math.PI, 0, Math.PI / 2] : [Math.PI, 0, Math.PI / 2, -Math.PI / 2];
+  const dist = d0 + (d1 - d0) * p;
+  const ccx = m.n === 1 ? cx - dist / 2 : cx;
+  const P = dirs.map((a) => [ccx + dist * Math.cos(a), cy + dist * Math.sin(a), a]);
+  atom(ccx, cy, R, m.c, "#D8F0E3"); P.forEach(([x, y]) => atom(x, y, R, m.p, "#D8F0E3"));
+  const ord = m.order, vc = EL[m.c].ve, vp = EL[m.p].ve;
+  // shared pairs: at bonding position between the two atoms (pre-bond they sit on each atom's shell)
+  const used = new Set();
+  P.forEach(([x, y, a]) => {
+    used.add(Math.round(((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (Math.PI / 2)) % 4);
+    const nx = -Math.sin(a), ny = Math.cos(a);
+    for (let k = 0; k < ord; k++) {
+      const s = (k - (ord - 1) / 2) * 17;
+      const mxp = (ccx + x) / 2 + nx * s, myp = (cy + y) / 2 + ny * s;
+      const cxs = [ccx + R * Math.cos(a) + nx * s, cy + R * Math.sin(a) + ny * s], pxs = [x - R * Math.cos(a) + nx * s, y - R * Math.sin(a) + ny * s];
+      const w = p;
+      cross(cxs[0] + (mxp - 6 * Math.cos(a) - cxs[0]) * w, cxs[1] + (myp - 6 * Math.sin(a) - cxs[1]) * w);
+      dot(pxs[0] + (mxp + 6 * Math.cos(a) - pxs[0]) * w, pxs[1] + (myp + 6 * Math.sin(a) - pxs[1]) * w);
+    }
+    // lone electrons on the outer atom
+    let lone = vp - ord; const rel = RELS(lone);
+    for (const r of rel) { if (lone <= 0) break; const b = a + r; for (const off of [-0.2, 0.2]) { if (lone <= 0) break; dot(x + R * Math.cos(b + off), y + R * Math.sin(b + off)); lone--; } }
+  });
+  let lone = vc - ord * m.n; const free = [0, 1, 2, 3].filter((q) => !used.has(q));
+  const angs = m.n === 1 ? RELS(lone).map((r) => Math.PI + r) : free.map((q) => q * Math.PI / 2);
+  for (const b of angs) { if (lone <= 0) break; for (const off of [-0.2, 0.2]) { if (lone <= 0) break; cross(ccx + R * Math.cos(b + off), cy + R * Math.sin(b + off)); lone--; } }
+  label(u >= 0.75 ? "shared pairs sit where the shells overlap = covalent bonds" : u > 0 ? "atoms move together and share electrons..." : "Non-metal atoms, each short of a full outer shell", W / 2, H - 18, "#DCEBF7", 17);
+}
+function drawMetal(m, u, dt) {
+  const cols = 7, rows = 4, sx = 110, sy = 92, x0 = W / 2 - (cols - 1) * sx / 2, y0 = H / 2 - (rows - 1) * sy / 2 - 10, p = ease(u * 1.5);
+  if (!metalE.length) for (let i = 0; i < 34; i++) metalE.push({ x: Math.random() * W, y: 30 + Math.random() * (H - 80), vx: (Math.random() - .5) * 120, vy: (Math.random() - .5) * 120, i });
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const s = (r + c) % 2 && m.a !== m.b ? m.b : m.a, x = x0 + c * sx, y = y0 + r * sy;
+    g.fillStyle = "#FBE3D3"; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2; g.stroke();
+    label(p > 0.5 ? s + (EL[s].ve > 1 ? EL[s].ve : "") + "+" : s, x, y + 1, DEEP, 18);
+  }
+  metalE.forEach((e) => {
+    if (p > 0) { e.x += e.vx * dt * p; e.y += e.vy * dt * p; if (e.x < 10 || e.x > W - 10) e.vx *= -1; if (e.y < 20 || e.y > H - 50) e.vy *= -1; }
+    cross(e.x, e.y, e.i % 2 ? RED : "#fff", 5);
+  });
+  label(p > 0.5 ? "positive metal ions in a sea of delocalised electrons" : u > 0 ? "outer electrons break free..." : "A lattice of metal atoms", W / 2, H - 18, "#DCEBF7", 17);
+}
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  if (playing) { t += dt / 3; if (t >= 1) { t = 1; if (playing) { playing = false; info(true); } } }
+  bg();
+  if (!model) { label("Pick two elements above", W / 2, H / 2, "#fff", 26); label("Try sodium + chlorine, hydrogen + oxygen, or sodium + sodium", W / 2, H / 2 + 40, "#DCEBF7", 18); }
+  else if (model.kind === "none") label("Try a different pair", W / 2, H / 2, "#fff", 26);
+  else if (model.kind === "ionic") drawIonic(model, t);
+  else if (model.kind === "covalent") drawCov(model, t);
+  else drawMetal(model, t, dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// URL presets for screenshots: ?a=Mg&b=O&t=1
+const q = new URLSearchParams(location.search);
+if (q.get("a") && q.get("b")) { A = q.get("a"); B = q.get("b"); sync(); if (q.get("t")) { t = +q.get("t"); if (t >= 1) info(true); } }
+</script>
+</body>
+</html>
