@@ -82,8 +82,7 @@ const faqs=[
     ["How can I follow my child's progress?","Each course tab shows how the course is assessed, so you can understand grades and reports. In one-to-one classes, progress is shared with parents."],
     ["Is my child's information safe?","Enquiries are only used to reply to you. Student names and photos are never shared publicly."]]],
   ["Teachers",[
-    ["Can I use these resources in my classes?","Yes. You can show the slides from this website in class and share the links with your students. Please don't copy, sell or re-upload them; share a link to this site instead."],
-    ["Can I download or edit the slides?","Slides are view-only on this website, so they can't be downloaded or edited. For school or department use, email prapullasalchemy@gmail.com."],
+    ["Can I use these resources in my classes?","Yes. You can show the slides from this website in class and share the links with your students. Please don't copy, sell or re-upload them; share a link to this site instead. For school or department use, email prapullasalchemy@gmail.com."],
     ["Do the resources match the current syllabuses?","IB Diploma topics follow the current Structure and Reactivity guide, IGCSE follows Cambridge 0620, and AP follows the nine-unit course framework. MYP units are a suggested route, since every MYP school plans its own."],
     ["Can we work together?","For workshops, collaboration or feedback, email prapullasalchemy@gmail.com."]]]
 ];
@@ -108,8 +107,8 @@ const HOME = {
 };
 // Resources for each course page: [title, text, link, button]
 const RES = {
-  myp:[["Slides","View-only lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Every deck has a video walkthrough on YouTube.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
-  dp:[["Slides","View-only lesson slides, released on Fridays.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
+  myp:[["Slides","Lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Every deck has a video walkthrough on YouTube.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
+  dp:[["Slides","Lesson slides, released on Fridays.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
   igcse:[["Coming in 2027","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
   ap:[["Coming in 2027","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
 };

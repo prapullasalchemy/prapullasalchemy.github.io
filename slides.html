@@ -70,7 +70,7 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
   <a class="back" href="./">Back to the website</a>
 </header>
 <main id="main"><p>Loading slides…</p></main>
-<footer>Slides are for viewing on this website only. Please don't copy, download or re-upload them; share a link to this page instead. Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
+<footer>Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
 <script>
 {
 // Each deck: slides live in decks/<id>/01.webp, 02.webp ...
@@ -98,7 +98,7 @@ const COURSES = [["myp","MYP 4 & 5"],["dp","IB Diploma"]];
 const list = course => {
   document.body.classList.toggle('dp', course === 'dp');
   document.title = "Slides | Prapulla's Alchemy";
-  main.innerHTML = `<span class="badge">VIEW-ONLY SLIDES</span><h1>Lesson slides</h1><p class="sub">Each deck goes with a video lesson on YouTube. MYP slides arrive on Wednesdays and IB Diploma slides on Fridays.</p><nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="list">${Object.entries(DECKS).filter(([,d]) => d.for === course).map(([id,d]) => `<a href="#${id}">${d.live ? `<img src="decks/${id}/t01.webp" alt="" loading="lazy" draggable="false" width="320" height="180" style="width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none">` : `<span class="lock">Opens ${esc(d.opens)}</span>`}<div><small>${esc(d.course)}</small><b>${esc(d.title)}</b></div></a>`).join('')}</div>`;
+  main.innerHTML = `<h1>Lesson slides</h1><p class="sub">Each deck goes with a video lesson on YouTube. MYP slides arrive on Wednesdays and IB Diploma slides on Fridays.</p><nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="list">${Object.entries(DECKS).filter(([,d]) => d.for === course).map(([id,d]) => `<a href="#${id}">${d.live ? `<img src="decks/${id}/t01.webp" alt="" loading="lazy" draggable="false" width="320" height="180" style="width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none">` : `<span class="lock">Opens ${esc(d.opens)}</span>`}<div><small>${esc(d.course)}</small><b>${esc(d.title)}</b></div></a>`).join('')}</div>`;
 };
 
 const show = id => {
