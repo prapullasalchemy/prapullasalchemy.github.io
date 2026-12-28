@@ -17,11 +17,11 @@ const courses = {
     six:true,
     groups:[["Structure",[["S1","Models of the particulate nature of matter","Atoms, electron configurations, the mole, ideal gases.","Slides open: Structure 1.1"],["S2","Models of bonding and structure","Ionic, covalent and metallic bonding, materials."],["S3","Classification of matter","The periodic table and functional groups."]]],
             ["Reactivity",[["R1","What drives chemical reactions?","Energy cycles, enthalpy, entropy and spontaneity."],["R2","How much, how fast and how far?","Amounts, kinetics and equilibrium."],["R3","What are the mechanisms of chemical change?","Acid-base, redox, radical and nucleophile reactions."]]]]},
-  igcse: {tab:"IGCSE", weekly:"<b>IGCSE Chemistry is coming in 2027.</b> Subscribe to hear when the first topic opens.", name:"Cambridge IGCSE Chemistry (0620)", sub:"All twelve syllabus topics, with Core and Extended content marked so you can see exactly what your paper needs.",
+  igcse: {tab:"IGCSE", weekly:"<b>IGCSE Chemistry is coming soon.</b> Subscribe to hear when the first topic opens.", name:"Cambridge IGCSE Chemistry (0620)", sub:"All twelve syllabus topics, with Core and Extended content marked so you can see exactly what your paper needs.",
     as:{title:"How it's assessed (Extended route)", rows:[["Paper 2 Multiple choice",30],["Paper 4 Theory",50],["Paper 5 Practical or Paper 6 Alternative to practical",20]], note:"Core candidates sit Papers 1 and 3 instead of 2 and 4."},
     six:true,
     groups:[["Topics",[["Sm","States of matter",""],["Ae","Atoms, elements and compounds",""],["St","Stoichiometry",""],["Ec","Electrochemistry",""],["En","Chemical energetics",""],["Cr","Chemical reactions",""],["Ab","Acids, bases and salts",""],["Pt","The Periodic Table",""],["Me","Metals",""],["Ev","Chemistry of the environment",""],["Oc","Organic chemistry",""],["Xa","Experimental techniques and analysis",""]]]]},
-  ap: {tab:"AP", weekly:"<b>AP Chemistry is coming in 2027.</b> Subscribe to hear when the first unit opens.", name:"AP Chemistry", sub:"All nine units from the course framework, with free-response practice in the style of the exam.",
+  ap: {tab:"AP", weekly:"<b>AP Chemistry is coming soon.</b> Subscribe to hear when the first unit opens.", name:"AP Chemistry", sub:"All nine units from the course framework, with free-response practice in the style of the exam.",
     as:{title:"How the exam is scored", rows:[["Section I: 60 multiple-choice questions",50],["Section II: 7 free-response questions",50]], note:"Scores run from 1 to 5."},
     groups:[["Units",[["At","Atomic structure and properties",""],["Cs","Compound structure and properties",""],["Pm","Properties of substances and mixtures",""],["Cr","Chemical reactions",""],["Ki","Kinetics",""],["Th","Thermochemistry",""],["Eq","Equilibrium",""],["Ab","Acids and bases",""],["Td","Thermodynamics and electrochemistry",""]]]]}
 };
@@ -79,7 +79,7 @@ const sims=[
 const faqs=[
   ["Students",[
     ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
-    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. Lesson slides are open for MYP Year 4 Unit 1 and IB Diploma Structure 1.1, with more being added topic by topic. IGCSE and AP follow in 2027."],
+    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. Lesson slides are open for MYP Year 4 Unit 1 and IB Diploma Structure 1.1, with more being added topic by topic. IGCSE and AP are coming soon."],
     ["My school teaches the topics in a different order. Can I still use this?","Yes. Every topic stands on its own, so jump to the one your class is on."],
     ["How should I use a lesson?","Watch the video and pause at each question to try it yourself. Then do the worksheet and finish with the practice questions."]]],
   ["Parents",[
@@ -108,15 +108,15 @@ const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
   myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, first Unit 1 slides, worksheets"},
   dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 slides, Structure 1 simulations, worksheets"},
-  igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming in 2027"},
-  ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming in 2027"}
+  igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming soon"},
+  ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming soon"}
 };
 // Resources for each course page: [title, text, link, button]
 const RES = {
   myp:[["Slides","Lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Video walkthroughs of the lessons, added as they are recorded.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
   dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
-  igcse:[["Coming in 2027","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
-  ap:[["Coming in 2027","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
+  igcse:[["Coming soon","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
+  ap:[["Coming soon","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
 };
 const $ = id => document.getElementById(id);
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
