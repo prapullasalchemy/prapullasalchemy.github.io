@@ -69,7 +69,9 @@ const sims=[
   {s:"Im",c:"#2a9d8f",t:"Isotope mixer",d:"Mix isotopes and see how relative atomic mass is worked out.",u:"sims/isotope-mixer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
   {s:"Pe",c:"#8e5bb5",t:"Periodic table explorer",d:"Explore the elements, groups, periods and trends across the periodic table.",u:"sims/periodic-explorer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
   {s:"Ec",c:"#B38A2E",t:"Element, compound or mixture?",d:"Classify particle diagrams as elements, compounds or mixtures, with instant feedback.",u:"sims/s1-1-element-compound-mixture.html",k:"dp",n:"IB Diploma · Structure 1.1"},
-  {s:"Hc",c:"#1E3160",t:"Heating curve explorer",d:"Heat or cool water from ice to steam and watch the particles and the temperature graph.",u:"sims/s1-1-heating-curve.html",k:"dp",n:"IB Diploma · Structure 1.1"}
+  {s:"Hc",c:"#1E3160",t:"Heating curve explorer",d:"Heat or cool water from ice to steam and watch the particles and the temperature graph.",u:"sims/s1-1-heating-curve.html",k:"dp",n:"IB Diploma · Structure 1.1"},
+  {s:"Ms",c:"#5B3FA6",t:"Mass spectrum explorer",d:"Read mass spectra (HL), compare isotopes and work out relative atomic mass.",u:"sims/s1-2-mass-spectrum.html",k:"dp",n:"IB Diploma · Structure 1.2"},
+  {s:"El",c:"#A3306B",t:"Electron configuration builder",d:"Fill orbital diagrams for the first 36 elements, then check your own.",u:"sims/s1-3-electron-configuration.html",k:"dp",n:"IB Diploma · Structure 1.3"}
 ];
 
 const faqs=[
@@ -103,14 +105,14 @@ const ORDER = ["myp","dp","igcse","ap"];
 const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
   myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, first Unit 1 slides, worksheets"},
-  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 slides and simulations, worksheets"},
+  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 slides, Structure 1 simulations, worksheets"},
   igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming in 2027"},
   ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming in 2027"}
 };
 // Resources for each course page: [title, text, link, button]
 const RES = {
   myp:[["Slides","Lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Video walkthroughs of the lessons, added as they are recorded.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
-  dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1.1, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
+  dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
   igcse:[["Coming in 2027","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
   ap:[["Coming in 2027","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
 };
