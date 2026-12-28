@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass Spectrum Explorer · Prapulla's Alchemy</title>
+<meta name="claude:search" content="An interactive mass spectrum and relative atomic mass explorer for IB Chemistry topic S1.2 The nuclear atom. Pick an element to see its isotopes, their protons and neutrons, and a mass spectrum, then watch the relative atomic mass being calculated from abundances. Includes a build-your-own isotope mixer and a five-round challenge. Navy and gold Prapulla&#39;s Alchemy styling; also called an isotopes and Ar calculator.">
+<meta name="description" content="Free mass spectrum simulation for IB Diploma Chemistry Structure 1.2: explore isotopes, read mass spectra and calculate relative atomic mass.">
+<link rel="canonical" href="https://prapullasalchemy.github.io/sims/s1-2-mass-spectrum.html">
+<link rel="icon" href="../img/logo.png">
+<style>
+:root{--ink:#0E1B36;--navy:#1E3160;--gold:#B38A2E;--gold2:#D9B65E;--lg:#EBD7A4;--acc:#A08BDB;--accD:#5B3FA6;--muted:#C9CEDA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font-family:Calibri,"Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #22345e}
+header img{width:44px;height:44px;border-radius:50%;background:#fff}
+header h1{font-size:1.35rem;margin:0}
+header .tag{margin-left:auto;background:var(--gold);color:var(--ink);font-weight:700;font-size:.75rem;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.tabs{display:flex;gap:8px;max-width:1000px;margin:14px auto 0;padding:0 16px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;background:var(--navy);color:#fff}
+.tabs button.on{background:var(--acc);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.panel{background:var(--navy);border-radius:12px;padding:14px}
+.panel h2{margin:0 0 8px;font-size:1rem;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+svg{width:100%;display:block;background:#0a1430;border-radius:8px;border:3px solid var(--gold2)}
+select,input[type=number]{font:inherit;font-size:1rem;padding:6px 8px;border-radius:8px;border:0}
+label{display:block;margin:10px 0 4px;color:var(--muted);font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{padding:5px 6px;text-align:center;border-bottom:1px solid #2c416f}
+th{color:var(--gold2);font-weight:700}
+.calc{margin-top:12px;background:var(--lg);color:var(--ink);border-radius:8px;padding:10px 12px;line-height:1.5}
+.calc b.big{font-size:1.35rem;color:var(--accD)}
+.btn{font:inherit;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:20px;padding:9px 18px;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.score{margin-left:auto}.score b{color:var(--gold2);font-size:1.25rem}
+.try{font-size:.92rem;color:var(--muted);margin:10px 0 0;padding-left:18px}
+.hide{display:none}
+footer{font-size:.75rem;color:var(--muted);text-align:center;padding:10px 16px 18px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="Prapulla's Alchemy logo">
+  <h1>Mass Spectrum Explorer</h1>
+  <span class="tag">IB DP CHEMISTRY · S1.2</span>
+</header>
+<div class="tabs" role="tablist">
+  <button class="on" data-m="explore">1 · Explore elements</button>
+  <button data-m="build">2 · Build your own</button>
+  <button data-m="quiz">3 · Challenge</button>
+</div>
+<main>
+  <section class="panel">
+    <h2 id="sptitle">Mass spectrum</h2>
+    <svg id="sp" viewBox="0 0 520 330" role="img" aria-label="Mass spectrum bar chart"></svg>
+    <ul class="try" id="tryl">
+      <li>Which isotope is most abundant? How can you tell from the spectrum?</li>
+      <li>Why is A<sub>r</sub> closer to one mass than the other?</li>
+      <li>Find an element whose A<sub>r</sub> is almost exactly halfway between two isotopes.</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <div id="m-explore">
+      <h2>Pick an element</h2>
+      <select id="el" aria-label="Element"></select>
+      <table id="tab"></table>
+      <div class="calc" id="calc"></div>
+    </div>
+    <div id="m-build" class="hide">
+      <h2>Element X: two isotopes</h2>
+      <label>Mass of isotope 1: <b id="m1v"></b></label><input type="range" id="m1" min="20" max="80" value="40">
+      <label>Mass of isotope 2: <b id="m2v"></b></label><input type="range" id="m2" min="20" max="80" value="42">
+      <label>Abundance of isotope 1: <b id="a1v"></b></label><input type="range" id="a1" min="0" max="100" value="75">
+      <div class="calc" id="bcalc"></div>
+    </div>
+    <div id="m-quiz" class="hide">
+      <h2 id="qh">Round 1 of 5</h2>
+      <p>Calculate the relative atomic mass from the spectrum, to 2 decimal places.</p>
+      <div class="row"><input type="number" id="ans" step="0.01" placeholder="e.g. 35.50" aria-label="Your answer"><button class="btn" id="chk">Check</button></div>
+      <div class="calc" id="qfb" aria-live="polite">Multiply each mass by its abundance, add them up, then divide by the total abundance.</div>
+      <div class="row"><button class="btn hide" id="nx">Next spectrum →</button><span class="score">Score <b id="sc">0</b> / 5</span></div>
+    </div>
+  </section>
+</main>
+<footer>Mass numbers are used as isotope masses, so answers can differ slightly from data-booklet values. © Prapulla's Alchemy · Chemistry | Lifestyle | History | Education · Not endorsed by the IB.</footer>
+<script>
+const EL={Li:{n:"Lithium",Z:3,iso:[[6,7.6],[7,92.4]]},B:{n:"Boron",Z:5,iso:[[10,19.9],[11,80.1]]},Ne:{n:"Neon",Z:10,iso:[[20,90.5],[21,0.3],[22,9.2]]},Mg:{n:"Magnesium",Z:12,iso:[[24,79.0],[25,10.0],[26,11.0]]},Cl:{n:"Chlorine",Z:17,iso:[[35,75.8],[37,24.2]]},Cu:{n:"Copper",Z:29,iso:[[63,69.2],[65,30.8]]},Br:{n:"Bromine",Z:35,iso:[[79,50.7],[81,49.3]]},Ga:{n:"Gallium",Z:31,iso:[[69,60.1],[71,39.9]]},Si:{n:"Silicon",Z:14,iso:[[28,92.2],[29,4.7],[30,3.1]]}};
+const $=id=>document.getElementById(id);
+const sel=$("el");for(const k in EL){const o=document.createElement("option");o.value=k;o.textContent=EL[k].n+" ("+k+")";sel.appendChild(o)}sel.value="Cl";
+const Ar=iso=>{let s=0,t=0;for(const[m,a]of iso){s+=m*a;t+=a}return s/t};
+function draw(iso,title,showVals=true){
+  const sv=$("sp");const ms=iso.map(i=>i[0]);let lo=Math.min(...ms)-2,hi=Math.max(...ms)+2;if(hi-lo<8){const c=(hi+lo)/2;lo=Math.floor(c-4);hi=Math.ceil(c+4)}
+  const X=m=>60+(m-lo)/(hi-lo)*430,Y=p=>280-p*2.3;let h="";
+  h+=`<text x="260" y="22" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">${title}</text>`;
+  for(let p=0;p<=100;p+=20){h+=`<line x1="60" x2="490" y1="${Y(p)}" y2="${Y(p)}" stroke="#22345e"/><text x="52" y="${Y(p)+4}" fill="#C9CEDA" font-size="11" text-anchor="end">${p}</text>`}
+  h+=`<line x1="60" x2="490" y1="280" y2="280" stroke="#C9CEDA"/><line x1="60" x2="60" y1="40" y2="280" stroke="#C9CEDA"/>`;
+  for(let m=lo;m<=hi;m++){h+=`<text x="${X(m)}" y="296" fill="#C9CEDA" font-size="11" text-anchor="middle">${m}</text>`}
+  h+=`<text x="275" y="322" fill="#D9B65E" font-size="13" text-anchor="middle">mass / charge (m/z)</text><text x="18" y="160" fill="#D9B65E" font-size="13" text-anchor="middle" transform="rotate(-90 18 160)">relative abundance / %</text>`;
+  for(const[m,a]of iso){h+=`<rect x="${X(m)-7}" y="${Y(a)}" width="14" height="${280-Y(a)}" fill="#A08BDB"/>`;if(showVals)h+=`<text x="${X(m)}" y="${Y(a)-6}" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">${a}%</text>`}
+  const ar=Ar(iso);h+=`<line x1="${X(ar)}" x2="${X(ar)}" y1="40" y2="280" stroke="#D9B65E" stroke-dasharray="5 4" class="arl"/>`;
+  sv.innerHTML=h;return ar}
+function explore(){const e=EL[sel.value];const ar=draw(e.iso,"Mass spectrum of "+e.n);
+  let tb="<tr><th>Isotope</th><th>Protons</th><th>Neutrons</th><th>Electrons</th><th>Abundance</th></tr>";
+  for(const[m,a]of e.iso)tb+=`<tr><td><sup>${m}</sup>${sel.value}</td><td>${e.Z}</td><td>${m-e.Z}</td><td>${e.Z}</td><td>${a}%</td></tr>`;$("tab").innerHTML=tb;
+  const tot=e.iso.reduce((s,i)=>s+i[1],0);
+  $("calc").innerHTML="A<sub>r</sub> = ("+e.iso.map(([m,a])=>`${m} × ${a}`).join(" + ")+") ÷ "+(+tot.toFixed(1))+"<br>= <b class='big'>"+ar.toFixed(2)+"</b> &nbsp;<small>(gold dashed line)</small>"}
+function build(){const m1=+$("m1").value,m2=+$("m2").value,a1=+$("a1").value,a2=100-a1;$("m1v").textContent=m1;$("m2v").textContent=m2;$("a1v").textContent=a1+"%  (isotope 2: "+a2+"%)";
+  const iso=m1===m2?[[m1,100]]:[[m1,a1],[m2,a2]].filter(i=>i[1]>0);const ar=draw(iso,"Element X");
+  $("bcalc").innerHTML=`A<sub>r</sub> = (${m1} × ${a1} + ${m2} × ${a2}) ÷ 100 = <b class='big'>${ar.toFixed(2)}</b><br><small>Same number of protons, different numbers of neutrons: these are isotopes of one element.</small>`}
+let q=0,sc=0,cur=null,done=false;const keys=Object.keys(EL);let order=keys.slice().sort(()=>Math.random()-.5);
+function quiz(){done=false;cur=order[q%order.length];$("qh").textContent=`Round ${q+1} of 5`;draw(EL[cur].iso,"Mystery element");document.querySelector(".arl").style.display="none";$("ans").value="";$("nx").classList.add("hide");$("qfb").innerHTML="Multiply each mass by its abundance, add them up, then divide by the total abundance."}
+$("chk").onclick=()=>{if(done)return;const v=parseFloat($("ans").value);if(isNaN(v))return;const ar=Ar(EL[cur].iso);done=true;document.querySelector(".arl").style.display="";
+  const ok=Math.abs(v-ar)<=0.02;if(ok)sc++;$("sc").textContent=sc;
+  $("qfb").innerHTML=(ok?"<b>Correct!</b> ":"<b>Not quite.</b> ")+"A<sub>r</sub> = <b class='big'>"+ar.toFixed(2)+"</b>. This is <b>"+EL[cur].n+"</b> ("+cur+").";
+  if(q<4){$("nx").classList.remove("hide")}else{$("qfb").innerHTML+="<br><b>Final score: "+sc+" / 5.</b> <button class='btn' onclick='restart()'>Play again</button>"}};
+$("nx").onclick=()=>{q++;quiz()};
+function restart(){q=0;sc=0;$("sc").textContent=0;order=keys.slice().sort(()=>Math.random()-.5);quiz()}
+let mode="explore";
+function setMode(m){mode=m;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));["explore","build","quiz"].forEach(k=>$("m-"+k).classList.toggle("hide",k!==m));$("tryl").classList.toggle("hide",m!=="explore");if(m==="explore")explore();if(m==="build")build();if(m==="quiz")quiz()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+sel.onchange=explore;["m1","m2","a1"].forEach(i=>$(i).oninput=build);
+const hm=location.hash.slice(1);setMode(["build","quiz"].includes(hm)?hm:"explore");
+</script>
+</body>
+</html>
