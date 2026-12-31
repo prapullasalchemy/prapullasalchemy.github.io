@@ -3,99 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Worksheets and mark schemes | Prapulla's Alchemy</title>
+<title>Practice worksheets and exam-style papers | Prapulla's Alchemy</title>
 <meta name="description" content="View Prapulla's Alchemy chemistry worksheets, exam-style practice papers, answer keys and mark schemes online.">
 <meta name="robots" content="index, follow, noimageindex">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Libre+Baskerville:wght@700&display=swap"></noscript>
+<link rel="stylesheet" href="css/site.css">
 <style>
-:root{--blue:#2F74B5;--deep:#1d4f80;--gold:#F2B544;--night:#10233a}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--night);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-header{display:flex;align-items:center;gap:14px;padding:10px max(4vw,16px);background:#fff;color:#14243a;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:42px;height:42px}
-.brand b{font:700 18px/1 'Libre Baskerville',Georgia,serif}
-header .back{margin-left:auto;font-weight:600;text-decoration:none;padding:10px 12px;border-radius:8px}
-header .back:hover{background:#eef4fa}
-main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 40px}
-h1{font-size:clamp(24px,3.2vw,38px);line-height:1.1;margin:6px 0 4px;font-weight:800}
-.sub{color:#c5d3e3;margin:0 0 18px}
-.badge{display:inline-block;background:var(--gold);color:#14243a;font-weight:800;font-size:13px;padding:5px 14px;border-radius:99px}
-.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;background:var(--night)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#14243a}
-.btn:focus-visible,.list a:focus-visible,.stage:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.count{font-weight:800}
-.grow{flex:1}
+/* Each kind of sheet has its own colour: --k is the solid colour, --kt the text colour, --ks the soft tint. */
+.k-questions{--k:#1d4f80;--kt:light-dark(#1d4f80,#9ccbf5);--ks:light-dark(#e6f0fa,#17324f)}
+.k-papers{--k:#B4501F;--kt:light-dark(#96400f,#f5b48c);--ks:light-dark(#fcece2,#40261a)}
+.k-answers{--k:#2F7A4F;--kt:light-dark(#22603c,#93d8b0);--ks:light-dark(#e5f4eb,#173a28)}
+main{min-height:70vh}
+.ws-hero{background:var(--blue) url(img/hex.png) right top/min(760px,90vw) no-repeat;color:#fff;padding:26px max(5vw,16px) 78px}
+.ws-hero h1{font-size:clamp(28px,3.8vw,46px);margin:0 0 8px}
+.ws-hero p{color:#e3eefa;margin:0;max-width:62ch}.ws-hero .crumbs{margin-bottom:12px}
+body.dp .ws-hero{background-color:#0E1B36}.dp .ws-hero h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
+.ws-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
+.ws-course{display:inline-flex;padding:4px;gap:4px;border-radius:12px;background:rgba(0,0,0,.25)}
+.ws-course a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:9px;font-weight:800;text-decoration:none}
+.ws-course a[aria-current]{background:var(--gold);color:#14243a}.dp .ws-course a[aria-current]{background:#E3C77E}
+.ws-find{flex:1 1 260px;max-width:440px}
+.ws-find input{width:100%;min-height:54px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:#14243a;font:inherit}
+.ws-find input::placeholder{color:#5a6b80}
+.ws-find input:focus-visible,.ws-course a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ws-body{padding:0 max(5vw,16px) 60px}
+.ws-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-50px;margin-left:0;overflow:visible}
+.ws-types a{display:block;padding:16px 18px;border-radius:14px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-top:8px solid var(--k);text-decoration:none;white-space:normal;box-shadow:0 10px 24px rgba(16,35,58,.12)}
+.ws-types a:hover{background:var(--ks);border-color:var(--k)}
+.ws-types b{display:flex;justify-content:space-between;gap:10px;font-size:19px;font-weight:800;line-height:1.25;color:var(--kt)}
+.ws-types i{font-style:normal;font-size:14px;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--ks);color:var(--kt)}
+.ws-types small{display:block;margin-top:5px;font-size:14.5px;font-weight:400;line-height:1.45;color:var(--muted)}
+.ws-types a[aria-current]{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 0 0 2px var(--card),0 10px 24px rgba(16,35,58,.25)}
+.ws-types a[aria-current] b,.ws-types a[aria-current] small{color:#fff}.ws-types a[aria-current] i{background:#fff;color:#14243a}
+.ws-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:34px 0 4px}
+.ws-h h2{font-size:clamp(23px,2.6vw,31px);margin:0;color:var(--kt)}.ws-note{color:var(--muted);margin:0 0 16px;max-width:75ch}
+.ws-units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.ws-unit{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ws-unit h3{margin:0;padding:13px 18px;font-size:16.5px;background:var(--ks);color:var(--kt);border-left:6px solid var(--k)}
+.ws-unit ul{list-style:none;margin:0;padding:0}
+.ws-unit li+li{border-top:1px solid var(--line)}
+.ws-unit li a{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 18px;text-decoration:none}
+.ws-unit li a:hover{background:var(--ks)}.ws-unit li a:focus-visible{outline-offset:-3px}
+.ws-no{flex:none;min-width:70px;font-size:13.5px;font-weight:800;color:var(--kt)}
+.ws-unit li b{flex:1;font-weight:600;line-height:1.35}.ws-unit li small{flex:none;font-size:13.5px;color:var(--muted)}
+.ws-sub{margin:26px 0 12px;font-size:19px}
+.ws-kind{display:inline-block;background:var(--k);color:#fff;font-weight:800;font-size:14px;padding:6px 16px;border-radius:99px;margin-right:8px}
+.ws-tag{color:var(--muted);font-weight:600;font-size:15px}
+.ws-view{padding:26px max(4vw,16px) 50px;background:var(--alt);border-top:8px solid var(--k)}
+.ws-view h1{font-size:clamp(25px,3.2vw,38px);margin:12px 0 6px}.dp .ws-view h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
+.ws-view .sub{color:var(--muted);margin:0 0 10px}
+.view header{position:static}
+.ws-bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 0;background:var(--alt)}
+.ws-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid var(--muted);background:transparent;color:var(--ink);white-space:nowrap}
+.ws-btn.solid{background:var(--gold);border-color:var(--gold);color:#14243a}
+.ws-btn:focus-visible,.stage:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.count{font-weight:800;white-space:nowrap}.grow{flex:1}
 .stage{overflow-x:auto;margin-top:6px}
 .pages{width:min(100%,900px);margin:0 auto;display:grid;gap:18px}
 .stage.zoom .pages{width:max(1300px,100%)}
-.page{position:relative;aspect-ratio:210/297;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35);scroll-margin-top:76px}
+.page{position:relative;aspect-ratio:210/297;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(16,35,58,.25)}
 .page img{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
 .shield{position:absolute;inset:0}
 .end{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
-.courses{display:flex;flex-wrap:wrap;gap:10px}
-.group{margin:30px 0 0;font-size:22px}
-body.dp{--night:#0E1B36;--gold:#E3C77E}
-.dp h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
-.unit{margin:16px 0 6px;font-size:15px;font-weight:700;color:var(--gold)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:6px 16px;margin:0;padding:0;list-style:none}
-.list a{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 14px;background:#fff;color:#14243a;border-radius:8px;text-decoration:none}
-.list a:hover{background:#e6eff8}
-.list .no{flex:none;width:64px;font-size:13.5px;font-weight:700;color:var(--deep)}
-.list b{flex:1;line-height:1.3}.list small{flex:none;color:#4a5b70;font-size:13px}
-@media(max-width:600px){.stage.zoom .pages{width:760px}.bar{gap:6px;font-size:14px;flex-wrap:nowrap}.bar .btn{padding:0 10px;min-height:44px;white-space:nowrap}.count{white-space:nowrap}.list a{flex-wrap:wrap;gap:0 10px}.list b{flex:1 1 60%}.list small{flex:1 0 100%;padding-left:74px}}
-footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:900px){.ws-units{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+.ws-types{gap:8px}.ws-types a{padding:10px 9px 12px;border-top-width:6px;border-radius:11px}.ws-types b{display:block;font-size:14.5px}.ws-types i{display:table;margin-top:7px;font-size:13px}.ws-types small{display:none}
+.ws-find{flex-basis:100%;max-width:none}.ws-course a{padding:0 16px}
+.ws-unit li a{flex-wrap:wrap;gap:0 10px;padding:9px 14px}.ws-unit li b{flex:1 1 60%}.ws-unit li small{flex:1 0 100%;padding-left:80px}.ws-unit h3{padding:12px 14px}
+.stage.zoom .pages{width:760px}.ws-bar{gap:6px;font-size:14px}.ws-btn{padding:0 10px;min-height:44px}.end .ws-btn{white-space:normal}
+}
 .printmsg{display:none}
 @media print{body{background:#fff;color:#000}header,main,footer{display:none!important}.printmsg{display:block;padding:40px;font-size:18px}}
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img src="img/logo.png" alt="Prapulla's Alchemy logo"><b>Prapulla's Alchemy</b></a>
-  <a class="back" href="./">Back to the website</a>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.png" alt="Prapulla's Alchemy logo" width="46" height="46"><span><b>Prapulla's Alchemy</b><small>International chemistry, explained</small></span></a>
+    <nav aria-label="Main" class="cnav">
+      <a href="./">Home</a><a href="myp.html">MYP</a><a href="ibdp.html">IB Diploma</a><a href="igcse.html">IGCSE</a><a href="ap.html">AP</a><a href="worksheets.html" aria-current="page">Worksheets</a><a href="slides.html">Slides</a>
+    </nav>
+  </div>
 </header>
 <main id="main"><p>Loading worksheets…</p></main>
 <p class="printmsg">Find these worksheets at prapullasalchemy.github.io.</p>
-<footer>Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</footer>
-<script src="worksheets.js?v=2"></script>
+<footer class="band">
+  <div class="wrap">
+    <div class="top"><a class="brand" href="./"><img src="img/logo.png" alt="" width="40" height="40"><b>Prapulla's Alchemy</b></a><a href="myp.html">MYP</a><a href="ibdp.html">IB Diploma</a><a href="igcse.html">IGCSE</a><a href="ap.html">AP</a><a href="worksheets.html">Worksheets</a><a href="slides.html">Slides</a><a href="./#teacher">Your teacher</a><a href="./#faq">FAQ</a></div>
+    <div class="top"><a href="https://www.youtube.com/@prapullasalchemy" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/prapulla-basavanna" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:prapullasalchemy@gmail.com">prapullasalchemy@gmail.com</a></div>
+    <div class="disc">
+      <p>Prapulla's Alchemy is an independent resource. It is not endorsed by, affiliated with or sponsored by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment or the College Board.</p>
+      <p>"International Baccalaureate", "IB", "MYP" and "Diploma Programme" are trademarks of the International Baccalaureate Organization. "Cambridge IGCSE" is a trademark of Cambridge University Press &amp; Assessment. AP and Advanced Placement are registered trademarks of the College Board, which was not involved in the production of, and does not endorse, this website. These names are used only to describe the courses the resources support. Unit plans are suggestions, not exam board requirements.</p>
+    </div>
+    <p style="margin:0">Photos from Unsplash. &copy; 2026 Prapulla's Alchemy.</p>
+  </div>
+</footer>
+<script src="worksheets.js?v=3"></script>
 <script>
 {
 const {SHEETS, GROUPS, COURSES, UNITS} = window.PA;
 const main = document.getElementById('main');
+const all = Object.entries(SHEETS);
 const pad = i => String(i).padStart(2,'0');
 const name = d => d.title.replace(/^(Worksheet|Answer key|Mark ?scheme): /, '');
-const detail = d => d.info.split(' · ').filter((x,i) => d.kind === 'answers' ? !i : x.includes('marks')).join(' · ');
-const rows = sheets => `<ul class="list">${sheets.map(([id,d]) => `<li><a href="#${id}"><span class="no">${d.no}</span><b>${name(d)}</b><small>${detail(d)}</small></a></li>`).join('')}</ul>`;
-const group = (course, kind) => UNITS[course].map(([u,t]) => {
-  const sheets = Object.entries(SHEETS).filter(([,d]) => d.for === course && d.kind === kind && d.unit === u);
-  sheets.sort(([,a],[,b]) => (SHEETS[a.pair].kind === 'papers') - (SHEETS[b.pair].kind === 'papers')); // papers after worksheets in the answers group
-  return sheets.length ? `<h3 class="unit">${t}</h3>${rows(sheets)}` : '';
-}).join('');
+const detail = d => d.info.split(' · ').filter((x,i) => d.kind === 'answers' ? !i : /marks|minutes/.test(x)).join(' · ');
+// Tabs: #myp opens the first kind, #myp-papers and #myp-answers the others.
+const tab = (course, kind) => kind === GROUPS[0][0] ? course : `${course}-${kind}`;
+const TABS = Object.fromEntries(COURSES.flatMap(([c]) => GROUPS.map(([k]) => [tab(c,k), [c,k]])));
+const back = d => tab(d.for, d.kind);
 
-const list = course => {
-  document.body.classList.toggle('dp', course === 'dp');
-  document.title = "Worksheets and mark schemes | Prapulla's Alchemy";
-  main.innerHTML = `<h1>Worksheets and mark schemes</h1><p class="sub">Choose your course. Try the questions on paper first, then check your work.</p>
-  <nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
-  ${GROUPS.map(([k,t]) => `<h2 class="group">${t}</h2>${group(course,k)}`).join('')}`;
+const cards = (course, sheets) => `<div class="ws-units">${UNITS[course].map(([u,t]) => {
+  const s = sheets.filter(([,d]) => d.unit === u);
+  return s.length ? `<section class="ws-unit"><h3>${t}</h3><ul>${s.map(([id,d]) => `<li><a href="#${id}"><span class="ws-no">${d.no}</span><b>${name(d)}</b><small>${detail(d)}</small></a></li>`).join('')}</ul></section>` : '';
+}).join('')}</div>`;
+
+const block = (course, kind, sheets) => {
+  const [, title,, note] = GROUPS.find(([k]) => k === kind);
+  const forPapers = ([,d]) => SHEETS[d.pair].kind === 'papers';
+  const body = kind !== 'answers' ? cards(course, sheets) : [['For the practice worksheets', sheets.filter(x => !forPapers(x))], ['For the exam-style papers', sheets.filter(forPapers)]].map(([t,s]) => s.length ? `<h3 class="ws-sub">${t}</h3>${cards(course, s)}` : '').join('');
+  return `<section class="k-${kind}"><div class="ws-h"><h2>${title}</h2></div><p class="ws-note">${note}</p>${body}</section>`;
+};
+
+const list = (course, kind) => {
+  const label = COURSES.find(([c]) => c === course)[1], mine = all.filter(([,d]) => d.for === course);
+  const of = (k, from = mine) => from.filter(([,d]) => d.kind === k);
+  document.body.className = course;
+  document.title = `${label}: ${GROUPS.find(([k]) => k === kind)[1]} | Prapulla's Alchemy`;
+  main.innerHTML = `<div class="ws-hero"><div class="wrap"><p class="crumbs"><a href="./">Home</a> › Worksheets</p><h1>Worksheets and exam practice</h1><p>Choose your course, then choose what you need. Try the questions on paper first, and then check your work.</p>
+  <div class="ws-tools"><div class="ws-course" role="group" aria-label="Course">${COURSES.map(([c,n]) => `<a href="#${tab(c,kind)}"${c === course ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</div>
+  <div class="ws-find"><input type="search" id="find" placeholder="Find a topic, for example ${course === 'dp' ? 'entropy' : 'bonding'}" aria-label="Find a topic in ${label}"></div></div></div></div>
+  <div class="ws-body"><div class="wrap"><nav class="ws-types" aria-label="Type of sheet">${GROUPS.map(([k,t,short]) => `<a class="k-${k}" href="#${tab(course,k)}"${k === kind ? ' aria-current="page"' : ''}><b>${t}<i>${of(k).length}</i></b><small>${short}</small></a>`).join('')}</nav><div id="results" aria-live="polite"></div></div></div>`;
+  const out = document.getElementById('results'), find = document.getElementById('find');
+  const draw = () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { out.innerHTML = block(course, kind, of(kind)); return; }
+    const text = d => `${d.title} ${d.no} ${d.course} ${UNITS[course].find(([u]) => u === d.unit)[1]}`.toLowerCase();
+    const hit = mine.filter(([,d]) => words.every(w => text(d).includes(w)));
+    out.innerHTML = hit.length ? GROUPS.map(([k]) => of(k, hit).length ? block(course, k, of(k, hit)) : '').join('') : `<p class="ws-note" style="margin-top:34px">No sheets match "<span id="term"></span>" in ${label}. Try a shorter word, or change the course.</p>`;
+    const t = document.getElementById('term'); if (t) t.textContent = find.value.trim();
+  };
+  find.addEventListener('input', draw);
+  draw();
 };
 
 const show = id => {
-  const d = SHEETS[id], p = SHEETS[d.pair], isAns = d.kind === 'answers';
-  document.body.classList.toggle('dp', d.for === 'dp');
+  const d = SHEETS[id], p = SHEETS[d.pair], isAns = d.kind === 'answers', kindName = isAns ? (p.kind === 'papers' ? 'Mark scheme' : 'Answer key') : d.kind === 'papers' ? 'Exam-style paper' : 'Practice worksheet';
+  document.body.className = `${d.for} view`;
   document.title = `${d.title} | Prapulla's Alchemy`;
-  const pair = `<a class="btn gold" href="#${d.pair}">${isAns ? 'Back to the questions' : p.button}</a>`;
-  main.innerHTML = `<span class="badge">${d.course}</span><h1>${d.title}</h1><p class="sub">${isAns ? 'Try every question yourself before you read this.' : 'Write your answers on paper or in your notebook, then check them.'}</p>
-  <div class="bar"><span class="count" id="count" aria-live="polite">Page 1 of ${d.n}</span><button class="btn" id="zoom" aria-pressed="false">Zoom in</button><span class="grow"></span>${pair}</div>
+  const pair = `<a class="ws-btn solid" href="#${d.pair}">${isAns ? 'Back to the questions' : p.button}</a>`;
+  main.innerHTML = `<div class="ws-view k-${d.kind}"><div class="wrap"><p class="crumbs" style="margin-bottom:14px"><a href="#${back(d)}" style="color:inherit">‹ ${GROUPS.find(([k]) => k === d.kind)[1]}</a></p><span class="ws-kind">${kindName}</span><span class="ws-tag">${d.course}</span><h1>${name(d)}</h1><p class="sub">${isAns ? 'Try every question yourself before you read this.' : 'Write your answers on paper or in your notebook, then check them.'}</p>
+  <div class="ws-bar"><span class="count" id="count" aria-live="polite">Page 1 of ${d.n}</span><button class="ws-btn" id="zoom" aria-pressed="false">Zoom in</button><span class="grow"></span>${pair}</div>
   <div class="stage" id="stage" tabindex="0" aria-label="${d.title}"><div class="pages">${Array.from({length:d.n}, (_,i) => `<div class="page"><img src="worksheets/${id}/${pad(i+1)}-m.webp" srcset="worksheets/${id}/${pad(i+1)}-m.webp 900w, worksheets/${id}/${pad(i+1)}.webp 1405w" sizes="(max-width: 900px) 100vw, 900px" alt="${d.title}, page ${i+1} of ${d.n}" ${i>0?'loading="lazy"':'fetchpriority="high"'} decoding="async" draggable="false"><span class="shield"></span></div>`).join('')}</div></div>
-  <div class="end">${pair}<a class="btn" href="#${d.for}">All worksheets</a>${(d.links||[]).map(([t,u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`;
+  <div class="end">${pair}<a class="ws-btn" href="#${back(d)}">Back to the list</a>${(d.links||[]).map(([t,u]) => `<a class="ws-btn" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div></div>`;
   const stage = document.getElementById('stage'), zoom = document.getElementById('zoom'), pages = [...stage.querySelectorAll('.page')];
   zoom.onclick = () => {
     const cur = pages[current(pages)], r = cur.getBoundingClientRect(), f = (80 - r.top) / r.height;
@@ -108,8 +171,8 @@ const show = id => {
 const current = pages => { let c = 0; pages.forEach((p,i) => { if (p.getBoundingClientRect().top < innerHeight / 2) c = i; }); return c; };
 addEventListener('scroll', () => { const pages = [...document.querySelectorAll('.page')], c = document.getElementById('count'); if (!c) return; const t = `Page ${current(pages)+1} of ${pages.length}`; if (c.textContent !== t) c.textContent = t; }, {passive:true});
 
-const route = () => { const id = location.hash.slice(1); if (Object.hasOwn(SHEETS, id)) show(id); else list(COURSES.some(([c]) => c === id) ? id : COURSES[0][0]); window.scrollTo(0,0); };
-document.addEventListener('contextmenu', e => { if (e.target.closest('.stage, .list')) e.preventDefault(); });
+const route = () => { const id = location.hash.slice(1); if (Object.hasOwn(SHEETS, id)) show(id); else list(...(Object.hasOwn(TABS, id) ? TABS[id] : [COURSES[0][0], GROUPS[0][0]])); window.scrollTo(0,0); };
+document.addEventListener('contextmenu', e => { if (e.target.closest('.stage')) e.preventDefault(); });
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 addEventListener('hashchange', route);
 route();

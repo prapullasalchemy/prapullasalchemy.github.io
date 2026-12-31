@@ -1,10 +1,13 @@
 // Worksheet list, used by worksheets.html.
 // Each sheet's page images live in worksheets/<id>/01.webp, 02.webp ... (view-only; never add the PDFs here).
 // Each sheet folder also needs NN-m.webp (900 px wide) for every page: run tools/make_web_images.py.
-// To add a sheet: copy its images in, run the tool, then add an entry. "for" is the course tab ("dp" also gives the navy and gold theme). "kind" is the group, "unit" the heading and "no" the short label in front of the name. "pair" links questions and answers to each other.
+// To add a sheet: copy its images in, run the tool, then add an entry. "for" is the course tab ("dp" also gives the navy and gold theme). "kind" is the tab (questions, papers or answers), "unit" the heading and "no" the short label in front of the name. "pair" links questions and answers to each other.
 window.PA = {
   COURSES: [["myp", "MYP 4 & 5"], ["dp", "IB Diploma"]],
-  GROUPS: [["questions", "Worksheets"], ["papers", "Exam-style papers"], ["answers", "Answer keys and mark schemes"]],
+  // The three tabs: kind, name, short line on the tab, longer line above the list. "kind" also picks the colour in worksheets.html.
+  GROUPS: [["questions", "Practice worksheets", "Learn one topic at a time, from easy to hard.", "Each worksheet covers one topic. The questions start easy and get harder, so begin here when a topic is new to you."],
+    ["papers", "Exam-style papers", "Timed practice, set out like an exam.", "Each paper has a time limit and marks, like an exam. Use these when you know the topic. We wrote them for practice, and they are not official IB papers."],
+    ["answers", "Answers and mark schemes", "Check your work after you finish.", "Finish the questions first. Then use these to mark your work and see how to get each mark."]],
   // Headings inside each group, in teaching order. A heading only shows once it has a sheet.
   UNITS: {
     myp: [["y4u1", "Year 4 · Unit 1: Atoms and the periodic table"], ["y4u2", "Year 4 · Unit 2: Bonding"], ["y4u3", "Year 4 · Unit 3: Chemical reactions"], ["y4u4", "Year 4 · Unit 4: Acids and bases"],
