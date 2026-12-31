@@ -10,3 +10,4 @@ A static site with no build step. `index.html` is a light landing page (hero, co
 - YouTube and contact links go in the `LINKS` object at the top of that script.
 
 Prapulla's Alchemy is not endorsed by the International Baccalaureate Organization, Cambridge University Press & Assessment or the College Board.
+- Trial "book cover" look (Dec 31): `css/book.css`, linked from each page. `python3 tools/book_look.py off` turns it off (back to the previous look), `on` turns it back on. Content is not affected.

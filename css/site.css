@@ -249,3 +249,4 @@ body.dp .cta{background:#0E1B36}body.dp .cta .btn.gold{background:#E3C77E;border
 .chead h1{font-size:clamp(28px,3.6vw,44px);margin:12px 0 8px}
 #courses[data-course=dp] .chead h1{font-family:'Libre Baskerville',Georgia,serif;font-weight:700}
 .chead p{color:#e3eefa}
+.bk-ic{display:none}
