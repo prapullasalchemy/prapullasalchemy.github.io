@@ -10,12 +10,12 @@ const LINKS = {
 const courses = {
   myp: {tab:"MYP 4 & 5", weekly:"<b>Lesson slides are open.</b> Start with Year 4 Unit 1, Part 1: Atomic structure. More units are on the way.", intro:{deck:"orientation",title:"New to the MYP? Start here.",text:"A 17-minute guide to MYP Years 4 and 5: criteria, grades, eAssessment and chemistry.",video:"https://youtu.be/rgAEuVvff9Y"}, name:"IB MYP Years 4 and 5 Sciences (Chemistry)", sub:"Eight units across two years, in our suggested order. Every MYP school plans its own topics, so match the units to your school's plan.",
     as:{title:"Assessed on four criteria, each out of 8", rows:[["A Knowing and understanding",25],["B Inquiring and designing",25],["C Processing and evaluating",25],["D Reflecting on the impacts of science",25]], note:"The total out of 32 converts to a 1 to 7 grade."},
-    groups:[["Year 4",[["Ap","Atoms and the periodic table","Atomic structure, isotopes, electron arrangement, groups and periods.","Slides open: Parts 1 to 3"],["Bd","Bonding and structure","Ionic, covalent and metallic bonding and properties."],["Rx","Chemical reactions","Equations, conservation of mass, types of reaction."],["Ab","Acids and bases","pH, indicators, neutralisation and salts."]]],
+    groups:[["Year 4",[["Ap","Atoms and the periodic table","Atomic structure, isotopes, electron arrangement, groups and periods.","Slides open: Parts 1 to 3"],["Bd","Bonding and structure","Ionic, covalent and metallic bonding and properties.","Slides open: Part 1"],["Rx","Chemical reactions","Equations, conservation of mass, types of reaction."],["Ab","Acids and bases","pH, indicators, neutralisation and salts."]]],
             ["Year 5",[["Mo","The mole","Molar mass, reacting masses, concentration, yield."],["Re","Rates and energy","Collision theory, rate factors, energy changes."],["Ox","Redox and electrochemistry","Reactivity series, cells and electrolysis."],["Or","Organic and environmental","Hydrocarbons, fuels, polymers, our planet."]]]]},
   dp: {tab:"IB Diploma", weekly:"<b>Lesson slides are open.</b> Start with Structure 1.1: Particles, states and temperature. More topics are on the way.", intro:{deck:"dp-orientation",title:"New to the IB Diploma? Start here.",text:"A friendly guide to the whole Diploma for students, parents and teachers: subjects and HL/SL choices, TOK, the Extended Essay and CAS, the 45 points and how to succeed.",video:"https://youtu.be/egN7f3UMwqg"}, name:"IB Diploma Chemistry, SL and HL", sub:"Organised the way the current guide is: three Structure themes and three Reactivity themes, with HL extensions marked in every topic.",
     as:{title:"How it's assessed (SL and HL)", rows:[["Paper 1 (1A multiple choice, 1B data-based)",36],["Paper 2 (short and extended response)",44],["Internal assessment (scientific investigation)",20]], note:"Final grades run from 1 to 7."},
     six:true,
-    groups:[["Structure",[["S1","Models of the particulate nature of matter","Atoms, electron configurations, the mole, ideal gases.","Slides open: Structure 1.1 to 1.3"],["S2","Models of bonding and structure","Ionic, covalent and metallic bonding, materials."],["S3","Classification of matter","The periodic table and functional groups."]]],
+    groups:[["Structure",[["S1","Models of the particulate nature of matter","Atoms, electron configurations, the mole, ideal gases.","Slides open: Structure 1.1 to 1.4"],["S2","Models of bonding and structure","Ionic, covalent and metallic bonding, materials."],["S3","Classification of matter","The periodic table and functional groups."]]],
             ["Reactivity",[["R1","What drives chemical reactions?","Energy cycles, enthalpy, entropy and spontaneity."],["R2","How much, how fast and how far?","Amounts, kinetics and equilibrium."],["R3","What are the mechanisms of chemical change?","Acid-base, redox, radical and nucleophile reactions."]]]]},
   igcse: {tab:"IGCSE", weekly:"<b>IGCSE Chemistry is coming soon.</b> Subscribe to hear when the first topic opens.", name:"Cambridge IGCSE Chemistry (0620)", sub:"All twelve syllabus topics, with Core and Extended content marked so you can see exactly what your paper needs.",
     as:{title:"How it's assessed (Extended route)", rows:[["Paper 2 Multiple choice",30],["Paper 4 Theory",50],["Paper 5 Practical or Paper 6 Alternative to practical",20]], note:"Core candidates sit Papers 1 and 3 instead of 2 and 4."},
@@ -68,6 +68,8 @@ const sims=[
   {s:"Ba",c:"#2F74B5",t:"Build an atom",d:"Add protons, neutrons and electrons, and watch the element, mass and charge change.",u:"sims/build-an-atom.html",k:"myp",n:"MYP Year 4 · Unit 1"},
   {s:"Im",c:"#2a9d8f",t:"Isotope mixer",d:"Mix isotopes and see how relative atomic mass is worked out.",u:"sims/isotope-mixer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
   {s:"Pe",c:"#8e5bb5",t:"Periodic table explorer",d:"Explore the elements, groups, periods and trends across the periodic table.",u:"sims/periodic-explorer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
+  {s:"Bb",c:"#1D7A8C",t:"Bond builder",d:"Pick two elements, predict the bond and watch the dot-and-cross diagram form.",u:"sims/bond-builder.html",k:"myp",n:"MYP Year 4 · Unit 2"},
+  {s:"Fm",c:"#C2571A",t:"Ionic formula machine",d:"Balance the charges on ions to build the formulae of ionic compounds.",u:"sims/formula-machine.html",k:"myp",n:"MYP Year 4 · Unit 2"},
   {s:"Ec",c:"#B38A2E",t:"Element, compound or mixture?",d:"Classify particle diagrams as elements, compounds or mixtures, with instant feedback.",u:"sims/s1-1-element-compound-mixture.html",k:"dp",n:"IB Diploma · Structure 1.1"},
   {s:"Hc",c:"#1E3160",t:"Heating curve explorer",d:"Heat or cool water from ice to steam and watch the particles and the temperature graph.",u:"sims/s1-1-heating-curve.html",k:"dp",n:"IB Diploma · Structure 1.1"},
   {s:"Ms",c:"#5B3FA6",t:"Mass spectrum explorer",d:"Read mass spectra (HL), compare isotopes and work out relative atomic mass.",u:"sims/s1-2-mass-spectrum.html",k:"dp",n:"IB Diploma · Structure 1.2"},
@@ -79,7 +81,7 @@ const sims=[
 const faqs=[
   ["Students",[
     ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
-    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. Lesson slides are open for MYP Year 4 Unit 1 and IB Diploma Structure 1.1 to 1.3, with more being added topic by topic. IGCSE and AP are coming soon."],
+    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. Lesson slides are open for MYP Year 4 Unit 1, the first part of Unit 2, and IB Diploma Structure 1.1 to 1.4, with more being added topic by topic. IGCSE and AP are coming soon."],
     ["My school teaches the topics in a different order. Can I still use this?","Yes. Every topic stands on its own, so jump to the one your class is on."],
     ["How should I use a lesson?","Watch the video and pause at each question to try it yourself. Then do the worksheet and finish with the practice questions."]]],
   ["Parents",[
@@ -106,8 +108,8 @@ const PAGES = {myp:"myp.html", dp:"ibdp.html", igcse:"igcse.html", ap:"ap.html"}
 const ORDER = ["myp","dp","igcse","ap"];
 const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
-  myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 slides, worksheets"},
-  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 1.3 slides, Structure 1 simulations, worksheets"},
+  myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 and first Unit 2 slides, worksheets"},
+  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 1.4 slides, Structure 1 simulations, worksheets"},
   igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming soon"},
   ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming soon"}
 };
