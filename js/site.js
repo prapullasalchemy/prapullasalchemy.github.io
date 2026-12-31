@@ -75,7 +75,11 @@ const sims=[
   {s:"Ms",c:"#5B3FA6",t:"Mass spectrum explorer",d:"Read mass spectra (HL), compare isotopes and work out relative atomic mass.",u:"sims/s1-2-mass-spectrum.html",k:"dp",n:"IB Diploma · Structure 1.2"},
   {s:"El",c:"#A3306B",t:"Electron configuration builder",d:"Fill orbital diagrams for the first 36 elements, then check your own.",u:"sims/s1-3-electron-configuration.html",k:"dp",n:"IB Diploma · Structure 1.3"},
   {s:"Mm",c:"#1E7A4C",t:"Mole map",d:"Convert between mass, amount, particles and concentration, then practise.",u:"sims/s1-4-mole-map.html",k:"dp",n:"IB Diploma · Structure 1.4"},
-  {s:"Gl",c:"#B4561A",t:"Gas law lab",d:"Change pressure, volume, temperature and amount of gas, then plot your results.",u:"sims/s1-5-gas-law-lab.html",k:"dp",n:"IB Diploma · Structure 1.5"}
+  {s:"Gl",c:"#B4561A",t:"Gas law lab",d:"Change pressure, volume, temperature and amount of gas, then plot your results.",u:"sims/s1-5-gas-law-lab.html",k:"dp",n:"IB Diploma · Structure 1.5"},
+  {s:"If",c:"#2A6F97",t:"Ionic formula builder",d:"Balance the charges on ions, including polyatomic ions, then take the naming quiz.",u:"sims/s2-1-ionic-formula-builder.html",k:"dp",n:"IB Diploma · Structure 2.1"},
+  {s:"Rf",c:"#8A3FA0",t:"Chromatography lab",d:"Run a mixed ink in three solvents, work out Rf values and identify the dyes.",u:"sims/s2-2-chromatography-lab.html",k:"dp",n:"IB Diploma · Structure 2.2"},
+  {s:"Ml",c:"#8C6A1B",t:"Metal lattice lab",d:"Apply a voltage, hit the lattice with a hammer and compare three metals.",u:"sims/s2-3-metal-lattice-lab.html",k:"dp",n:"IB Diploma · Structure 2.3"},
+  {s:"Bt",c:"#1F7A6B",t:"Bonding triangle plotter",d:"Plot two elements by electronegativity and predict the type of bonding.",u:"sims/s2-4-bonding-triangle.html",k:"dp",n:"IB Diploma · Structure 2.4"}
 ];
 
 const faqs=[
@@ -109,14 +113,14 @@ const ORDER = ["myp","dp","igcse","ap"];
 const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
   myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 and first Unit 2 slides, worksheets"},
-  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 1.4 slides, Structure 1 simulations, worksheets"},
+  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 1.4 slides, Structure 1 and 2 simulations, worksheets"},
   igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming soon"},
   ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming soon"}
 };
 // Resources for each course page: [title, text, link, button]
 const RES = {
   myp:[["Slides","Lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Video walkthroughs of the lessons, added as they are recorded.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
-  dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
+  dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1 and Structure 2, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
   igcse:[["Coming soon","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
   ap:[["Coming soon","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
 };
