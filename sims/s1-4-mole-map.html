@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mole Map · Prapulla's Alchemy</title>
+<meta name="claude:search" content="An interactive mole calculator and practice tool for IB Chemistry topic S1.4 Counting particles by mass: the mole. Pick a substance, type a mass, an amount or a number of particles, and the mole map shows every conversion step with n = m/M, N = n × NA and c = n/V. Practice mode gives random mole questions with worked solutions. Navy and gold Prapulla&#39;s Alchemy styling; also called a moles, mass and particles converter.">
+<meta name="description" content="Free mole map simulation for IB Diploma Chemistry Structure 1.4: convert between mass, amount, number of particles and concentration, with practice questions.">
+<link rel="canonical" href="https://prapullasalchemy.github.io/sims/s1-4-mole-map.html">
+<link rel="icon" href="../img/logo.png">
+<style>
+:root{--ink:#0E1B36;--navy:#1E3160;--gold:#B38A2E;--gold2:#D9B65E;--lg:#EBD7A4;--acc:#4FBF85;--accD:#1E7A4C;--muted:#C9CEDA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font-family:Calibri,"Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #22345e}
+header img{width:44px;height:44px;border-radius:50%;background:#fff}
+header h1{font-size:1.35rem;margin:0}
+header .tag{margin-left:auto;background:var(--gold);color:var(--ink);font-weight:700;font-size:.75rem;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.tabs{display:flex;gap:8px;max-width:1040px;margin:14px auto 0;padding:0 16px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;border:0;border-radius:20px;padding:8px 16px;cursor:pointer;background:var(--navy);color:#fff}
+.tabs button.on{background:var(--acc);color:var(--ink)}
+main{max-width:1040px;margin:0 auto;padding:14px 16px}
+.panel{background:var(--navy);border-radius:12px;padding:14px;margin-bottom:14px}
+.panel h2{margin:0 0 8px;font-size:1rem;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+.top{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+select,input{font:inherit;font-size:1rem;padding:7px 9px;border-radius:8px;border:0;width:100%}
+.map{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;gap:6px;margin-top:12px}
+.node{background:#0a1430;border:3px solid var(--gold2);border-radius:14px;padding:12px;text-align:center}
+.node.n{border-color:var(--acc);background:#0d2a22}
+.node label{display:block;font-weight:700;color:var(--gold2);margin-bottom:6px}
+.node.n label{color:var(--acc)}
+.node .u{font-size:.85rem;color:var(--muted);margin-top:4px}
+.arrow{text-align:center;color:var(--lg);font-weight:700;font-size:.85rem;line-height:1.3}
+.arrow b{display:block;font-size:1.4rem;color:var(--gold2)}
+.sol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.calc{background:var(--lg);color:var(--ink);border-radius:8px;padding:10px 12px;margin-top:12px;line-height:1.6}
+.calc b{color:var(--accD)}
+.btn{font:inherit;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:20px;padding:9px 18px;cursor:pointer;width:auto}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.row input{max-width:220px}
+.score{margin-left:auto}.score b{color:var(--gold2);font-size:1.25rem}
+.q{font-size:1.2rem;font-weight:700}
+.hide{display:none}
+.note{font-size:.9rem;color:var(--muted)}
+footer{font-size:.75rem;color:var(--muted);text-align:center;padding:4px 16px 18px}
+@media (max-width:760px){.map{grid-template-columns:1fr}.arrow b{transform:rotate(90deg)}.sol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="Prapulla's Alchemy logo">
+  <h1>Mole Map</h1>
+  <span class="tag">IB DP CHEMISTRY · S1.4</span>
+</header>
+<div class="tabs"><button class="on" data-m="map">1 · Mole map</button><button data-m="prac">2 · Practice</button></div>
+<main>
+  <div id="m-map">
+    <section class="panel">
+      <h2>Choose a substance</h2>
+      <div class="top"><div style="flex:1;min-width:220px"><select id="sub"></select></div><div class="note" id="mm"></div></div>
+      <div class="map">
+        <div class="node"><label for="m">Mass, m</label><input id="m" type="number" step="any"><div class="u">grams (g)</div></div>
+        <div class="arrow"><b>⇄</b>÷ M<br>× M</div>
+        <div class="node n"><label for="n">Amount, n</label><input id="n" type="number" step="any"><div class="u">moles (mol)</div></div>
+        <div class="arrow"><b>⇄</b>× N<sub>A</sub><br>÷ N<sub>A</sub></div>
+        <div class="node"><label for="N">Particles, N</label><input id="N" type="text" inputmode="decimal"><div class="u">e.g. 6.02e23</div></div>
+      </div>
+      <h2 style="margin-top:16px">In solution</h2>
+      <div class="sol">
+        <div class="node"><label for="V">Volume of solution</label><input id="V" type="number" step="any" value="250"><div class="u">cm³ (÷ 1000 = dm³)</div></div>
+        <div class="node n"><label>Concentration</label><div id="c" class="q">–</div><div class="u">mol dm⁻³</div></div>
+        <div class="node"><label>Mass concentration</label><div id="cg" class="q">–</div><div class="u">g dm⁻³</div></div>
+      </div>
+      <div class="calc" id="work">Type a value in any box: mass, amount or particles.</div>
+    </section>
+  </div>
+  <div id="m-prac" class="hide">
+    <section class="panel">
+      <h2 id="ph">Question 1 of 8</h2>
+      <p class="q" id="pq"></p>
+      <div class="row"><input id="pa" type="text" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"><span id="pu" class="note"></span><button class="btn" id="pc">Check</button></div>
+      <div class="calc" id="pf" aria-live="polite">Use 3 significant figures. For big numbers, type 1.20e23.</div>
+      <div class="row"><button class="btn hide" id="pn">Next question →</button><span class="score">Score <b id="ps">0</b> / 8</span></div>
+    </section>
+  </div>
+</main>
+<footer>Ar values from the IB data booklet. N<sub>A</sub> = 6.02 × 10²³ mol⁻¹. © Prapulla's Alchemy · Chemistry | Lifestyle | History | Education · Not endorsed by the IB.</footer>
+<script>
+const NA=6.02e23;
+const S=[["Water","H₂O",18.02,"molecules",3],["Carbon dioxide","CO₂",44.01,"molecules",3],["Oxygen gas","O₂",32.00,"molecules",2],["Ammonia","NH₃",17.04,"molecules",4],["Glucose","C₆H₁₂O₆",180.18,"molecules",24],["Sodium chloride","NaCl",58.44,"formula units",2],["Sodium hydroxide","NaOH",40.00,"formula units",3],["Calcium carbonate","CaCO₃",100.09,"formula units",5],["Iron","Fe",55.85,"atoms",1],["Copper","Cu",63.55,"atoms",1]];
+const SOL=["NH₃","C₆H₁₂O₆","NaCl","NaOH"];
+const $=id=>document.getElementById(id);
+S.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`${s[0]} (${s[1]})`;$("sub").appendChild(o)});
+const sci=(x,d=3)=>{if(!isFinite(x))return"–";if(x!==0&&(Math.abs(x)>=1e5||Math.abs(x)<1e-3)){const e=Math.floor(Math.log10(Math.abs(x)));const m=x/10**e;return `${m.toFixed(d-1)} × 10<sup>${e}</sup>`}return x.toPrecision(d)};
+const plain=(x,d=3)=>{if(Math.abs(x)>=1e5||(x!==0&&Math.abs(x)<1e-3))return x.toExponential(d-1);return (+x.toPrecision(d)).toString()};
+let src="m";
+function upd(from){if(from)src=from;const s=S[+$("sub").value];const M=s[2];$("mm").innerHTML=`M(${s[1]}) = <b>${M.toFixed(2)} g mol⁻¹</b>`;
+  let n=NaN;const m=parseFloat($("m").value),nn=parseFloat($("n").value),N=parseFloat(($("N").value||"").replace("×10^","e"));
+  if(src==="m"&&!isNaN(m))n=m/M;if(src==="n"&&!isNaN(nn))n=nn;if(src==="N"&&!isNaN(N))n=N/NA;
+  if(isNaN(n)){$("work").innerHTML="Type a value in any box: mass, amount or particles.";$("c").textContent="–";$("cg").textContent="–";return}
+  if(src!=="m")$("m").value=plain(n*M);if(src!=="n")$("n").value=plain(n);if(src!=="N")$("N").value=plain(n*NA);
+  const V=parseFloat($("V").value)/1000;let w="";
+  if(src==="m")w=`n = m ÷ M = ${plain(m)} ÷ ${M.toFixed(2)} = <b>${sci(n)} mol</b><br>N = n × N<sub>A</sub> = ${sci(n)} × 6.02 × 10<sup>23</sup> = <b>${sci(n*NA)}</b> ${s[3]}`;
+  if(src==="n")w=`m = n × M = ${plain(nn)} × ${M.toFixed(2)} = <b>${sci(n*M)} g</b><br>N = n × N<sub>A</sub> = <b>${sci(n*NA)}</b> ${s[3]}`;
+  if(src==="N")w=`n = N ÷ N<sub>A</sub> = ${sci(N)} ÷ 6.02 × 10<sup>23</sup> = <b>${sci(n)} mol</b><br>m = n × M = <b>${sci(n*M)} g</b>`;
+  if(s[4]>1)w+=`<br>Each ${s[3].replace(/s$/,"")} of ${s[1]} has ${s[4]} atoms, so that is ${sci(n*NA*s[4])} atoms in total.`;
+  if(!SOL.includes(s[1])){$("c").textContent="–";$("cg").textContent="–";w+="<br>To work with a solution, choose ammonia, glucose, sodium chloride or sodium hydroxide: these dissolve well in water."}
+  else if(V>0){const c=n/V;$("c").innerHTML=sci(c);$("cg").innerHTML=sci(c*M);w+=`<br>Dissolved to ${plain(V*1000)} cm³: c = n ÷ V = ${sci(n)} ÷ ${plain(V)} dm³ = <b>${sci(c)} mol dm⁻³</b> = ${sci(c*M)} g dm⁻³`}
+  $("work").innerHTML=w}
+["m","n","N"].forEach(k=>$(k).oninput=()=>upd(k));$("V").oninput=()=>upd();$("sub").onchange=()=>upd();
+$("sub").value=0;$("m").value=9.01;upd("m");
+// practice
+let qi=0,sc=0,cur=null,done=false;
+function gen(){const s=S[Math.floor(Math.random()*S.length)],M=s[2],t=Math.floor(Math.random()*5);const r=(a,b,d=2)=>+(a+Math.random()*(b-a)).toFixed(d);
+  if(t===0){const m=r(1,50,1);return{q:`What amount, in mol, is in ${m} g of ${s[1]}?`,a:m/M,u:"mol",w:`n = m ÷ M = ${m} ÷ ${M.toFixed(2)} = ${sci(m/M)} mol`}}
+  if(t===1){const n=r(0.05,2.5,2);return{q:`What is the mass of ${n} mol of ${s[1]}?`,a:n*M,u:"g",w:`m = n × M = ${n} × ${M.toFixed(2)} = ${sci(n*M)} g`}}
+  if(t===2){const m=r(1,40,1);return{q:`How many ${s[3]} are in ${m} g of ${s[1]}?`,a:m/M*NA,u:s[3],w:`n = ${m} ÷ ${M.toFixed(2)} = ${sci(m/M)} mol; N = n × N<sub>A</sub> = ${sci(m/M*NA)}`}}
+  if(t===3){const n=r(0.1,1.5,2);return{q:`How many atoms in total are in ${n} mol of ${s[1]}?`,a:n*NA*s[4],u:"atoms",w:`${n} mol × 6.02 × 10<sup>23</sup> × ${s[4]} atoms each = ${sci(n*NA*s[4])} atoms`}}
+  if(!SOL.includes(s[1]))return gen();const m=r(0.5,10,2),V=[100,200,250,500][Math.floor(Math.random()*4)];return{q:`${m} g of ${s[1]} is dissolved to make ${V} cm³ of solution. What is its concentration?`,a:m/M/(V/1000),u:"mol dm⁻³",w:`n = ${m} ÷ ${M.toFixed(2)} = ${sci(m/M)} mol; V = ${V/1000} dm³; c = n ÷ V = ${sci(m/M/(V/1000))} mol dm⁻³`}}
+function ask(){done=false;cur=gen();$("ph").textContent=`Question ${qi+1} of 8`;$("pq").textContent=cur.q;$("pu").textContent=cur.u;$("pa").value="";$("pn").classList.add("hide");$("pf").innerHTML="Use 3 significant figures. For big numbers, type 1.20e23."}
+$("pc").onclick=()=>{if(done)return;const v=parseFloat($("pa").value.replace("×10^","e"));if(isNaN(v))return;done=true;const ok=Math.abs(v-cur.a)/cur.a<0.015;if(ok)sc++;$("ps").textContent=sc;
+  $("pf").innerHTML=(ok?"<b>Correct!</b> ":"<b>Not quite.</b> ")+cur.w;if(qi<7)$("pn").classList.remove("hide");else $("pf").innerHTML+=`<br><b>Final score: ${sc} / 8.</b> <button class='btn' onclick='qi=0;sc=0;document.getElementById("ps").textContent=0;ask()'>Play again</button>`};
+$("pn").onclick=()=>{qi++;ask()};
+function setMode(m){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("m-map").classList.toggle("hide",m!=="map");$("m-prac").classList.toggle("hide",m!=="prac");if(m==="prac"){qi=0;sc=0;$("ps").textContent=0;ask()}}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+if(location.hash==="#prac")setMode("prac");
+</script>
+</body>
+</html>

@@ -77,24 +77,38 @@ footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px 
 <script>
 {
 // Each deck: slides live in decks/<id>/01.webp, 02.webp ...
-// To release a deck: copy its images into decks/<id>/, set live:true and add the video link.
+// Decks not yet open show "Coming soon" only: never put an opening date on the site (owner, Dec 25).
+// To open a deck: copy its images into decks/<id>/ and set live:true. Slides do not wait for the video (owner, Dec 28):
+// leave video empty, then add the link once the video is public on YouTube.
 const DECKS = {
   "dp-orientation": {for:"dp", title:"The IB Diploma, explained", course:"IB Diploma · DP 1 & DP 2", n:32, live:true, theme:"dp",
     video:"https://youtu.be/egN7f3UMwqg", links:[]},
-  "dp-s1-1": {for:"dp", title:"Structure 1.1: Particles, states and temperature", course:"IB Diploma · Structure 1.1 The particulate nature of matter", n:33, live:false, theme:"dp",
-    opens:"with the video lesson", video:"",
+  "dp-s1-1": {for:"dp", title:"Structure 1.1: Particles, states and temperature", course:"IB Diploma · Structure 1.1 The particulate nature of matter", n:33, live:true, theme:"dp",
+    video:"",
     links:[["Element, compound or mixture? simulation","sims/s1-1-element-compound-mixture.html"],["Heating curve explorer simulation","sims/s1-1-heating-curve.html"]]},
+  "dp-s1-2": {for:"dp", title:"Structure 1.2: The nuclear atom", course:"IB Diploma · Structure 1.2 The nuclear atom", n:30, live:true, theme:"dp",
+    video:"",
+    links:[["Mass spectrum explorer simulation","sims/s1-2-mass-spectrum.html"]]},
+  "dp-s1-3": {for:"dp", title:"Structure 1.3: Electron configurations", course:"IB Diploma · Structure 1.3 Electron configurations", n:31, live:true, theme:"dp",
+    video:"",
+    links:[["Electron configuration builder simulation","sims/s1-3-electron-configuration.html"]]},
+  "dp-s1-4": {for:"dp", title:"Structure 1.4: The mole", course:"IB Diploma · Structure 1.4 Counting particles by mass: the mole", n:29, live:true, theme:"dp",
+    video:"",
+    links:[["Mole map simulation","sims/s1-4-mole-map.html"]]},
   "orientation": {for:"myp", title:"MYP Orientation: curriculum, eAssessment and chemistry", course:"MYP Years 4 & 5", n:30, live:true,
     video:"https://youtu.be/rgAEuVvff9Y", links:[]},
-  "y4u1-p1": {for:"myp", title:"Unit 1, Part 1: Atomic structure", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:27, live:false,
-    opens:"Wednesday 23 December", video:"",
+  "y4u1-p1": {for:"myp", title:"Unit 1, Part 1: Atomic structure", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:27, live:true,
+    video:"https://youtu.be/GuGpT5X0W7o",
     links:[["Gold foil experiment simulation","sims/rutherford.html"],["Build an atom simulation","sims/build-an-atom.html"]]},
-  "y4u1-p2": {for:"myp", title:"Unit 1, Part 2: Isotopes and ions", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:24, live:false,
-    opens:"Wednesday 30 December", video:"",
+  "y4u1-p2": {for:"myp", title:"Unit 1, Part 2: Isotopes and ions", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:24, live:true,
+    video:"",
     links:[["Isotope mixer simulation","sims/isotope-mixer.html"],["Build an atom simulation","sims/build-an-atom.html"]]},
-  "y4u1-p3": {for:"myp", title:"Unit 1, Part 3: The periodic table", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:26, live:false,
-    opens:"Wednesday 6 January", video:"",
-    links:[["Periodic table explorer","sims/periodic-explorer.html"]]}
+  "y4u1-p3": {for:"myp", title:"Unit 1, Part 3: The periodic table", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:26, live:true,
+    video:"",
+    links:[["Periodic table explorer","sims/periodic-explorer.html"]]},
+  "y4u2-p1": {for:"myp", title:"Unit 2, Part 1: Ionic bonding", course:"MYP Year 4 · Unit 2 Chemical bonding", n:28, live:true,
+    video:"",
+    links:[["Bond builder simulation","sims/bond-builder.html"],["Ionic formula machine simulation","sims/formula-machine.html"]]}
 };
 const main = document.getElementById('main');
 const pad = i => String(i).padStart(2,'0');
@@ -104,7 +118,7 @@ const COURSES = [["myp","MYP 4 & 5"],["dp","IB Diploma"]];
 const list = course => {
   document.body.classList.toggle('dp', course === 'dp');
   document.title = "Slides | Prapulla's Alchemy";
-  main.innerHTML = `<h1>Lesson slides</h1><p class="sub">Each deck goes with a video lesson on YouTube. MYP slides arrive on Wednesdays and IB Diploma slides on Fridays.</p><nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="list">${Object.entries(DECKS).filter(([,d]) => d.for === course).map(([id,d]) => `<a href="#${id}">${d.live ? `<img src="decks/${id}/t01.webp" alt="" loading="lazy" draggable="false" width="320" height="180" style="width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none">` : `<span class="lock">Opens ${esc(d.opens)}</span>`}<div><small>${esc(d.course)}</small><b>${esc(d.title)}</b></div></a>`).join('')}</div>`;
+  main.innerHTML = `<h1>Lesson slides</h1><p class="sub">New lessons are added one topic at a time. Each video lesson joins its slides once it is on YouTube.</p><nav class="courses" aria-label="Courses">${COURSES.map(([c,n]) => `<a class="btn${c === course ? ' gold' : ''}" href="#${c}"${c === course ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><div class="list">${Object.entries(DECKS).filter(([,d]) => d.for === course).map(([id,d]) => `<a href="#${id}">${d.live ? `<img src="decks/${id}/t01.webp" alt="" loading="lazy" draggable="false" width="320" height="180" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;pointer-events:none">` : `<span class="lock">Coming soon</span>`}<div><small>${esc(d.course)}</small><b>${esc(d.title)}</b></div></a>`).join('')}</div>`;
 };
 
 const show = id => {
@@ -115,7 +129,7 @@ const show = id => {
   const watch = d.video ? `<a class="btn gold" href="${esc(d.video)}" target="_blank" rel="noopener">Watch the lesson</a>` : `<span class="btn gold" aria-disabled="true">Video coming soon</span>`;
   const extras = d.links.length ? `<div class="extras"><h2>Try it yourself</h2><div class="links">${d.links.map(([t,u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div></div>` : '';
   if (!d.live) {
-    main.innerHTML = `${head}<p class="sub">Released together with the video lesson.</p><div class="soon"><div><span class="badge">COMING SOON</span><h2>Opens ${esc(d.opens)}</h2><p>Subscribe on YouTube to be told when the lesson goes live.</p><a class="btn gold" href="https://www.youtube.com/@prapullasalchemy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>${extras}`;
+    main.innerHTML = `${head}<p class="sub">These slides are on their way.</p><div class="soon"><div><h2>Coming soon</h2><p>Meanwhile, try the lessons that are already open, or subscribe on YouTube for the videos.</p><a class="btn gold" href="https://www.youtube.com/@prapullasalchemy?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div></div>${extras}`;
     return;
   }
   const nums = Array.from({length:d.n}, (_,i) => i+1);

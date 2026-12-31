@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ionic Formula Machine | Prapulla's Alchemy simulation</title>
+<meta name="description" content="Free ionic formula simulation for MYP chemistry: balance the charges on ions to build the formulae of ionic compounds.">
+<link rel="canonical" href="https://prapullasalchemy.github.io/sims/formula-machine.html">
+<link rel="icon" href="../img/logo.png">
 <link rel="stylesheet" href="sim.css">
 <style>
 main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
@@ -14,7 +17,8 @@ main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .lbl{font-weight:700;color:var(--deep)}
 .machine{background:var(--deep);border-radius:12px;padding:14px 16px;color:#fff;margin-top:6px}
 .track{display:flex;gap:0;min-height:62px;align-items:stretch;margin:6px 0;flex-wrap:nowrap;overflow:hidden}
-.tile{height:58px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;border:2px solid var(--deep);border-radius:8px;animation:pop .25s}
+.tile{height:58px;box-sizing:border-box;flex:none;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;border:2px solid var(--deep);border-radius:8px;animation:pop .25s}
+@media(max-width:760px){.ions{grid-template-columns:repeat(4,1fr)}.tile{font-size:15px}}
 .tile.p{background:var(--gold);color:var(--navy)}.tile.n{background:#7FD1A7;color:#0d3d27}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 .scale{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-top:4px}
@@ -59,7 +63,7 @@ main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
     </div>
   </section>
 </main>
-<footer><b>Prapulla's Alchemy simulation</b><span>The total positive charge must equal the total negative charge. Brackets go round polyatomic ions when there is more than one. Not endorsed by the IBO or Cambridge.</span></footer>
+<footer><b>Prapulla's Alchemy simulation</b><span>The total positive charge must equal the total negative charge. Brackets go round polyatomic ions when there is more than one. This tool balances charges: not every pair of ions makes a compound you can find in a bottle. Not endorsed by the IBO or Cambridge.</span></footer>
 <script>
 const CAT = [["Na","+",1,"sodium"],["K","+",1,"potassium"],["Ag","+",1,"silver"],["NH4","+",1,"ammonium",1],["Mg","2+",2,"magnesium"],["Ca","2+",2,"calcium"],["Cu","2+",2,"copper(II)"],["Zn","2+",2,"zinc"],["Fe","2+",2,"iron(II)"],["Fe","3+",3,"iron(III)"],["Al","3+",3,"aluminium"],["Pb","2+",2,"lead(II)"]];
 const AN = [["Cl","−",1,"chloride"],["Br","−",1,"bromide"],["I","−",1,"iodide"],["OH","−",1,"hydroxide",1],["NO3","−",1,"nitrate",1],["O","2−",2,"oxide"],["S","2−",2,"sulfide"],["SO4","2−",2,"sulfate",1],["CO3","2−",2,"carbonate",1],["N","3−",3,"nitride"],["PO4","3−",3,"phosphate",1],["F","−",1,"fluoride"]];
@@ -74,9 +78,11 @@ function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 function draw() {
   document.querySelectorAll("#cats button").forEach((b, i) => b.classList.toggle("on", i === ci));
   document.querySelectorAll("#ans button").forEach((b, i) => b.classList.toggle("on", i === ai));
-  const U = 72, c = CAT[ci], a = AN[ai];
-  $("tp").innerHTML = c ? Array.from({ length: np }, () => `<div class="tile p" style="width:${c[2] * U}px">${ion(c)}</div>`).join("") : "";
-  $("tn").innerHTML = a ? Array.from({ length: nn }, () => `<div class="tile n" style="width:${a[2] * U}px">${ion(a)}</div>`).join("") : "";
+  const c = CAT[ci], a = AN[ai];
+  // same scale for both rows, small enough that the longer row always fits
+  const most = Math.max(c ? np * c[2] : 0, a ? nn * a[2] : 0, 1), U = Math.min(72, Math.floor($("tp").clientWidth / most));
+  $("tp").innerHTML = c ? Array.from({ length: np }, () => `<div class="tile p" style="width:${c[2] * U}px"><span>${ion(c)}</span></div>`).join("") : "";
+  $("tn").innerHTML = a ? Array.from({ length: nn }, () => `<div class="tile n" style="width:${a[2] * U}px"><span>${ion(a)}</span></div>`).join("") : "";
   const P = c ? np * c[2] : 0, N = a ? nn * a[2] : 0;
   $("sp").textContent = "+" + P; $("sn").textContent = "−" + N;
   const ok = P > 0 && P === N;
@@ -86,7 +92,7 @@ function draw() {
   if (ok) {
     const g = gcd(np, nn);
     $("formula").innerHTML = part(c, np / g) + part(a, nn / g);
-    $("status").innerHTML = g > 1 ? `Balanced, but not in the simplest ratio: divide by ${g}. The formula shows the simplest whole-number ratio of ions.` : `${np} × (${c[1]}) and ${nn} × (${a[1]}) cancel out. ${c[4] || a[4] ? "Notice the brackets: they show the whole polyatomic ion is repeated." : "No brackets are needed for simple ions."}`;
+    $("status").innerHTML = g > 1 ? `Balanced, but not in the simplest ratio: divide by ${g}. The formula shows the simplest whole-number ratio of ions.` : `${np} × (${c[1]}) and ${nn} × (${a[1]}) cancel out. ${(c[4] && np > 1) || (a[4] && nn > 1) ? "Notice the brackets: they show the whole polyatomic ion is repeated." : c[4] || a[4] ? "There is only one of each polyatomic ion, so no brackets are needed." : "No brackets are needed for simple ions."}`;
   } else {
     $("formula").innerHTML = "?";
     $("status").innerHTML = P > N ? "Too much positive charge: add more anions." : N > P ? "Too much negative charge: add more cations." : "Add ions to start.";
@@ -110,6 +116,7 @@ $("chk").onclick = () => {
   else $("fb").innerHTML = '<span class="bad">Right ions. Now balance the charges in the simplest ratio.</span>';
   $("score").textContent = `${score} / ${tries}`;
 };
+addEventListener("resize", draw);
 next(); draw();
 const q = new URLSearchParams(location.search);
 if (q.get("c")) { ci = +q.get("c"); ai = +q.get("a"); np = +q.get("np") || 0; nn = +q.get("nn") || 0; if (q.get("t")) { target = [+q.get("t").split(",")[0], +q.get("t").split(",")[1]]; $("target").textContent = CAT[target[0]][3] + " " + AN[target[1]][3]; } draw(); }

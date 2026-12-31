@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas Law Lab · Prapulla's Alchemy</title>
+<meta name="claude:search" content="An interactive ideal gas law laboratory for IB Chemistry topic S1.5 Ideal gases. Moving particles fill a container; change the temperature, volume and amount of gas and the pressure is calculated live from PV = nRT. Record data points to plot pressure against volume, pressure against 1/V or pressure against temperature, to discover Boyle's law and the pressure law. Navy and gold Prapulla&#39;s Alchemy styling.">
+<meta name="description" content="Free ideal gas simulation for IB Diploma Chemistry Structure 1.5: change temperature, volume and amount, see the pressure and plot the gas laws.">
+<link rel="canonical" href="https://prapullasalchemy.github.io/sims/s1-5-gas-law-lab.html">
+<link rel="icon" href="../img/logo.png">
+<style>
+:root{--ink:#0E1B36;--navy:#1E3160;--gold:#B38A2E;--gold2:#D9B65E;--lg:#EBD7A4;--acc:#F29E4C;--accD:#B4561A;--muted:#C9CEDA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font-family:Calibri,"Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #22345e}
+header img{width:44px;height:44px;border-radius:50%;background:#fff}
+header h1{font-size:1.35rem;margin:0}
+header .tag{margin-left:auto;background:var(--gold);color:var(--ink);font-weight:700;font-size:.75rem;padding:4px 10px;border-radius:12px;white-space:nowrap}
+main{max-width:1060px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--navy);border-radius:12px;padding:14px}
+.panel h2{margin:0 0 8px;font-size:1rem;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+canvas{width:100%;display:block;background:#0a1430;border-radius:8px;border:3px solid var(--gold2)}
+.ctrl{display:grid;grid-template-columns:110px 1fr 90px;gap:8px;align-items:center;margin-top:8px}
+.ctrl b{color:var(--gold2)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.lock{font-size:.85rem;color:var(--muted)}
+.read{display:flex;gap:10px;margin-top:10px}
+.read div{flex:1;background:var(--lg);color:var(--ink);border-radius:8px;padding:8px;text-align:center}
+.read b{display:block;font-size:1.5rem;color:var(--accD)}
+.btn{font:inherit;font-weight:700;background:var(--gold);color:var(--ink);border:0;border-radius:20px;padding:8px 14px;cursor:pointer}
+.btn.alt{background:#fff}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:0}
+.note{font-size:.88rem;color:var(--muted)}
+ul.try{font-size:.92rem;color:var(--muted);margin:8px 0 0;padding-left:18px}
+footer{font-size:.75rem;color:var(--muted);text-align:center;padding:4px 16px 18px}
+@media (max-width:800px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/png;base64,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" alt="Prapulla's Alchemy logo">
+  <h1>Gas Law Lab</h1>
+  <span class="tag">IB DP CHEMISTRY · S1.5</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>The container</h2>
+    <canvas id="box" width="520" height="340" aria-label="Gas particles in a container with a movable wall"></canvas>
+    <div class="ctrl"><label for="T">Temperature</label><input type="range" id="T" min="100" max="600" value="300"><b id="Tv"></b></div>
+    <div class="ctrl"><label for="V">Volume</label><input type="range" id="V" min="1" max="10" step="0.1" value="5"><b id="Vv"></b></div>
+    <div class="ctrl"><label for="n">Amount</label><input type="range" id="n" min="0.1" max="2" step="0.05" value="0.5"><b id="nv"></b></div>
+    <div class="read"><div>Pressure<b id="P"></b>kPa</div><div>PV ÷ T<b id="k"></b>J K⁻¹</div></div>
+    <p class="note">P = nRT ÷ V with R = 8.31 J K⁻¹ mol⁻¹. With V in dm³, P comes out in kPa.</p>
+  </section>
+  <section class="panel">
+    <h2>Graph your results</h2>
+    <div class="row"><label class="note" for="ax">Plot</label><select id="ax"><option value="PV">P against V</option><option value="P1V">P against 1/V</option><option value="PT">P against T</option><option value="VT">V against T (at constant P)</option></select></div>
+    <canvas id="g" width="520" height="300" aria-label="Graph of recorded data points"></canvas>
+    <div class="row"><button class="btn" id="rec">Record point</button><button class="btn alt" id="clr">Clear graph</button><span class="note" id="cnt">0 points</span></div>
+    <ul class="try">
+      <li>Boyle: keep T and n fixed, record P at five volumes. Plot P against V, then P against 1/V.</li>
+      <li>Pressure law: keep V fixed, change T. Does the line go through 0 K?</li>
+      <li>Double n at fixed T and V. What happens to P, and why?</li>
+    </ul>
+  </section>
+</main>
+<footer>© Prapulla's Alchemy · Chemistry | Lifestyle | History | Education · Not endorsed by the IB.</footer>
+<script>
+const R=8.31,$=id=>document.getElementById(id);const cv=$("box"),cx=cv.getContext("2d"),gv=$("g"),gx=gv.getContext("2d");
+let pts=[],data=[];
+function P(){return +$("n").value*R*+$("T").value/+$("V").value}
+function sync(){const n=+$("n").value,Tk=+$("T").value,V=+$("V").value;$("Tv").textContent=Tk+" K";$("Vv").textContent=V.toFixed(1)+" dm³";$("nv").textContent=n.toFixed(2)+" mol";
+  $("P").textContent=P().toFixed(0);$("k").textContent=(P()*V/Tk).toFixed(2);
+  const want=Math.round(n*40);while(pts.length<want)pts.push({x:Math.random(),y:Math.random(),a:Math.random()*6.283});pts.length=want}
+let hits=0;
+function frame(){const Tk=+$("T").value,V=+$("V").value,W=cv.width,H=cv.height;const wall=40+(W-60)*V/10;
+  cx.fillStyle="#0a1430";cx.fillRect(0,0,W,H);cx.fillStyle="#13234a";cx.fillRect(20,20,wall-20,H-40);
+  cx.fillStyle="#D9B65E";cx.fillRect(wall,14,10,H-28);cx.fillStyle="#C9CEDA";cx.fillRect(wall+10,H/2-6,W-wall-10,12);
+  cx.strokeStyle="#C9CEDA";cx.lineWidth=3;cx.strokeRect(20,20,wall-20,H-40);
+  const sp=0.0022*Math.sqrt(Tk/300)*(10/V);const col=Tk>400?"#F07A50":Tk<200?"#5FB8D9":"#F29E4C";
+  for(const p of pts){p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp*(W/H)*0.6;
+    if(p.x<0){p.x=-p.x;p.a=Math.PI-p.a}if(p.x>1){p.x=2-p.x;p.a=Math.PI-p.a;hits++}if(p.y<0){p.y=-p.y;p.a=-p.a}if(p.y>1){p.y=2-p.y;p.a=-p.a}
+    cx.beginPath();cx.arc(26+p.x*(wall-32),26+p.y*(H-52),5,0,6.283);cx.fillStyle=col;cx.fill()}
+  cx.fillStyle="#D9B65E";cx.font="bold 15px Calibri,Arial";cx.fillText(`P = ${P().toFixed(0)} kPa`,28,H-28);
+  requestAnimationFrame(frame)}
+function plot(){const W=gv.width,H=gv.height,ax=$("ax").value;gx.fillStyle="#0a1430";gx.fillRect(0,0,W,H);
+  const xy=data.map(d=>ax==="PV"?[d.V,d.P]:ax==="P1V"?[1/d.V,d.P]:ax==="PT"?[d.T,d.P]:[d.T,d.V]);
+  const xl=ax==="PV"?"V / dm³":ax==="P1V"?"1/V / dm⁻³":"T / K",yl=ax==="VT"?"V / dm³":"P / kPa";
+  const xmax=ax==="PV"?10:ax==="P1V"?1:600,ymax=ax==="VT"?Math.max(10,Math.ceil(Math.max(0,...xy.map(p=>p[1]))*1.1/10)*10):Math.ceil(Math.max(100,...xy.map(p=>p[1]))*1.1/100)*100;
+  const X=x=>75+x/xmax*(W-95),Y=y=>H-40-y/ymax*(H-60);
+  gx.strokeStyle="#C9CEDA";gx.lineWidth=1.5;gx.beginPath();gx.moveTo(75,20);gx.lineTo(75,H-40);gx.lineTo(W-15,H-40);gx.stroke();
+  gx.fillStyle="#C9CEDA";gx.font="12px Calibri,Arial";for(let i=0;i<=5;i++){const xv=xmax*i/5,yv=ymax*i/5;gx.fillText(+xv.toFixed(2),X(xv)-8,H-24);gx.fillText(Math.round(yv),34,Y(yv)+4)}
+  gx.fillStyle="#D9B65E";gx.font="bold 13px Calibri,Arial";gx.fillText(xl,W/2-20,H-6);gx.save();gx.translate(18,H/2+25);gx.rotate(-Math.PI/2);gx.fillText(yl,0,0);gx.restore();
+  gx.fillStyle="#F29E4C";for(const [x,y] of xy){gx.beginPath();gx.arc(X(x),Y(y),5,0,6.283);gx.fill()}
+  $("cnt").textContent=data.length+" point"+(data.length===1?"":"s")}
+$("rec").onclick=()=>{let Vr=+$("V").value;if($("ax").value==="VT"){Vr=+$("n").value*R*+$("T").value/100;}data.push({P:$("ax").value==="VT"?100:P(),V:Vr,T:+$("T").value});plot()};
+$("clr").onclick=()=>{data=[];plot()};$("ax").onchange=()=>{data=[];plot()};
+["T","V","n"].forEach(i=>$(i).oninput=sync);
+if(location.hash==="#demo"){[2,3,4,5,6,8,10].forEach(v=>data.push({P:0.5*R*300/v,V:v,T:300}))}
+sync();plot();frame();
+</script>
+</body>
+</html>
