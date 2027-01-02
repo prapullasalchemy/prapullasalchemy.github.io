@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Structure Detective Lab | Prapulla's Alchemy simulation</title>
+<meta name="description" content="Free structure and properties simulation for MYP chemistry: test eight mystery solids and decide if each is ionic, simple molecular, giant covalent or metallic.">
+<link rel="canonical" href="https://prapullasalchemy.github.io/sims/properties-lab.html">
+<link rel="icon" href="../img/logo.png">
 <link rel="stylesheet" href="sim.css">
 <style>
 main{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
@@ -24,6 +27,8 @@ tr.cur td{background:#FFF6DF}
 .cls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .cls button{border-radius:12px;padding:10px}
 #fb{margin-top:8px;font-size:17px;min-height:48px}
+.tw{overflow-x:auto}
+@media(max-width:560px){.samples button{font-size:15px;padding:12px 0}table{font-size:12px}th,td{padding:5px 2px}#stage svg{flex:0 0 120px;height:120px}}
 </style>
 </head>
 <body>
@@ -41,10 +46,10 @@ tr.cur td{background:#FFF6DF}
     </div>
     <div id="stage"><svg id="pic" viewBox="0 0 180 180" width="180" height="180"></svg><div id="msg">Pick a sample, then run tests. Each result goes into the table.</div></div>
   </section>
-  <section style="display:grid;gap:18px;align-content:start">
+  <section style="display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start">
     <div class="card">
       <h2>Results table</h2>
-      <table><thead><tr><th>Sample</th><th>Melting point (°C)</th><th>Conducts (solid)</th><th>Conducts (melted or dissolved)</th><th>Dissolves in water</th><th>Structure</th></tr></thead><tbody id="tb"></tbody></table>
+      <div class="tw"><table><thead><tr><th>Sample</th><th>Melting point (°C)</th><th>Conducts (solid)</th><th>Conducts (melted or dissolved)</th><th>Dissolves in water</th><th>Structure</th></tr></thead><tbody id="tb"></tbody></table></div>
     </div>
     <div class="card dark">
       <h2>3. What is its structure?</h2>
@@ -53,7 +58,7 @@ tr.cur td{background:#FFF6DF}
     </div>
   </section>
 </main>
-<footer><b>Prapulla's Alchemy simulation</b><span>Values are rounded textbook data. Diamond and graphite do not melt at normal pressure (they sublime above about 3600 °C). Not endorsed by the IBO or Cambridge.</span></footer>
+<footer><b>Prapulla's Alchemy simulation</b><span>Values are rounded textbook data. Diamond and graphite do not melt at normal pressure: when heated without air, diamond turns into graphite, and graphite turns straight into gas at about 3600 °C. Not endorsed by the IBO or Cambridge.</span></footer>
 <script>
 const S = [
   { id: "A", name: "sodium chloride", mp: 801, cs: 0, cl: 1, sol: 1, st: "ionic" },
@@ -87,7 +92,7 @@ function svgBeaker(d) { return `<path d="M45 40 V150 Q45 160 55 160 H125 Q135 16
 function show(t) {
   if (cur === null) { $("msg").textContent = "Pick a sample first."; return; }
   const s = S[cur];
-  if (t === "pick") { $("pic").innerHTML = `<polygon points="90,20 155,57 155,130 90,167 25,130 25,57" fill="#F2B544" stroke="#fff" stroke-width="4"/><text x="90" y="110" text-anchor="middle" font-size="64" font-weight="700" fill="#0F1F2F">${s.id}</text>`; $("msg").innerHTML = `<b>Sample ${s.id}</b> is a white or grey solid. What can you find out about it?`; return; }
+  if (t === "pick") { $("pic").innerHTML = `<polygon points="90,20 155,57 155,130 90,167 25,130 25,57" fill="#F2B544" stroke="#fff" stroke-width="4"/><text x="90" y="110" text-anchor="middle" font-size="64" font-weight="700" fill="#0F1F2F">${s.id}</text>`; $("msg").innerHTML = `<b>Sample ${s.id}</b> is a solid. What can you find out about it?`; return; }
   R[s.id][t] = 1;
   if (t === "mp") { $("pic").innerHTML = svgThermo(s.mp); $("msg").innerHTML = s.note ? `Sample ${s.id} did not melt, even above 3500 °C. It ${s.note}.` : `Sample ${s.id} melts at <b>${s.mp} °C</b>. ${s.mp < 300 ? "That is low: it melts easily." : s.mp < 1200 ? "That is high." : "That is very high!"}`; }
   if (t === "cs") { $("pic").innerHTML = svgBulb(s.cs); $("msg").innerHTML = s.cs ? "The bulb lights: the solid <b>conducts</b>." : "The bulb stays off: the solid <b>does not conduct</b>."; }
@@ -101,7 +106,7 @@ function guess(k) {
   const s = S[cur], n = Object.keys(R[s.id]).length;
   if (n < 2) { $("fb").textContent = "Run at least two tests first. Scientists use evidence!"; return; }
   if (k === s.st) { solved[s.id] = 1; $("fb").innerHTML = `<b style="color:#7FD1A7">Correct! Sample ${s.id} is ${s.name}.</b> ${WHY[k]}`; }
-  else $("fb").innerHTML = `<b style="color:#FF9A93">Not quite.</b> Look again at your evidence. ${k === "giant" || k === "ionic" ? "Check the conductivity results." : "Check the melting point."}`;
+  else $("fb").innerHTML = `<b style="color:#FF9A93">Not quite.</b> Look again at your evidence. ${k === "simple" || s.st === "simple" ? "What does the melting point tell you about the forces between the particles?" : "Check when it conducts: as a solid, only when melted or dissolved, or never?"}`;
   draw();
   if (Object.keys(solved).length === S.length) $("fb").innerHTML += "<br><b style='color:#F2B544'>All eight solved. Brilliant detective work!</b>";
 }

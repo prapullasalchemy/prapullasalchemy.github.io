@@ -66,6 +66,7 @@ body.dp{background:#0E1B36}
 footer{padding:22px max(4vw,16px);font-size:13.5px;color:#a9b8ca;border-top:1px solid rgba(255,255,255,.12)}
 @media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="css/book.css"><!-- trial look: tools/book_look.py off removes it -->
 </head>
 <body>
 <header>
@@ -95,6 +96,12 @@ const DECKS = {
   "dp-s1-4": {for:"dp", title:"Structure 1.4: The mole", course:"IB Diploma · Structure 1.4 Counting particles by mass: the mole", n:29, live:true, theme:"dp",
     video:"",
     links:[["Mole map simulation","sims/s1-4-mole-map.html"]]},
+  "dp-s1-5": {for:"dp", title:"Structure 1.5: Ideal gases", course:"IB Diploma · Structure 1.5 Ideal gases", n:27, live:true, theme:"dp",
+    video:"",
+    links:[["Gas law lab simulation","sims/s1-5-gas-law-lab.html"]]},
+  "dp-s2-1": {for:"dp", title:"Structure 2.1: The ionic model", course:"IB Diploma · Structure 2.1 The ionic model", n:29, live:true, theme:"dp",
+    video:"",
+    links:[["Ionic formula builder simulation","sims/s2-1-ionic-formula-builder.html"]]},
   "orientation": {for:"myp", title:"MYP Orientation: curriculum, eAssessment and chemistry", course:"MYP Years 4 & 5", n:30, live:true,
     video:"https://youtu.be/rgAEuVvff9Y", links:[]},
   "y4u1-p1": {for:"myp", title:"Unit 1, Part 1: Atomic structure", course:"MYP Year 4 · Unit 1 Atoms and the periodic table", n:27, live:true,
@@ -108,7 +115,13 @@ const DECKS = {
     links:[["Periodic table explorer","sims/periodic-explorer.html"]]},
   "y4u2-p1": {for:"myp", title:"Unit 2, Part 1: Ionic bonding", course:"MYP Year 4 · Unit 2 Chemical bonding", n:28, live:true,
     video:"",
-    links:[["Bond builder simulation","sims/bond-builder.html"],["Ionic formula machine simulation","sims/formula-machine.html"]]}
+    links:[["Bond builder simulation","sims/bond-builder.html"],["Ionic formula machine simulation","sims/formula-machine.html"]]},
+  "y4u2-p2": {for:"myp", title:"Unit 2, Part 2: Covalent bonding", course:"MYP Year 4 · Unit 2 Chemical bonding", n:28, live:true,
+    video:"",
+    links:[["Bond builder simulation","sims/bond-builder.html"]]},
+  "y4u2-p3": {for:"myp", title:"Unit 2, Part 3: Metals and giant structures", course:"MYP Year 4 · Unit 2 Chemical bonding", n:26, live:true,
+    video:"",
+    links:[["Structure detective simulation","sims/properties-lab.html"],["Bond builder simulation","sims/bond-builder.html"]]}
 };
 const main = document.getElementById('main');
 const pad = i => String(i).padStart(2,'0');

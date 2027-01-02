@@ -10,12 +10,12 @@ const LINKS = {
 const courses = {
   myp: {tab:"MYP 4 & 5", weekly:"<b>Lesson slides are open.</b> Start with Year 4 Unit 1, Part 1: Atomic structure. More units are on the way.", intro:{deck:"orientation",title:"New to the MYP? Start here.",text:"A 17-minute guide to MYP Years 4 and 5: criteria, grades, eAssessment and chemistry.",video:"https://youtu.be/rgAEuVvff9Y"}, name:"IB MYP Years 4 and 5 Sciences (Chemistry)", sub:"Eight units across two years, in our suggested order. Every MYP school plans its own topics, so match the units to your school's plan.",
     as:{title:"Assessed on four criteria, each out of 8", rows:[["A Knowing and understanding",25],["B Inquiring and designing",25],["C Processing and evaluating",25],["D Reflecting on the impacts of science",25]], note:"The total out of 32 converts to a 1 to 7 grade."},
-    groups:[["Year 4",[["Ap","Atoms and the periodic table","Atomic structure, isotopes, electron arrangement, groups and periods.","Slides open: Parts 1 to 3"],["Bd","Bonding and structure","Ionic, covalent and metallic bonding and properties.","Slides open: Part 1"],["Rx","Chemical reactions","Equations, conservation of mass, types of reaction."],["Ab","Acids and bases","pH, indicators, neutralisation and salts."]]],
+    groups:[["Year 4",[["Ap","Atoms and the periodic table","Atomic structure, isotopes, electron arrangement, groups and periods.","Slides open: Parts 1 to 3"],["Bd","Bonding and structure","Ionic, covalent and metallic bonding and properties.","Slides open: Parts 1 to 3"],["Rx","Chemical reactions","Equations, conservation of mass, types of reaction."],["Ab","Acids and bases","pH, indicators, neutralisation and salts."]]],
             ["Year 5",[["Mo","The mole","Molar mass, reacting masses, concentration, yield."],["Re","Rates and energy","Collision theory, rate factors, energy changes."],["Ox","Redox and electrochemistry","Reactivity series, cells and electrolysis."],["Or","Organic and environmental","Hydrocarbons, fuels, polymers, our planet."]]]]},
   dp: {tab:"IB Diploma", weekly:"<b>Lesson slides are open.</b> Start with Structure 1.1: Particles, states and temperature. More topics are on the way.", intro:{deck:"dp-orientation",title:"New to the IB Diploma? Start here.",text:"A friendly guide to the whole Diploma for students, parents and teachers: subjects and HL/SL choices, TOK, the Extended Essay and CAS, the 45 points and how to succeed.",video:"https://youtu.be/egN7f3UMwqg"}, name:"IB Diploma Chemistry, SL and HL", sub:"Organised the way the current guide is: three Structure themes and three Reactivity themes, with HL extensions marked in every topic.",
     as:{title:"How it's assessed (SL and HL)", rows:[["Paper 1 (1A multiple choice, 1B data-based)",36],["Paper 2 (short and extended response)",44],["Internal assessment (scientific investigation)",20]], note:"Final grades run from 1 to 7."},
     six:true,
-    groups:[["Structure",[["S1","Models of the particulate nature of matter","Atoms, electron configurations, the mole, ideal gases.","Slides open: Structure 1.1 to 1.4"],["S2","Models of bonding and structure","Ionic, covalent and metallic bonding, materials."],["S3","Classification of matter","The periodic table and functional groups."]]],
+    groups:[["Structure",[["S1","Models of the particulate nature of matter","Atoms, electron configurations, the mole, ideal gases.","Slides open: Structure 1.1 to 1.5"],["S2","Models of bonding and structure","Ionic, covalent and metallic bonding, materials.","Slides open: Structure 2.1"],["S3","Classification of matter","The periodic table and functional groups."]]],
             ["Reactivity",[["R1","What drives chemical reactions?","Energy cycles, enthalpy, entropy and spontaneity."],["R2","How much, how fast and how far?","Amounts, kinetics and equilibrium."],["R3","What are the mechanisms of chemical change?","Acid-base, redox, radical and nucleophile reactions."]]]]},
   igcse: {tab:"IGCSE", weekly:"<b>IGCSE Chemistry is coming soon.</b> Subscribe to hear when the first topic opens.", name:"Cambridge IGCSE Chemistry (0620)", sub:"All twelve syllabus topics, with Core and Extended content marked so you can see exactly what your paper needs.",
     as:{title:"How it's assessed (Extended route)", rows:[["Paper 2 Multiple choice",30],["Paper 4 Theory",50],["Paper 5 Practical or Paper 6 Alternative to practical",20]], note:"Core candidates sit Papers 1 and 3 instead of 2 and 4."},
@@ -70,18 +70,23 @@ const sims=[
   {s:"Pe",c:"#8e5bb5",t:"Periodic table explorer",d:"Explore the elements, groups, periods and trends across the periodic table.",u:"sims/periodic-explorer.html",k:"myp",n:"MYP Year 4 · Unit 1"},
   {s:"Bb",c:"#1D7A8C",t:"Bond builder",d:"Pick two elements, predict the bond and watch the dot-and-cross diagram form.",u:"sims/bond-builder.html",k:"myp",n:"MYP Year 4 · Unit 2"},
   {s:"Fm",c:"#C2571A",t:"Ionic formula machine",d:"Balance the charges on ions to build the formulae of ionic compounds.",u:"sims/formula-machine.html",k:"myp",n:"MYP Year 4 · Unit 2"},
+  {s:"Sd",c:"#7A5C99",t:"Structure detective",d:"Test eight mystery solids and use the evidence to work out their structures.",u:"sims/properties-lab.html",k:"myp",n:"MYP Year 4 · Unit 2"},
   {s:"Ec",c:"#B38A2E",t:"Element, compound or mixture?",d:"Classify particle diagrams as elements, compounds or mixtures, with instant feedback.",u:"sims/s1-1-element-compound-mixture.html",k:"dp",n:"IB Diploma · Structure 1.1"},
   {s:"Hc",c:"#1E3160",t:"Heating curve explorer",d:"Heat or cool water from ice to steam and watch the particles and the temperature graph.",u:"sims/s1-1-heating-curve.html",k:"dp",n:"IB Diploma · Structure 1.1"},
   {s:"Ms",c:"#5B3FA6",t:"Mass spectrum explorer",d:"Read mass spectra (HL), compare isotopes and work out relative atomic mass.",u:"sims/s1-2-mass-spectrum.html",k:"dp",n:"IB Diploma · Structure 1.2"},
   {s:"El",c:"#A3306B",t:"Electron configuration builder",d:"Fill orbital diagrams for the first 36 elements, then check your own.",u:"sims/s1-3-electron-configuration.html",k:"dp",n:"IB Diploma · Structure 1.3"},
   {s:"Mm",c:"#1E7A4C",t:"Mole map",d:"Convert between mass, amount, particles and concentration, then practise.",u:"sims/s1-4-mole-map.html",k:"dp",n:"IB Diploma · Structure 1.4"},
-  {s:"Gl",c:"#B4561A",t:"Gas law lab",d:"Change pressure, volume, temperature and amount of gas, then plot your results.",u:"sims/s1-5-gas-law-lab.html",k:"dp",n:"IB Diploma · Structure 1.5"}
+  {s:"Gl",c:"#B4561A",t:"Gas law lab",d:"Change pressure, volume, temperature and amount of gas, then plot your results.",u:"sims/s1-5-gas-law-lab.html",k:"dp",n:"IB Diploma · Structure 1.5"},
+  {s:"If",c:"#2A6F97",t:"Ionic formula builder",d:"Balance the charges on ions, including polyatomic ions, then take the naming quiz.",u:"sims/s2-1-ionic-formula-builder.html",k:"dp",n:"IB Diploma · Structure 2.1"},
+  {s:"Rf",c:"#8A3FA0",t:"Chromatography lab",d:"Run a mixed ink in three solvents, work out Rf values and identify the dyes.",u:"sims/s2-2-chromatography-lab.html",k:"dp",n:"IB Diploma · Structure 2.2"},
+  {s:"Ml",c:"#8C6A1B",t:"Metal lattice lab",d:"Apply a voltage, hit the lattice with a hammer and compare three metals.",u:"sims/s2-3-metal-lattice-lab.html",k:"dp",n:"IB Diploma · Structure 2.3"},
+  {s:"Bt",c:"#1F7A6B",t:"Bonding triangle plotter",d:"Plot two elements by electronegativity and predict the type of bonding.",u:"sims/s2-4-bonding-triangle.html",k:"dp",n:"IB Diploma · Structure 2.4"}
 ];
 
 const faqs=[
   ["Students",[
     ["Is everything free?","Yes. Slides, worksheets, practice questions and videos are free. Only one-to-one online classes are paid."],
-    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. Lesson slides are open for MYP Year 4 Unit 1, the first part of Unit 2, and IB Diploma Structure 1.1 to 1.4, with more being added topic by topic. IGCSE and AP are coming soon."],
+    ["What's available right now?","The MYP and IB Diploma orientation videos and slides, plus the first MYP and IB Diploma worksheets and exam-style practice papers with mark schemes. Lesson slides are open for MYP Year 4 Units 1 and 2, and IB Diploma Structure 1.1 to 2.1, with more being added topic by topic. IGCSE and AP are coming soon."],
     ["My school teaches the topics in a different order. Can I still use this?","Yes. Every topic stands on its own, so jump to the one your class is on."],
     ["How should I use a lesson?","Watch the video and pause at each question to try it yourself. Then do the worksheet and finish with the practice questions."]]],
   ["Parents",[
@@ -108,15 +113,15 @@ const PAGES = {myp:"myp.html", dp:"ibdp.html", igcse:"igcse.html", ap:"ap.html"}
 const ORDER = ["myp","dp","igcse","ap"];
 const COLORS = ["#2F74B5","#2a9d8f","#e76f51","#8e5bb5"];
 const HOME = {
-  myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 and first Unit 2 slides, worksheets"},
-  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 1.4 slides, Structure 1 simulations, worksheets"},
+  myp:{s:"My", line:"Years 4 and 5 sciences: eight units across two years, assessed on criteria A to D.", status:"Live: orientation, Unit 1 and Unit 2 slides, worksheets"},
+  dp:{s:"Dp", line:"Chemistry SL and HL, organised by the Structure and Reactivity themes.", status:"Live: orientation, Structure 1.1 to 2.1 slides, Structure 1 and 2 simulations, worksheets"},
   igcse:{s:"Ig", line:"Cambridge IGCSE Chemistry (0620): all twelve topics, Core and Extended.", status:"Coming soon"},
   ap:{s:"Ap", line:"All nine units of the AP Chemistry course framework.", status:"Coming soon"}
 };
 // Resources for each course page: [title, text, link, button]
 const RES = {
   myp:[["Slides","Lesson slides for each part of every unit.","slides.html#myp","View the slides"],["Worksheets","Worksheets, exam-style practice, answer keys and mark schemes.","worksheets.html#myp","Open the worksheets"],["Simulations","Try the experiments yourself in your browser.","#sims","Try a simulation"],["Video lessons","Video walkthroughs of the lessons, added as they are recorded.","https://www.youtube.com/@prapullasalchemy","Watch on YouTube"]],
-  dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
+  dp:[["Slides","Lesson slides for each topic in the guide.","slides.html#dp","View the slides"],["Worksheets","Worksheets, Paper 1 and 2 style practice, answers and markschemes.","worksheets.html#dp","Open the worksheets"],["Simulations","Interactive simulations for Structure 1 and Structure 2, with more to come.","#sims","Try a simulation"],["Video lessons","The IB Diploma Chemistry playlist on YouTube.","https://www.youtube.com/playlist?list=PLc94W6PrAiLw","Watch the playlist"]],
   igcse:[["Coming soon","Slides, worksheets and Paper 2, 4 and 6 style practice for every topic.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]],
   ap:[["Coming soon","Slides, worksheets and multiple-choice and free-response practice for every unit.","https://www.youtube.com/@prapullasalchemy?sub_confirmation=1","Subscribe to hear first"]]
 };
@@ -138,7 +143,9 @@ if (K && courses[K]) {
   if (I) $('c-intro').innerHTML = `<div class="intro" id="start"><a class="ithumb" href="slides.html#${I.deck}" aria-label="View the slides"><img src="decks/${I.deck}/t01.webp" alt="" width="320" height="180"></a><div><h3>${I.title}</h3><p>${I.text}</p><div class="row"><a class="btn gold" href="${I.video}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn ghost" href="slides.html#${I.deck}">View the slides</a></div></div></div>`;
   $('c-tiles').innerHTML = c.groups.map(([g,items])=>`<div class="year">${g}</div><div class="tiles${c.six?' six':''}">`+items.map(([s,t,d,st])=>{n++;return `<article class="tile${c.six?' sm':''}${st?' next':''}" style="--c:${COLORS[(n-1)%4]}"><span class="n">${K==='myp'||K==='ap'?'Unit '+n:K==='dp'?'Theme':'Topic '+n}</span><span class="sym">${s}</span><h3>${t}</h3>${d?`<p>${d}</p>`:''}<span class="st">${st||'Coming soon'}</span></article>`}).join('')+`</div>`).join('');
   $('weekly').innerHTML = c.weekly;
-  $('c-res').innerHTML = RES[K].map(([t,d,u,b])=>`<a class="rcard" href="${u}"${ext(u)}><h3>${t}</h3><p>${d}</p><span class="go">${b}</span></a>`).join('');
+  const ICON = {Slides:'<rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M12 17v3.5M8 20.5h8M10 8.5l4 2-4 2z"/>',Worksheets:'<path d="M18 9V5l-3-3H5v20h7M8 8h6M8 12h5M8 16h3M14 21l.6-3 5.4-5.4 2.2 2.2-5.4 5.4z"/>',Simulations:'<path d="M9 2.5h6M10 2.5v6L4.5 19a2 2 0 0 0 1.8 2.9h11.4a2 2 0 0 0 1.8-2.9L14 8.5v-6M7 15h10"/>','Video lessons':'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'};
+const icon = t => `<svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[t]||'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}</svg>`;
+$('c-res').innerHTML = RES[K].map(([t,d,u,b])=>`<a class="rcard" href="${u}"${ext(u)}>${icon(t)}<h3>${t}</h3><p>${d}</p><span class="go">${b}</span></a>`).join('');
   const P = practice[K];
   $('crit').innerHTML = P.items.map(q=>`<article class="q"><header><span class="hexl">${q.l}</span><div><small>${q.k}</small><h3>${q.t}</h3></div></header>${q.q}<details><summary>Show a model answer</summary>${q.a}</details></article>`).join('');
   if ($('scale')) $('scale').style.display = P.scale ? '' : 'none';
